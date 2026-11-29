@@ -4591,3 +4591,46 @@ De paso, un error de CSS mío. En las reglas con dos selectores separados por co
 y de la barra «Tu proyecto en 65». Corregido en las cuatro reglas.
 
 `probar_demo.js` 8 de 8 en los dos anchos.
+
+## 2026-11-29 · Vuelta R, punto 3: recorrido como usuaria, qué no se entiende para tocar
+
+Pedido: «recorrer la app de punta a punta dos veces: como diseñadora de una marca de fast fashion y como diseñadora
+independiente que entra por primera vez y no sabe qué es un K-means… anotar lo que no se entiende que es clickeable, lo
+que es clickeable y no lo parece, y lo que parece clickeable y no hace nada… arreglar los 5 más graves».
+
+**Cómo se revisó**
+- `codigo/capturar_recorrido.js`: el recorrido de fast fashion y la rama «por mi cuenta», 33 capturas.
+- Un proyecto de prueba Taller · Mujer · Por mi cuenta · De autor, para la diseñadora independiente.
+- Un script que recorre las nueve pantallas y lista tres cosas: elementos con cursor de mano que no son links ni
+  botones; links o botones que no muestran la mano; texto azul o subrayado que no hace nada.
+
+De paso: el script del recorrido todavía intentaba cerrar el desplegable de Mis ciclos, que ya no existe desde la vuelta
+S, y se cortaba en el paso 4. Como borra las capturas viejas al empezar, el readme se había quedado sin recorrido.
+Corregido y regenerado (33).
+
+**La lista, de lo más grave a lo menos**
+1. *Clickeable y no lo parece:* los botones secundarios (`.btn-sec`: «Ver los 20 de Entrar», «Editar», «Nuevo
+   proyecto», «Otra casa») no mostraban la mano. **Arreglado:** todo botón habilitado muestra la mano y uno
+   deshabilitado, la flecha.
+2. *Clickeable y no lo parece:* la leyenda del recorrido (Pasarela, Búsqueda, Reddit…) aísla una capa al tocarla, pero
+   era texto plano. **Arreglado:** ahora es una píldora con borde que se oscurece con el hover y queda marcada cuando
+   está activa.
+3. *Parece clickeable y no hace nada:* en Diseñar, los pasos que todavía no se pueden usar se veían como píldoras.
+   **Arreglado:** sin borde ni fondo, con la flecha y un poco más claros.
+4. *No se entiende que es clickeable:* «En foco», en Mis ciclos, abre la ficha, pero nada lo decía. **Arreglado:** su
+   línea de datos termina en «Ver la ficha →», en azul subrayado.
+5. *Clickeable y no lo parece:* los nombres de Gana / Pierde abren la ficha, pero sólo cambiaba la línea. **Arreglado:**
+   al pasar, el nombre se subraya en azul.
+
+**Pendientes, anotados**
+6. Para la diseñadora independiente, «Sin etapa: no entra al K-means» (en el recorrido de Satén y en la ficha) sigue
+   siendo jerga. Haría falta algo como «Sin etapa: le falta pasarela o búsqueda».
+7. Los números con fuente (cursor de ayuda y subrayado punteado al pasar) no dicen que al tocarlos en el celular se
+   abre su ficha de fuente.
+8. Las líneas del gráfico se pueden tocar en toda su extensión, pero en el celular una línea fina es un blanco chico.
+   Las tarjetas son el camino principal.
+9. En «Tu proyecto en 65», los segmentos de la barra son links sin texto. Lo resuelve la fila de texto de abajo, pero
+   un lector de pantalla depende del `aria-label`.
+10. La ⓘ de la línea de fuente es chica (16 px) para tocar en el celular.
+
+Capturas `R/3_affordance/despues_*`. `probar_demo.js` 8 de 8.

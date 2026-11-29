@@ -2630,6 +2630,20 @@ html body .app #v-recorridos .rtsel #rtbtn:hover:not(#g1):not(#g2):not(#g3):not(
 html body .app #v-recorridos .rtprueba:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 0;font-size:15px;color:var(--tinta-2);flex:1 0 100%;order:3;max-width:none!important}
 html body .app #v-recorridos .rtchip:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font:400 15px var(--sf);padding:6px 14px;border:1px solid var(--linea);border-radius:999px!important;background:#fff;color:var(--tinta);cursor:pointer}
 html body .app #v-recorridos .rtchip:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app #v-recorridos .rtchip:focus-visible:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border-color:var(--tinta);background:var(--paper,#f5f5f7)}
+/* ===== vuelta R, punto 3 · affordance: lo que se toca, se nota ===== */
+/* 1 · todo botón habilitado muestra la mano (los secundarios, .btn-sec, no la mostraban) */
+html body .app button:not(:disabled):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app [role=button]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app summary:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){cursor:pointer}
+html body .app button:disabled:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){cursor:default}
+/* 2 · la leyenda del recorrido es un interruptor (aísla una capa): se ve como píldora */
+html body .app .legi:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border:1px solid var(--linea)!important;border-radius:999px!important;padding:4px 12px!important;background:#fff;cursor:pointer}
+html body .app .legi:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app .legi:focus-visible:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border-color:var(--tinta)!important;background:var(--paper,#f5f5f7)}
+html body .app .legi[aria-pressed=true]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border-color:var(--tinta)!important;background:var(--paper,#f5f5f7)}
+/* 3 · los pasos de Diseñar que todavía no se pueden usar no parecen botones */
+html body .app .dzpasos .dzp[disabled]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border-color:transparent!important;background:none!important;box-shadow:none!important;cursor:default;opacity:.7}
+/* 4 · «En foco» dice que abre la ficha */
+html body .app #v-radar .mcfocover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){color:var(--accion);text-decoration:underline;text-underline-offset:3px}
+/* 5 · los nombres de Gana / Pierde: al pasar, se subrayan en azul (abren la ficha) */
+html body .app #v-radar #mcgraf .mvc:hover .mvcl text:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app #v-radar #mcgraf .mvc:focus-visible .mvcl text:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){text-decoration:underline;fill:var(--accion)}
 html body .app #cuentacuerpo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:calc(8*var(--g-col) + 7*var(--g-med))}
 html body .app #v-cuenta .cusec:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:none!important}
 html body .app #v-cuenta .cuyo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:grid!important;grid-template-columns:var(--g-col) minmax(0,1fr) auto;column-gap:var(--g-med)!important}
@@ -3496,7 +3510,7 @@ function mcEnFoco(id){const C=$('#mcfoco');if(!C||!mcG)return;if(!id){C.innerHTM
   const o=x.o,s=mcSeñal(o),et=mcEnKM(o)?etapaDe(o.n):null,W=Math.max(260,Math.round(C.clientWidth||300));
   const cab=`<p class="eti">En foco</p><button type="button" class="mcfocob" data-r="${o.id}" aria-label="${o.n}: abrir su ficha">
       <span class="mcfocon"><b>${o.n}</b><span class="sen ${s.cls}">${s.icono} ${s.palabra}</span></span>
-      <span class="mcfocod">${et&&et.n?et.n+' · ':''}<span${src('t')}>${mcPts(x.d)} 2022→2024</span></span>`;
+      <span class="mcfocod">${et&&et.n?et.n+' · ':''}<span${src('t')}>${mcPts(x.d)} 2022→2024</span> · <span class="mcfocover">Ver la ficha →</span></span>`;
   const lado=$('#v-radar .mclado');if(lado)lado.classList.remove('sinfoco');
   C.innerHTML='<div class="mcfocoi">'+cab+'</button></div>';const libre=C.clientHeight-C.firstElementChild.offsetHeight-12;
   const Hf=Math.max(110,Math.min(340,Math.round(libre)));

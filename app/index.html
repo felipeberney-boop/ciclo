@@ -2644,6 +2644,22 @@ html body .app .dzpasos .dzp[disabled]:not(#g1):not(#g2):not(#g3):not(#g4):not(#
 html body .app #v-radar .mcfocover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){color:var(--accion);text-decoration:underline;text-underline-offset:3px}
 /* 5 · los nombres de Gana / Pierde: al pasar, se subrayan en azul (abren la ficha) */
 html body .app #v-radar #mcgraf .mvc:hover .mvcl text:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app #v-radar #mcgraf .mvc:focus-visible .mvcl text:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){text-decoration:underline;fill:var(--accion)}
+/* ===== vuelta T · «Tu ventana» (reemplaza a «En foco» y a «Tu proyecto en 65») ===== */
+html body .app #v-radar .mc65:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none!important}
+html body .app #v-radar .mcvsec:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:13px!important;line-height:1.4;color:var(--tinta-2)!important;margin:0 0 8px!important}
+html body .app #v-radar .mcvlect:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:15px!important;line-height:1.4;color:var(--tinta)!important;margin:6px 0 0!important}
+html body .app #v-radar .mcvpie:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:12px!important;line-height:1.4;color:var(--tinta-2)!important;margin:4px 0 0!important}
+@media (min-width:1000px){html body .app #v-radar .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;flex-direction:column}
+  html body .app #v-radar .mcfoco svg:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){flex:none}}
+@media (max-width:599px){html body .app #v-radar #mcpv:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block!important;margin:0;padding:0;border:0}
+  html body .app #v-radar #mcpv .eti,html body .app #v-radar #mcpv .mcvpie:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none}
+  html body .app #v-radar #mcpv .mcfocon b:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:15px}}
+@media (max-width:999px){html body .app #v-radar #mcpv .mcfocob:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:0 0 4px;color:inherit;font:inherit}
+  html body .app #v-radar #mcpv .mcfocon:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;align-items:baseline;gap:10px}
+  html body .app #v-radar #mcpv .mcfocod:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block;font-size:13px}}
+@media (max-width:599px){html body .app #v-radar #mcpv .mcvsec:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 4px!important}
+  html body .app #v-radar #mcpv .mcvlect:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:13px!important;margin:2px 0 0!important}}
+@media (max-width:599px){html body .app #v-radar #mcgraf .mcdos>div:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){min-width:0;overflow:hidden}}
 html body .app #cuentacuerpo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:calc(8*var(--g-col) + 7*var(--g-med))}
 html body .app #v-cuenta .cusec:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:none!important}
 html body .app #v-cuenta .cuyo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:grid!important;grid-template-columns:var(--g-col) minmax(0,1fr) auto;column-gap:var(--g-med)!important}
@@ -2778,7 +2794,6 @@ html body .app #v-cuenta .cuyo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(
           <h2 class="mcsech sr" id="mcsec1">Gana y pierde terreno</h2>
           <div id="mcgraf"></div>
           <div class="mcfoco" id="mcfoco" aria-live="polite"></div>
-          <nav class="mc65" id="mc65" aria-label="Tu proyecto en 65"></nav>
         </aside>
         <section class="mcsec mcprin" aria-labelledby="mcsec2">
           <h2 class="mcsech" id="mcsec2">Mis tendencias</h2>
@@ -3494,7 +3509,7 @@ function mcFoco(id){
   $$('#mctend .mcf.foco').forEach(c=>c.classList.remove('foco'));
   if(!id||!mcG){if(innerWidth>=1000)mcEnFoco(mcFocoDef);return;}
   let g=$(`#mcgraf .mvc[data-r="${id}"]`);
-  if(innerWidth>=1000)mcEnFoco(id);
+  if(innerWidth>=1000||innerWidth<600)mcEnFoco(id);
   if(!g&&innerWidth<1000){const x=mcG.con.find(z=>z.o.id===id);if(!x)return;const k=x.d>=0?'g':'p';mcExtra=k;const c=$(k==='g'?'#mcpg':'#mcpp');c.innerHTML=mcPanel(k,x);mcEnlazarLineas();g=$(`#mcgraf .mvc[data-r="${id}"]`);}
   if(g){g.classList.add('foco');g.closest('.movp').classList.add('mcon');
     const car=$('#mcgraf .mcdos');if(car&&car.scrollWidth>car.clientWidth+4){const pn=g.closest('#mcpg,#mcpp');car.scrollTo({left:pn.offsetLeft-car.offsetLeft,behavior:'smooth'});}}
@@ -3505,30 +3520,53 @@ function mcFoco(id){
    hover o el foco de teclado); C «Tu proyecto en 65»: una barra Entrar / Esperar / Salir que baja a cada grupo, con
    scrollspy */
 let mcFocoDef=null,mcFocoAct=null,mcEspia=null;
-function mcEnFoco(id){const C=$('#mcfoco');if(!C||!mcG)return;if(!id){C.innerHTML='';mcFocoAct=null;return;}if(id===mcFocoAct)return;
-  const x=mcG.con.find(z=>z.o.id===id);if(!x){C.innerHTML='';return;}mcFocoAct=id;
-  const o=x.o,s=mcSeñal(o),et=mcEnKM(o)?etapaDe(o.n):null,W=Math.max(260,Math.round(C.clientWidth||300));
-  const cab=`<p class="eti">En foco</p><button type="button" class="mcfocob" data-r="${o.id}" aria-label="${o.n}: abrir su ficha">
-      <span class="mcfocon"><b>${o.n}</b><span class="sen ${s.cls}">${s.icono} ${s.palabra}</span></span>
-      <span class="mcfocod">${et&&et.n?et.n+' · ':''}<span${src('t')}>${mcPts(x.d)} 2022→2024</span> · <span class="mcfocover">Ver la ficha →</span></span>`;
-  const lado=$('#v-radar .mclado');if(lado)lado.classList.remove('sinfoco');
-  C.innerHTML='<div class="mcfocoi">'+cab+'</button></div>';const libre=C.clientHeight-C.firstElementChild.offsetHeight-12;
-  const Hf=Math.max(110,Math.min(340,Math.round(libre)));
-  C.innerHTML=cab+moviPanel([x],'',x.d>=0?'+':'−',W,Hf,true,110)+'</button>';
-  C.querySelector('.mcfocob').onclick=()=>mcAbrir(o.id);mcAjustarLado();}
-/* si la columna no entra en la pantalla, se va «En foco» (nunca un scroll dentro de la columna) */
+/* vuelta T · «Tu ventana»: la búsqueda de la tarjeta en foco (Google, la misma serie de Gana/Pierde) hasta 2024 y, desde
+   ahí, el cono medido (CONO) hasta el año de la ventana del perfil (PERFIL[cliente].hasta, a h años). Misma cuenta y mismo
+   estilo que el punteado de la ficha (recSeries: base + percentil, recortado a 0–100). El cono mide la búsqueda, así que
+   vale para las 65 tarjetas, también las que tienen menos de tres capas (la ficha sólo lo dibuja con tres o más). */
+function mcVentanaDatos(id){const v=GREL[id];if(!v)return null;const b=v[ANIO_G-2004];if(b==null)return null;
+  const P=PERFIL[cliente]||PERFIL.premium,h=P.h,cl=q=>Math.max(0,Math.min(100,q));
+  const pts=[[ANIO_G,b,b,b,b,b]];for(let k=1;k<=h;k++){const c=CONO[k];if(c)pts.push([ANIO_G+k,cl(b+c['50']),cl(b+c['5']),cl(b+c['20']),cl(b+c['80']),cl(b+c['95'])]);}
+  const c=CONO[h];
+  /* probabilidad de que suba: dónde cae el cambio 0 entre los percentiles medidos, interpolando en línea recta entre los
+     dos que lo encierran (20–50 o 50–80; 5–20 o 80–95 en los extremos). Es una interpolación, no un percentil medido */
+  const Q=[[5,c['5']],[20,c['20']],[50,c['50']],[80,c['80']],[95,c['95']]];let p0=null;
+  if(0<=Q[0][1])p0=5;else if(0>=Q[4][1])p0=95;else for(let i=0;i<4;i++){const [pa,va]=Q[i],[pb,vb]=Q[i+1];if(va<=0&&0<=vb){p0=pa+(pb-pa)*(0-va)/(vb-va);break;}}
+  return {P,h,b,pts,lo:Math.round(cl(b+c['20'])),hi:Math.round(cl(b+c['80'])),sube:Math.round((100-p0)/10)};}
+function mcVentanaSVG(o,D,W,H){const L=36,R=14,T=12,B=22,y0=2016,y1=D.P.hasta,X=y=>L+(y-y0)/(y1-y0)*(W-L-R),Y=q=>T+(1-q/100)*(H-T-B);
+  const v=GREL[o.id],lin=[];for(let y=y0;y<=ANIO_G;y++){const q=v[y-2004];if(q!=null)lin.push(X(y).toFixed(1)+','+Y(q).toFixed(1));}
+  const area=(i,j)=>'M'+D.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[j]).toFixed(1)).join(' L')+' L'+D.pts.slice().reverse().map(p=>X(p[0]).toFixed(1)+','+Y(p[i]).toFixed(1)).join(' L')+'Z';
+  const col='var(--s1)',xh=X(ANIO_G),xv=X(y1),izq=W-R-xv<70;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.n}: búsqueda mundial ${y0}–${ANIO_G} y lo que se movió en casos parecidos hasta ${y1}">
+    ${[0,50,100].map(q=>`<line x1="${L}" x2="${W-R}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--linea)" stroke-dasharray="${q?'3 4':'0'}"/><text x="${L-8}" y="${Y(q)+4}" text-anchor="end" fill="var(--tinta-2)">${q}</text>`).join('')}
+    <path d="${area(2,5)}" fill="${col}" opacity=".10"/><path d="${area(3,4)}" fill="${col}" opacity=".22"/>
+    <polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${lin.join(' ')}"/>
+    <polyline fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 4" points="${D.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>
+    <circle cx="${xh}" cy="${Y(D.b)}" r="4.5" fill="${col}"/>
+    <line x1="${xh}" x2="${xh}" y1="${T}" y2="${H-B}" stroke="var(--tinta)" stroke-dasharray="2 3" opacity=".5"/>${!izq||xv-xh>130?`<text x="${xh-4}" y="${T+10}" text-anchor="end" fill="var(--tinta-2)">hoy</text>`:`<text x="${xh-4}" y="${H-B-6}" text-anchor="end" fill="var(--tinta-2)">hoy</text>`}
+    <line x1="${xv}" x2="${xv}" y1="${T}" y2="${H-B}" stroke="var(--tinta)" stroke-width="1.5"/><text x="${izq?xv-4:xv+4}" y="${T+10}" text-anchor="${izq?'end':'start'}" fill="var(--tinta)">tu ventana · ${y1}</text>
+    ${[y0,2020,ANIO_G].map(y=>`<text x="${X(y)}" y="${H-6}" text-anchor="middle" fill="var(--tinta-2)">${y}</text>`).join('')}</svg>`;}
+function mcEnFoco(id){const movil=innerWidth<600,C=movil?$('#mcpv'):$('#mcfoco');if(!C||!mcG)return;if(!id){C.innerHTML='';mcFocoAct=null;return;}if(id===mcFocoAct&&C.innerHTML)return;
+  const o=REC.find(z=>z.id===id),D=o&&mcVentanaDatos(id);if(!D){C.innerHTML='';return;}mcFocoAct=id;
+  const s=mcSeñal(o),P=D.P,ej=P.d.split(' · ').slice(1).join(' · '),W=Math.max(260,Math.round(C.clientWidth||300));
+  const cab=`<p class="eti">Tu ventana</p><p class="mcvsec">${P.n} · producís en ${P.prod} · decidís para ${P.hasta}${ej?` · ${/,/.test(ej)?'como '+ej:ej}`:''}</p>
+    <button type="button" class="mcfocob" data-r="${o.id}" aria-label="${o.n}: abrir su ficha"><span class="mcfocon"><b>${o.n}</b><span class="sen ${s.cls}">${s.icono} ${s.palabra}</span></span><span class="mcfocod"><span class="mcfocover">Ver la ficha →</span></span></button>`;
+  const pie=`<p class="mcvlect"><span${src('t','cono medido: 224 tramos de la historia de la búsqueda')}>En ${P.hasta}, 6 de cada 10 casos parecidos quedaron entre ${D.lo} y ${D.hi}.</span> Que suba desde hoy: ${D.sube} de cada 10.</p>
+    <p class="mcvpie">No es un pronóstico: es cuánto se movió la búsqueda en 224 casos parecidos.</p>`;
+  const lado=$('#v-radar .mclado');if(lado&&!movil)lado.classList.remove('sinfoco');
+  let Hf=110; // celular: el carrusel queda fijo arriba, que no tape las tarjetas
+  if(!movil){C.innerHTML='<div class="mcfocoi">'+cab+pie+'</div>';Hf=Math.min(320,C.clientHeight-C.firstElementChild.offsetHeight-16);
+    if(Hf<100){C.innerHTML='';mcFocoAct=null;if(lado)lado.classList.add('sinfoco');return;}} // menos de 100 px para el gráfico: se va el bloque entero
+  C.innerHTML=cab+mcVentanaSVG(o,D,W,Hf)+pie;
+  C.querySelector('.mcfocob').onclick=()=>mcAbrir(o.id);if(!movil)mcAjustarLado();}
+/* si la columna no entra en la pantalla, se va «Tu ventana» (nunca un scroll dentro de la columna) */
 function mcAjustarLado(){const a=$('#v-radar .mclado');if(!a||innerWidth<1000)return;if(!a.clientHeight){requestAnimationFrame(()=>{if(a.clientHeight){mcFocoAct=null;mcEnFoco(mcFocoDef);}});return;}
-  const f=$('#mcfoco');if(a.scrollHeight>a.clientHeight+1||(f&&f.clientHeight<150)){a.classList.add('sinfoco');
+  const f=$('#mcfoco');if(a.scrollHeight>a.clientHeight+1||(f&&f.clientHeight<260)){a.classList.add('sinfoco');
     // sin «En foco», los dos gráficos crecen hasta llenar la columna (sin hueco entre ellos y la barra)
-    const g=$('#mcgraf'),c=$('#mc65');if(g&&c&&mcG){const hueco=c.offsetTop-(g.offsetTop+g.offsetHeight)-14;
+    const g=$('#mcgraf');if(g&&mcG){const hueco=Math.round(a.getBoundingClientRect().bottom-g.getBoundingClientRect().bottom)-14;
       if(hueco>16){mcG.Hh=Math.min(260,mcG.Hh+Math.floor(hueco/2));$('#mcpg').innerHTML=mcPanel('g');$('#mcpp').innerHTML=mcPanel('p');mcEnlazarLineas();}}}}
-function mc65(L){const C=$('#mc65');if(!C)return;const por={};L.forEach(o=>{const k=mcSeñal(o).estado;por[k]=(por[k]||0)+1;});
-  const esp=vinculo==='propia'?'Explorar':'Esperar',G=[['entrar','▲ Entrar'],['esperar','■ '+esp],['salir','▼ Salir'],['sin-dato','○ Sin señal']].filter(([k])=>por[k]),n=L.length;
-  C.innerHTML=`<p class="eti">Tu proyecto en ${n}</p><div class="mc65b">${G.map(([k,t])=>`<a href="#mcgr-${k}" data-k="${k}" class="s-${k}" style="flex:${por[k]}" aria-label="${t.slice(2)}: ${por[k]}"></a>`).join('')}</div>
-    <p class="mc65t">${G.map(([k,t])=>`<a href="#mcgr-${k}" data-k="${k}" class="${SEN[k]?SEN[k].cls:''}">${t} <span>${por[k]}</span></a>`).join('')}</p>`;
-  C.querySelectorAll('a[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$(`#mcgr-${a.dataset.k}`);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});});}
 function mcEspiar(){if(mcEspia)mcEspia.disconnect();const secs=$$('#mctend .mcgr');if(!secs.length)return;
-  const marcar=k=>{$$('#mc65 a[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+  const marcar=k=>{ // el grupo que está en pantalla decide la tarjeta de «Tu ventana» por defecto
     const sec=$(`#mcgr-${k}`),c=sec&&[...sec.querySelectorAll('.mcf')].find(e=>!e.hidden);mcFocoDef=c?c.dataset.r:null;if(!$('#mctend .mcf.foco'))mcEnFoco(mcFocoDef);};
   const vis=new Map();mcEspia=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.dataset.k,e.isIntersecting?e.intersectionRatio:0));
     const k=[...secs].map(x=>x.dataset.k).find(k=>vis.get(k)>0);if(k)marcar(k);},{rootMargin:'-80px 0px -45% 0px',threshold:[0,.01,.2]});
@@ -3537,7 +3575,8 @@ document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.close
 /* el carrusel del celular: las pestañas «Gana · Pierde» marcan cuál se ve y se pueden tocar */
 function mcCarrusel(){const car=$('#mcgraf .mcdos'),ps=$$('#mcgraf .mcpest button');if(!car||!ps.length)return;
   ps.forEach(b=>b.onclick=()=>{const pn=car.children[+b.dataset.i];car.scrollTo({left:pn.offsetLeft-car.offsetLeft,behavior:'smooth'});});
-  car.addEventListener('scroll',()=>{const i=car.scrollLeft>car.scrollWidth/4?1:0;ps.forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));},{passive:true});}
+  car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/Math.max(1,car.children[1].offsetLeft-car.children[0].offsetLeft));ps.forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));},{passive:true});
+  if($('#mcpv')){mcFocoAct=null;mcEnFoco(mcFocoDef);}}
 function mcEnlazarLineas(){$$('#mcgraf .mvc').forEach(g=>{if(g.dataset.ok)return;g.dataset.ok=1;const ir=()=>mcAbrir(g.dataset.r);g.setAttribute('tabindex','0');g.setAttribute('role','button');
   g.addEventListener('click',ir);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ir();}});
   g.addEventListener('mouseenter',()=>{if(mcExtra)return;mcFocoLinea(g.dataset.r,true);});g.addEventListener('mouseleave',()=>{if(mcExtra)return;mcFocoLinea(g.dataset.r,false);});});}
@@ -3558,8 +3597,8 @@ function mcGrafica(L){
        vista; cada línea se conecta con su tarjeta (mcFoco) */
     const angosto=W<560,Wc=movil?Math.round((W-32)*0.88):W,Hh=150,Rx=movil?168:angosto?150:200; // celular: el ancho del panel del carrusel (88 %)
     mcG={G,P,ga,pi,con,Wc,Hh,Rx};
-    h=`<div class="mcpest" role="tablist" aria-label="Gráfico"><button type="button" role="tab" data-i="0" aria-selected="true">Gana</button><button type="button" role="tab" data-i="1" aria-selected="false">Pierde</button></div>
-      <div class="mcdos"><div id="mcpg">${mcPanel('g')}</div><div id="mcpp">${mcPanel('p')}</div></div>
+    h=`<div class="mcpest" role="tablist" aria-label="Gráfico"><button type="button" role="tab" data-i="0" aria-selected="true">Gana</button><button type="button" role="tab" data-i="1" aria-selected="false">Pierde</button>${movil?'<button type="button" role="tab" data-i="2" aria-selected="false">Tu ventana</button>':''}</div>
+      <div class="mcdos"><div id="mcpg">${mcPanel('g')}</div><div id="mcpp">${mcPanel('p')}</div>${movil?'<div id="mcpv" class="mcfoco"></div>':''}</div>
       <p class="mcfuente"><span data-src="gm" tabindex="0">Google, todo el mundo · 2022→2024 · +50 = subió 50 puntos <span class="ifu" aria-hidden="true">i</span></span></p>`;
   }else{
     const F=L.map(o=>({o,y:tvMaxAnio(o.id).my})).filter(x=>x.y).sort((a,b)=>a.y-b.y||a.o.n.localeCompare(b.o.n));
@@ -3655,7 +3694,7 @@ function pintarRadar(){
   if(!mcRz){mcRz=true;let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vista==='radar'){mcGrafica(mcLista());mcFocoAct=null;mcEnFoco(mcFocoDef);mcAjustarLado();}},200);});}
   mcQ='';mcCat='todos';
   const L=mcLista();
-  mcGrafica(L);mcTend(L);mc65(L);mcEspiar();
+  mcGrafica(L);mcTend(L);mcEspiar();
   setTimeout(()=>{try{window.pintarGancho&&window.pintarGancho();}catch(e){}},0); // El brief vive más abajo, en otro bloque
 }
 

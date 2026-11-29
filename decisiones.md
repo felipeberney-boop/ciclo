@@ -4672,3 +4672,43 @@ y cuánto pesarían en `app/fotos/`».
   `felipeberney-boop.github.io/ciclo/` y con referer `ciclo-udesa.netlify.app`.
 - No se bajó nada. Si el martes la red de la facu bloquea Vogue, las tarjetas quedan como cajas grises, con el nombre y
   los datos, y la app sigue funcionando.
+
+## 2026-11-29 · Vuelta T, punto 1: «Tu ventana» en lugar de «En foco» y «Tu proyecto en 65»
+
+Pedido: «La barra Entrar / Esperar / Salir no aporta: repite los títulos de los grupos… "En foco" tampoco alcanza…
+Lo que falta es información que dependa del proyecto… "En foco" pasa a ser "Tu ventana"… la línea de la tarjeta en
+foco, más el cono medido (CONO) estirado hasta el año de la ventana del perfil».
+
+- **Sale «Tu proyecto en 65»** (la barra, su HTML y su función). El observador de los grupos queda, pero sólo para elegir
+  la tarjeta por defecto (la primera del grupo que está en pantalla); ya no marca nada.
+- **«Tu ventana»**, de arriba hacia abajo:
+  - la línea del sector, sacada de `PERFIL`: «Fast fashion · producís en 6 semanas · decidís para 2026 · como Zara, H&M,
+    Shein»; para el diseñador emergente, «… decidís para 2030 · colección propia»;
+  - el nombre de la tarjeta en foco, con su señal y «Ver la ficha →»;
+  - el gráfico: la búsqueda de Google (la misma serie que Gana/Pierde) de 2016 a 2024 en línea llena y, desde 2024
+    (`ANIO_G`) hasta `PERFIL.hasta`, el cono, con la franja 20–80 más marcada, la 5–95 más clara y la mediana punteada;
+    una marca «hoy» y otra «tu ventana · 2026». Es la misma cuenta que el punteado de la ficha (`recSeries`: base +
+    percentil de `CONO[h]`, recortado a 0–100); `h` es `PERFIL[cliente].h`, 2 para fast fashion y 6 para el diseñador
+    emergente;
+  - una oración con números a la distancia de la ventana: «En 2026, 6 de cada 10 casos parecidos quedaron entre 23 y 49.
+    Que suba desde hoy: 4 de cada 10.» (Tweed, fast fashion). El 6 de cada 10 es la franja 20–80. La probabilidad de
+    subir sale de dónde cae el cambio 0 entre los dos percentiles que lo encierran, interpolando en línea recta: es una
+    interpolación, no un percentil medido, y así lo dice el código;
+  - el pie: «No es un pronóstico: es cuánto se movió la búsqueda en 224 casos parecidos.»
+- **Lo mismo cambia con el sector.** Para Tweed, fast fashion ve un cono corto hasta 2026 (entre 23 y 49) y el diseñador
+  emergente uno largo hasta 2030 (entre 11 y 66). La probabilidad de subir da 4 de cada 10 en los dos, porque la mediana
+  del cono es apenas negativa a 2 y a 6 años (−3,6 y −8,1).
+- **Ojo, alguien lo va a preguntar:** el cono mide la búsqueda de Google, así que «Tu ventana» lo dibuja para las 65
+  tarjetas, también las que tienen menos de tres capas. La ficha, en cambio, sólo dibuja el punteado con tres capas o
+  más (con una o dos muestra cada capa en su franja). No es una contradicción: acá hay una sola serie, la búsqueda, y el
+  cono se midió justamente sobre ella.
+- **Alto.**
+  - El bloque ocupa lo que dejó la barra y su gráfico se estira hasta 320 px.
+  - Si al gráfico le quedan menos de 100 px, se va el bloque entero, nunca aparece un scroll interno, y los gráficos de
+    arriba crecen. Pasa en 1280×800.
+  - En 1440×900 y 1920×1080 la columna llega al piso sin hueco.
+- **Celular:** es la tercera pestaña del carrusel, «Gana · Pierde · Tu ventana», más compacta (gráfico de 110 px, la
+  línea del sector en un renglón) para que el carrusel fijo no tape las tarjetas.
+
+Capturas en `diseno/rediseno_2026-11-24/T/`, antes y después, para fast fashion y diseñador emergente en 1280×800,
+1440×900, 1920×1080 y 393 (con la pestaña «Tu ventana»). `probar_demo.js` 8 de 8.

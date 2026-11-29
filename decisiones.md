@@ -4731,3 +4731,14 @@ Gana/Pierde… (Ajustá la redacción a cómo se calcula de verdad la señal: re
   en la compu. Las etiquetas se juntan hasta 22 px (antes, 28 fijos) para que cinco nombres entren en ese alto.
 - **Arreglo de paso:** cuando «Tu ventana» no entraba una vez, Gana / Pierde crecían y ya no volvían a su alto, así que
   el bloque no volvía a aparecer. Ahora vuelven a su alto base antes de medir.
+
+## 2026-11-29 · Vuelta T, punto 3: el nombre del proyecto no se corta adentro de una opción
+
+Pedido: «`PROYECTO Verano 27 · Mujer · Para una marca · Fast fashion` parte "Fast / fashion" en dos renglones en 1440.
+Que no se corte adentro de una opción».
+
+- `pyResumen()` devuelve cada opción en un `<span class="pyp">` con `white-space:nowrap`, y el nombre del proyecto
+  también. El renglón se parte sólo entre opciones: en 1440 queda «Verano 27 · Mujer · Para una marca ·» y abajo
+  «Fast fashion».
+- Vale en los tres lugares donde aparece: la línea de Mis ciclos, el perfil de un link y la lista de proyectos de Tu
+  cuenta. El nombre que escribe la persona sigue pasando por `pyEsc`.

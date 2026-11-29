@@ -154,7 +154,15 @@ GitHub Pages publishes `app/` with no build command (`.github/workflows/publicar
   no good candidate (neoprene, espiga, pitón, vaca, paisley, botinetas, chatitas, guillerminas). Three archive ideas for El
   brief (not built) in `diseno/rediseno_2026-11-24/M/5_brief/ideas_brief.html`: archive is 2012–2021 only (photos
   2010–2023, corrected search 2010–2024, nothing from the 80s or 90s).
-- **Vuelta S (24/11, last).** Mis ciclos: `.mclayout` puts an `aside.mclado` (4 columns, sticky: `#perfilrad`, the two
+- **Vuelta R (29/11, last, before presenting).** Mis ciclos' aside is a full-height flex column (`height:calc(100vh−88px)`,
+  no inner scroll): A Gana/Pierde; B «En foco» (`mcEnFoco(id)`: one card's 2016→2024 line, default = first card of the group
+  on screen, changes on hover/focus, click opens the ficha; flex:1 and its chart stretches 110–340 px); C «Tu proyecto en
+  65» (`mc65()`: stacked Entrar/Esperar/Salir bar and text links to `#mcgr-<k>`, scrollspy `mcEspiar()`). `mcAjustarLado()`
+  hides B (`.sinfoco`) when it doesn't fit and then grows A's charts. Phones: `.mcpest` tabs «Gana · Pierde» over the
+  carousel. Explorar: `.rtcambiar` «Cambiar» next to the recorrido name and `#rtprueba` «Probá también» chips. Every enabled
+  button shows the pointer; `.legi` legend items are pills. Comma selectors need `:not(#g1)…` on every part, not only the
+  last. The Pages workflow runs two jobs (subir → publicar) and `cancel-in-progress: false`.
+- **Vuelta S (24/11).** Mis ciclos: `.mclayout` puts an `aside.mclado` (4 columns, sticky: `#perfilrad`, the two
   charts stacked, one source line) next to `.mcprin` (8 columns, Mis tendencias 3 per row). No details/toggle any more.
   `mcFoco(id)` links a card and its line (hover on desktop, first tap on phones): the line thickens, the others fade
   (`.movp.mcon`), and an attribute outside the top five gets its line added to the right panel while focused

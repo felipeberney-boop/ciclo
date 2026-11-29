@@ -628,6 +628,15 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v1.92 · 29/11/2026 · Vuelta R: la columna de Mis ciclos completa, antes de presentar
+
+Mis ciclos tiene una columna lateral del alto de la pantalla: Gana / Pierde, «En foco» (la línea de cualquier tarjeta, con
+hover, teclado o el grupo en pantalla) y «Tu proyecto en 65», una barra que baja a cada grupo con scrollspy; en el
+celular, pestañas «Gana · Pierde» en el carrusel. Explorar dice «Cambiar» al lado del nombre del recorrido y suma «Probá
+también». Lo que se toca, se nota (cinco ajustes de affordance). «Publicar la app» deja de fallar una de cada tres veces
+(dos jobs). Antes, en las vueltas O a S del 24/11: el layout C y el título «Qué diseñar. Y cuándo.», la columna lateral
+con tarjeta y línea de la mano, y el texto de relleno afuera.
+
 ## v1.91 · 24/11/2026 · Vuelta N: tarjetas firmes, «¿Lo viste venir?» y Tu archivo
 
 Las tarjetas ya no se desarman (un valor largo aplastaba la etiqueta) y los atributos sin foto van al final. Explorar

@@ -4634,3 +4634,41 @@ Corregido y regenerado (33).
 10. La ⓘ de la línea de fuente es chica (16 px) para tocar en el celular.
 
 Capturas `R/3_affordance/despues_*`. `probar_demo.js` 8 de 8.
+
+## 2026-11-29 · Vuelta R, punto 4: los mails de «Run failed»
+
+Pedido: «Llegan todo el tiempo mails de que falla "Publicar la app"… Sospecho de `cancel-in-progress: true`».
+
+**La causa real no era la cancelación.** De las últimas 15 corridas fallaron 6, y ninguna figura como «cancelled». En
+todas las que fallaron (`gh run view --log-failed`):
+- `upload-pages-artifact` sube el paquete bien: «Artifact github-pages.zip successfully finalized».
+- Medio segundo después, `deploy-pages` no lo encuentra: «Fetching artifact metadata failed… No artifacts named
+  "github-pages" were found for this workflow run».
+
+Es una carrera con la API de artifacts de GitHub: el deploy pedía el paquete en el mismo job, apenas subido, y a veces
+todavía no estaba visible.
+
+**El arreglo** (`.github/workflows/publicar_app.yml`), como la plantilla oficial de Pages:
+- dos jobs, «subir» y «publicar» (`needs: subir`), así el deploy arranca cuando el paquete ya terminó de registrarse;
+- `cancel-in-progress: false`, que es lo que GitHub recomienda para Pages, aunque no era la causa.
+
+Las 4 corridas posteriores salieron bien. No hace falta tocar nada en la web (Settings → Pages ya publica con GitHub
+Actions).
+
+## 2026-11-29 · Vuelta R, punto 5: las fotos que vienen de afuera
+
+Pedido: «Contá cuántas imágenes de la app vienen de afuera y fijate si cargan desde la URL publicada… decime cuántas son
+y cuánto pesarían en `app/fotos/`».
+
+- **En las pantallas de hoy, 542 fotos distintas** se cargan de `assets.vogue.com`: las tarjetas (`FOTO_ATR`, 116), las
+  opciones de Diseñar, los encargos y el archivo de El brief, el home, Preguntar y las referencias de Diseñar.
+- Hay otras 179 en `GATE_FOTOS`, la entrada vieja de tres preguntas, que no se muestra desde el 24/11.
+- Aparte, «Preguntale a CICLO» muestra looks parecidos sacados del índice de **14.000** looks: esas no se pueden
+  empaquetar todas.
+- **Peso estimado:** 113 KB por foto en promedio a 640 px (muestra de 30, todas con respuesta 200), así que unos
+  **60 MB** para las 542. Es más que el límite de 16 MB por archivo de un artifact, pero entra en Pages y en Netlify.
+  Achicadas a 400 px y en WebP serían bastante menos, pero no lo medí.
+- **Cargan desde la URL publicada:** la misma foto respondió 200 (145 KB) pedida con referer
+  `felipeberney-boop.github.io/ciclo/` y con referer `ciclo-udesa.netlify.app`.
+- No se bajó nada. Si el martes la red de la facu bloquea Vogue, las tarjetas quedan como cajas grises, con el nombre y
+  los datos, y la app sigue funcionando.

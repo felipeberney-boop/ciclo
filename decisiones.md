@@ -4571,3 +4571,23 @@ celular, que no tiene «En foco», sí la sigue agregando.
 
 Capturas en `diseno/rediseno_2026-11-24/R/1_columna/`: `antes_*` y `despues_*` en las tres pantallas y en el celular,
 el hover, el click en «Salir» y las pestañas. `probar_demo.js` 8 de 8 en los dos anchos.
+
+## 2026-11-29 · Vuelta R, punto 2: Explorar, que se note que el recorrido se cambia
+
+Pedido: «no se entiende que se puede cambiar de atributo… que se lea como un selector ("Jeans baggy ▾ Cambiar"), que
+esté a la vista arriba del gráfico y que tenga un estado de hover claro. Si hace falta, sumar debajo "Probá también:"
+con 3 o 4 atributos cercanos».
+
+- Al lado del nombre (que ya era el selector, azul y con ⌄) va un botón «Cambiar»: una píldora azul de contorno que se
+  llena con el hover o el foco. Abre el mismo panel con buscador. El nombre también marca el hover con un fondo azul
+  claro.
+- Debajo, en su propia fila: «Probá también:» con 3 o 4 atributos de la misma categoría, como chips (por ejemplo, para
+  Jeans baggy: Jeans rectos, Jeans skinny, Buzo y Cargo). Si la categoría tiene menos de 3, se completa con su familia
+  (Cortes y prendas, Materiales, Estampas, Detalles), sólo con atributos que tienen foto. Un toque cambia el recorrido.
+- Revisado en la compu y en el celular (`R/2_explorar/rec_antes_*`, `rec_despues_*`, `rec_hover_1440`).
+
+De paso, un error de CSS mío. En las reglas con dos selectores separados por coma, el refuerzo de especificidad
+(`:not(#g1)…`) quedaba sólo en el segundo, y el primero (`:hover`) perdía. Pasaba en el hover de «Cambiar», de los chips
+y de la barra «Tu proyecto en 65». Corregido en las cuatro reglas.
+
+`probar_demo.js` 8 de 8 en los dos anchos.

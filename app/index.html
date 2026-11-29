@@ -2599,7 +2599,7 @@ html body .app #v-radar .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not
   html body .app #v-radar .mc65 .eti:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin:0 0 8px!important}
   html body .app #v-radar .mc65b:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;height:14px;gap:2px;border-radius:7px!important;overflow:hidden}
   html body .app #v-radar .mc65b a:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block;opacity:.45;transition:opacity .15s}
-  html body .app #v-radar .mc65b a.on,html body .app #v-radar .mc65b a:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){opacity:1}
+  html body .app #v-radar .mc65b a.on:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app #v-radar .mc65b a:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){opacity:1}
   html body .app #v-radar .mc65b a.s-entrar:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:var(--act-entrar)}
   html body .app #v-radar .mc65b a.s-esperar:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:var(--act-esperar)}
   html body .app #v-radar .mc65b a.s-salir:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:var(--act-salir)}
@@ -2607,7 +2607,7 @@ html body .app #v-radar .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not
   html body .app #v-radar .mc65t:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0!important;font-size:15px}
   html body .app #v-radar .mc65t a:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){text-decoration:none;padding-bottom:1px;border-bottom:2px solid transparent}
   html body .app #v-radar .mc65t a span:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){color:var(--tinta-2)}
-  html body .app #v-radar .mc65t a:hover,html body .app #v-radar .mc65t a.on:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border-bottom-color:currentColor}
+  html body .app #v-radar .mc65t a:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app #v-radar .mc65t a.on:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border-bottom-color:currentColor}
   html body .app #v-radar .mcgr:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){scroll-margin-top:72px}
 }
 /* poca altura: primero se va «En foco», nunca aparece un scroll en la columna */
@@ -2623,6 +2623,13 @@ html body .app #v-radar .mclado.sinfoco .mcfoco:not(#g1):not(#g2):not(#g3):not(#
 @media (min-width:1000px){html body .app #v-radar .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){flex:1 1 auto;min-height:0;overflow:hidden}
   html body .app #v-radar .mc65:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin-top:0!important;flex:none}}
 html body .app #v-radar .mclado.sinfoco .mc65:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin-top:auto!important}
+/* vuelta R · Explorar: que se lea que el recorrido se cambia */
+html body .app #v-recorridos .rtcambiar:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){align-self:center;font:500 15px var(--sf);letter-spacing:0;padding:6px 14px;border:1.5px solid var(--accion);border-radius:999px!important;background:#fff;color:var(--accion);cursor:pointer;margin-left:6px}
+html body .app #v-recorridos .rtcambiar:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app #v-recorridos .rtcambiar:focus-visible:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:var(--accion);color:#fff}
+html body .app #v-recorridos .rtsel #rtbtn:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:rgba(0,102,204,.07)}
+html body .app #v-recorridos .rtprueba:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 0;font-size:15px;color:var(--tinta-2);flex:1 0 100%;order:3;max-width:none!important}
+html body .app #v-recorridos .rtchip:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font:400 15px var(--sf);padding:6px 14px;border:1px solid var(--linea);border-radius:999px!important;background:#fff;color:var(--tinta);cursor:pointer}
+html body .app #v-recorridos .rtchip:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app #v-recorridos .rtchip:focus-visible:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border-color:var(--tinta);background:var(--paper,#f5f5f7)}
 html body .app #cuentacuerpo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:calc(8*var(--g-col) + 7*var(--g-med))}
 html body .app #v-cuenta .cusec:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:none!important}
 html body .app #v-cuenta .cuyo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:grid!important;grid-template-columns:var(--g-col) minmax(0,1fr) auto;column-gap:var(--g-med)!important}
@@ -2878,11 +2885,12 @@ La búsqueda de cada término se divide por el promedio de los 35 términos de m
       <div class="ciclos" id="ciclos"></div>
       <section class="exrec" aria-labelledby="rtitulo">
         <div class="exrecab">
-          <h2 id="rtitulo"><span>El recorrido de</span> <span class="rtsel"><select id="rsel" class="sr" tabindex="-1" aria-hidden="true"></select><button type="button" id="rtbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="rtpanel"><span id="rtnom"></span><svg class="rtflecha" aria-hidden="true" viewBox="0 0 16 10" width="16" height="10"><path d="M1.5 1.5 8 8l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></h2>
+          <h2 id="rtitulo"><span>El recorrido de</span> <span class="rtsel"><select id="rsel" class="sr" tabindex="-1" aria-hidden="true"></select><button type="button" id="rtbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="rtpanel"><span id="rtnom"></span><svg class="rtflecha" aria-hidden="true" viewBox="0 0 16 10" width="16" height="10"><path d="M1.5 1.5 8 8l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span><button type="button" class="rtcambiar" aria-haspopup="dialog" aria-controls="rtpanel">Cambiar</button></h2>
           <div class="rtpanel" id="rtpanel" role="dialog" aria-label="Elegí un atributo" hidden>
             <input type="search" id="rtq" placeholder="Buscar entre los 65" autocomplete="off" aria-label="Buscar un atributo">
             <div id="rtlista"></div>
           </div>
+          <p class="rtprueba" id="rtprueba"></p>
         </div>
         <div class="decide" id="rdecide" aria-live="polite"></div>
         <div class="lys">
@@ -5598,12 +5606,17 @@ function rtAncho(){const f=$('#rsel');if(!f||f.selectedIndex<0)return;let m=$('#
 const RT_FAM=[['Cortes y prendas',t=>!['Estampa','Material','Detalles'].includes(t)],['Materiales',t=>t==='Material'],['Estampas',t=>t==='Estampa'],['Detalles',t=>t==='Detalles']];
 function rtPintar(){const o=REC.find(x=>x.id===recSel),b=$('#rtbtn'),q=mcNorm(($('#rtq')||{}).value||'');if(!b||!o)return;
   $('#rtnom').textContent=o.n.split(' /')[0];
+  /* vuelta R: «Probá también», 3 o 4 atributos de la misma categoría (si no alcanzan, de la misma familia) */
+  {const fam=RT_FAM.find(([,ok])=>ok(o.tipo)),cer=REC.filter(x=>x.id!==o.id&&x.tipo===o.tipo),mas=REC.filter(x=>x.id!==o.id&&x.tipo!==o.tipo&&fam&&fam[1](x.tipo)&&FOTO_ATR[x.id]);
+   const L=cer.concat(cer.length<3?mas:[]).slice(0,4),pr=$('#rtprueba');
+   if(pr){pr.innerHTML=L.length?`<span>Probá también:</span>${L.map(x=>`<button type="button" class="rtchip" data-r="${x.id}">${x.n.split(' /')[0]}</button>`).join('')}`:'';
+     pr.querySelectorAll('.rtchip').forEach(c=>c.onclick=()=>{recSel=c.dataset.r;pintarRecorridos();});}}
   $('#rtlista').innerHTML=RT_FAM.map(([fam,ok])=>{const its=REC.filter(x=>ok(x.tipo)&&(!q||mcNorm(x.n+' '+x.tipo).includes(q))).sort((a,b)=>a.n.localeCompare(b.n));
     return its.length?`<p class="eti">${fam}</p><div class="rtops">${its.map(x=>`<button type="button" data-r="${x.id}"${x.id===recSel?' aria-pressed="true"':''}>${x.n.split(' /')[0]}</button>`).join('')}</div>`:'';}).join('')||'<p class="rtnada">Nada con esa palabra.</p>';
   $$('#rtlista [data-r]').forEach(x=>x.onclick=()=>{recSel=x.dataset.r;rtCerrar();pintarRecorridos();});}
 function rtCerrar(){const pn=$('#rtpanel');if(pn)pn.hidden=true;$('#rtbtn')?.setAttribute('aria-expanded','false');}
 function rtAbrir(){const pn=$('#rtpanel');pn.hidden=false;$('#rtbtn').setAttribute('aria-expanded','true');$('#rtq').value='';rtPintar();$('#rtq').focus();}
-document.addEventListener('click',e=>{if(e.target.closest('#rtbtn')){const pn=$('#rtpanel');pn.hidden?rtAbrir():rtCerrar();return;}
+document.addEventListener('click',e=>{if(e.target.closest('#rtbtn,.rtcambiar')){const pn=$('#rtpanel');pn.hidden?rtAbrir():rtCerrar();return;}
   if(!e.target.closest('#rtpanel'))rtCerrar();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rtpanel')&&!$('#rtpanel').hidden){rtCerrar();$('#rtbtn').focus();}});
 document.addEventListener('input',e=>{if(e.target.id==='rtq')rtPintar();});

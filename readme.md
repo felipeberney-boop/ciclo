@@ -154,6 +154,37 @@ vistas de `entregas/entrega_4/capturas/` —Diseñar, el ciclo, el modelo, calza
 `node codigo/capturar_pantallas_de_la_app.js`. Las de entregas anteriores quedaron como estaban: `entregas/entrega_3/`
 (recorrido con la entrada de antes, y capturas del 03/11) y `entregas/entrega_2/capturas/`.
 
+### La demo sin red (plan B para el martes)
+
+Las fotos de pasarela se cargan desde assets.vogue.com. Si la red de la facu no deja, se bajan antes y la app las toma
+de una carpeta local. Desde la raíz del repo, con red, el lunes:
+
+```
+node codigo/bajar_fotos_offline.js            # baja 1.138 fotos a app/fotos_offline/ (unos 44 MB)
+node codigo/bajar_fotos_offline.js --contar   # sólo dice cuántas son, sin bajar nada
+```
+
+El martes, sin red:
+
+```
+cd app && python3 -m http.server 8000
+```
+
+y abrir **http://localhost:8000/?offline=1**.
+
+- **Qué baja.** Todas las fotos de Vogue que nombra la app, a 480 px: las tarjetas de Mis ciclos y Explorar, la ficha,
+  los pasos de Diseñar, El brief y su archivo, el home y las fotos por público. Además baja los 600 primeros looks de
+  la pared de Acerca de, a 160 px, y los cinco ejemplos de Preguntar.
+- **Qué no baja.** Los looks parecidos de Preguntar a una foto que sube la persona (salen de 14.000): sin red, esas
+  respuestas aparecen sin foto.
+- **Si se corta, se vuelve a correr.** Sigue desde donde quedó y no baja de nuevo lo que ya está.
+- **Qué hace `?offline=1`.** Usa una foto local sólo si está en `app/fotos_offline/indice.json`; lo que falte se sigue
+  pidiendo a Vogue. Sin `?offline=1`, la app no cambia.
+- **Qué más depende de la red.** Las tipografías (Google Fonts): sin red, la app usa las del sistema.
+- **No se publica.** `app/fotos_offline/` está en `.gitignore` porque son fotos de Vogue. Ojo con Netlify: el deploy
+  sube la carpeta `app/` desde el disco y no mira `.gitignore`. Antes de publicar en Netlify, hay que borrar
+  `app/fotos_offline/` o moverla.
+
 ## Hipótesis
 
 Cruzando lo que la pasarela propone con lo que la gente busca y lo que el mercado masivo vende, se

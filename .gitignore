@@ -2,3 +2,6 @@
 
 # Local Netlify folder
 .netlify
+
+# fotos de Vogue para la demo sin red (codigo/bajar_fotos_offline.js): no se publican
+app/fotos_offline/

@@ -4742,3 +4742,33 @@ Que no se corte adentro de una opción».
   «Fast fashion».
 - Vale en los tres lugares donde aparece: la línea de Mis ciclos, el perfil de un link y la lista de proyectos de Tu
   cuenta. El nombre que escribe la persona sigue pasando por `pyEsc`.
+
+## 2026-11-29 · Vuelta T, punto 4: plan B de las fotos para el martes (sin subir nada)
+
+Pedido: «armar `codigo/bajar_fotos_offline.js`, que baje sólo las fotos de las pantallas de la demo… a
+`app/fotos_offline/`, achicadas a 480 px. Esa carpeta va al `.gitignore`… Sumar un modo `?offline=1`… No correr el
+script: dejame el comando escrito en el readme».
+
+- **El script, sin correrlo.** Lo probé importando su función de extracción, que no baja nada, y con un pedido de
+  cabecera para confirmar que el CDN de Vogue acepta `w_480`: devuelve 57 KB por foto. Por eso no hace falta achicar en
+  la compu, se pide ya a 480 px. No usa dependencias (Node 18 o más), hace 3 intentos por foto y sigue desde donde quedó.
+- **Qué fotos.** Comparé lo que extrae con lo que la app pide de verdad, recorriendo todas las pantallas con Vogue
+  bloqueado, hasta que no faltó ninguna. Queda en 1.138 fotos, unos 44 MB:
+  - DIS 395, FOTO_ATR 109, GATE_FOTOS 172, los briefs 13 y el archivo 14 de El brief, a 480 px;
+  - los cinco ejemplos de Preguntar (`QEJ`);
+  - los 600 primeros looks de la pared de Acerca de, a 160 px. La pared los elige con una semilla fija, así que son
+    siempre los mismos; en 1440×900 muestra 340.
+- **Corrección a la vuelta R.** Ahí dije que las 179 de `GATE_FOTOS` eran de la entrada vieja y no se mostraban. No es
+  así: la app todavía usa parte de esas fotos (fotos por público), y el recorrido las pidió.
+- **`?offline=1`.**
+  - Todas las fotos generadas pasan por `vogueFoto()`. Con el modo, esa función devuelve
+    `fotos_offline/<id>__<archivo>` si la clave está en `app/fotos_offline/indice.json`, que se lee al arrancar.
+  - Las cinco del home, que están escritas en el HTML, se reescriben al cargar.
+  - Lo que no está en la carpeta se sigue pidiendo a Vogue. Sin `?offline=1`, nada cambia.
+  - Lo probé con una carpeta falsa (copias de una captura local, borradas después) y Vogue bloqueado: el home y las
+    tarjetas cargan de la carpeta.
+- **No se publica.** `app/fotos_offline/` está en `.gitignore`. El riesgo es Netlify: su deploy sube `app/` desde el
+  disco sin mirar `.gitignore`. Está avisado en el readme, en el script y en CLAUDE.md, y los deploys de acá en adelante
+  la excluyen.
+- **Sigue dependiendo de la red:** las tipografías (Google Fonts, sin red cae a las del sistema) y los looks parecidos
+  de Preguntar a una foto subida.

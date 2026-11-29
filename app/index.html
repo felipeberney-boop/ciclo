@@ -4478,7 +4478,15 @@ const FOTO_ATR={"jamplio":{"f":"63c2e25b7022d35c31c76518/00050-our-legacy-fall-2
 const FOTO_POS={'calzado/sandalias':'50% 90%','calzado/plataformas':'50% 88%','calzado/texanas':'50% 80%','accesorios/cinturon':'50% 45%','pantalones/largo':'50% 65%','pantalones/bermuda':'50% 60%','pantalones/capri':'50% 65%','faldas/midi':'50% 60%','accesorios/anteojos':'50% 15%',calzado_zapatillas:'50% 92%',enteritos_jardinero:'50% 45%',corset:'50% 30%',fleece:'50% 30%',tachas:'50% 30%',bordado:'50% 35%',organza:'50% 35%',encaje:'50% 40%',flecos:'50% 35%',jamplio:'50% 88%',jmedio:'50% 66%',calzado_mocasines:'50% 100%',pantalones_short:'50% 72%',plisado:'50% 78%',faldas_maxi:'50% 75%',faldas_mini:'50% 62%',enteritos_corto:'50% 60%',accesorios_tote:'50% 70%',cargo:'50% 80%',jajust:'50% 70%',capa:'50% 32%',vestidos_evase:'50% 55%',satenseda:'50% 40%',boucle:'50% 30%',popelina:'50% 35%',algodon:'50% 45%',corduroy:'50% 35%',seda:'50% 40%'};
 const fotoPos=id=>FOTO_POS[id]?` style="object-position:${FOTO_POS[id]}"`:'';
 const fotoCred=f=>`${f.d} · ${TEMP[f.s]||''} ${f.y} · Vogue Runway`;
-const vogueFoto=(f,w)=>{const i=f.indexOf('/');return `https://assets.vogue.com/photos/${f.slice(0,i)}/master/w_${w},c_limit/${f.slice(i+1)}`;};
+/* vuelta T · plan B sin red: con ?offline=1, las fotos de Vogue salen de app/fotos_offline/ si el archivo está ahí. La
+   carpeta la llena codigo/bajar_fotos_offline.js y no se publica (.gitignore): son fotos de Vogue. Su indice.json dice qué
+   hay; lo que no está se sigue pidiendo a Vogue. Sin ?offline=1 no cambia nada. */
+const OFFLINE=(()=>{if(!/[?&]offline=1(&|$)/.test(location.search))return null;
+  try{const x=new XMLHttpRequest();x.open('GET','fotos_offline/indice.json',false);x.send();return x.status===200?new Set(JSON.parse(x.responseText)):new Set();}catch(e){return new Set();}})();
+const offlineDe=k=>OFFLINE&&OFFLINE.has(k)?'fotos_offline/'+k.replace('/','__'):null;
+if(OFFLINE)document.querySelectorAll('img[src^="https://assets.vogue.com/photos/"]').forEach(im=>{ // las fotos del home están escritas en el HTML
+  const m=im.getAttribute('src').match(/photos\/([0-9a-f]+)\/master\/[^/]+\/([^/?]+)/);const o=m&&offlineDe(m[1]+'/'+m[2]);if(o)im.src=o;});
+const vogueFoto=(f,w)=>{const o=offlineDe(f);if(o)return o;const i=f.indexOf('/');return `https://assets.vogue.com/photos/${f.slice(0,i)}/master/w_${w},c_limit/${f.slice(i+1)}`;};
 const TEMP={S:'Spring',F:'Fall',R:'Resort',P:'Pre-Fall'};
 let K4=null;
 function kEtapaN(nm){if(!K4){const P=KM.rows.map(kZ),F=kFit(P,4);K4={F,N:kName(F.C,4)};}

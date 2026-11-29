@@ -245,3 +245,16 @@ Requires `npm install playwright` / `pip install pillow`.
   metrics are computed within each segment, synthetic Zara 2018–22/Mix datasets used only to demonstrate
   method, no footwear, menswear and womenswear mixed) are stated in the app's Método view and `readme.md`.
   Don't present results in ways that contradict them.
+
+## Vuelta T (29/11): «Tu ventana» y el plan B de las fotos
+
+- **Mis ciclos, la columna.** «Tu ventana» (`mcVentanaDatos`, `mcVentanaSVG`, `mcEnFoco`) reemplaza a «En foco» y a
+  «Tu proyecto en 65». Muestra la búsqueda de la tarjeta en foco y el cono `CONO` hasta `PERFIL[cliente].hasta`. En el
+  celular es la tercera pestaña del carrusel (`#mcpv`).
+- **Alto de los gráficos.** Gana / Pierde miden 130 px en la compu (`mcG.Hh0`) y crecen sólo si «Tu ventana» no entra
+  (`mcCrecerA`).
+- **Fotos sin red.** `codigo/bajar_fotos_offline.js` baja las fotos a `app/fotos_offline/` (está en .gitignore) y
+  `?offline=1` las usa.
+- **NO publicar `app/fotos_offline/` en Netlify:** el deploy con `--dir app` la subiría. Antes de deployar, borrarla
+  o moverla.
+

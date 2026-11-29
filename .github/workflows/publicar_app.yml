@@ -1,4 +1,8 @@
 # Publica la carpeta app/ en GitHub Pages cada vez que cambia: https://felipeberney-boop.github.io/ciclo/
+# 29/11: dos jobs (subir y publicar), como la plantilla oficial de Pages. Con uno solo, deploy-pages pedía el paquete
+# medio segundo después de subirlo y a veces la API todavía no lo tenía («No artifacts named "github-pages" were found»):
+# fallaba una corrida de cada tres y llegaba un mail de «Run failed». cancel-in-progress en false, como recomienda GitHub
+# para Pages: un deploy ya empezado termina, y el siguiente espera.
 name: Publicar la app
 on:
   push:
@@ -11,18 +15,22 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  publicar:
+  subir:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app
+  publicar:
+    needs: subir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4

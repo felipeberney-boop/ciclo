@@ -2580,6 +2580,49 @@ html body .app #v-radar .mcf.foco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):n
   html body .app #v-radar #mcgraf .mcfuente:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:12px!important;margin:2px 0 0!important}
 }
 @media (min-width:1000px){html body .app #v-recorridos .fpdat.expl:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:var(--g-med)!important}}
+/* ===== vuelta R · la columna lateral, completa: A Gana/Pierde, B En foco, C Tu proyecto en 65 ===== */
+html body .app #v-radar .mcpest:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none}
+html body .app #v-radar .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7),html body .app #v-radar .mc65:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none}
+@media (min-width:1000px){
+  html body .app #v-radar .mclado:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;flex-direction:column;height:calc(100vh - 88px);max-height:none;overflow:hidden}
+  html body .app #v-radar .mclado .perfilrad:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin-bottom:12px!important}
+  html body .app #v-radar .mclado .movp:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin:0 0 6px!important}
+  html body .app #v-radar .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--linea)}
+  html body .app #v-radar .mcfoco .eti:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin:0 0 6px!important}
+  html body .app #v-radar .mcfocob:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+  html body .app #v-radar .mcfocon:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  html body .app #v-radar .mcfocon b:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:17px;font-weight:500}
+  html body .app #v-radar .mcfocob:hover .mcfocon b:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){color:var(--accion);text-decoration:underline;text-underline-offset:3px}
+  html body .app #v-radar .mcfocod:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block;font-size:13px;color:var(--tinta-2);margin:2px 0 0}
+  html body .app #v-radar .mcfoco .movp .tt:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none}
+  html body .app #v-radar .mc65:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block;margin-top:auto;padding-top:12px;border-top:1px solid var(--linea)}
+  html body .app #v-radar .mc65 .eti:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin:0 0 8px!important}
+  html body .app #v-radar .mc65b:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;height:14px;gap:2px;border-radius:7px!important;overflow:hidden}
+  html body .app #v-radar .mc65b a:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:block;opacity:.45;transition:opacity .15s}
+  html body .app #v-radar .mc65b a.on,html body .app #v-radar .mc65b a:hover:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){opacity:1}
+  html body .app #v-radar .mc65b a.s-entrar:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:var(--act-entrar)}
+  html body .app #v-radar .mc65b a.s-esperar:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:var(--act-esperar)}
+  html body .app #v-radar .mc65b a.s-salir:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:var(--act-salir)}
+  html body .app #v-radar .mc65b a.s-sin-dato:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:#86868b}
+  html body .app #v-radar .mc65t:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0!important;font-size:15px}
+  html body .app #v-radar .mc65t a:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){text-decoration:none;padding-bottom:1px;border-bottom:2px solid transparent}
+  html body .app #v-radar .mc65t a span:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){color:var(--tinta-2)}
+  html body .app #v-radar .mc65t a:hover,html body .app #v-radar .mc65t a.on:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border-bottom-color:currentColor}
+  html body .app #v-radar .mcgr:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){scroll-margin-top:72px}
+}
+/* poca altura: primero se va «En foco», nunca aparece un scroll en la columna */
+@media (min-width:1000px) and (max-height:760px){html body .app #v-radar .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none}}
+/* celular: las pestañas «Gana · Pierde» arriba del carrusel */
+@media (max-width:599px){
+  html body .app #v-radar .mcpest:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:flex;gap:6px;margin:0 0 4px}
+  html body .app #v-radar .mcpest button:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font:500 13px var(--sf);padding:4px 12px;border:1px solid var(--linea);border-radius:999px!important;background:#fff;color:var(--tinta);cursor:pointer}
+  html body .app #v-radar .mcpest button[aria-selected=true]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  html body .app #v-radar #mcgraf .movp .tt:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none}
+}
+html body .app #v-radar .mclado.sinfoco .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none!important}
+@media (min-width:1000px){html body .app #v-radar .mcfoco:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){flex:1 1 auto;min-height:0;overflow:hidden}
+  html body .app #v-radar .mc65:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin-top:0!important;flex:none}}
+html body .app #v-radar .mclado.sinfoco .mc65:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){margin-top:auto!important}
 html body .app #cuentacuerpo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:calc(8*var(--g-col) + 7*var(--g-med))}
 html body .app #v-cuenta .cusec:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:none!important}
 html body .app #v-cuenta .cuyo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:grid!important;grid-template-columns:var(--g-col) minmax(0,1fr) auto;column-gap:var(--g-med)!important}
@@ -2713,6 +2756,8 @@ html body .app #v-cuenta .cuyo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(
           <p class="perfilrad" id="perfilrad"></p>
           <h2 class="mcsech sr" id="mcsec1">Gana y pierde terreno</h2>
           <div id="mcgraf"></div>
+          <div class="mcfoco" id="mcfoco" aria-live="polite"></div>
+          <nav class="mc65" id="mc65" aria-label="Tu proyecto en 65"></nav>
         </aside>
         <section class="mcsec mcprin" aria-labelledby="mcsec2">
           <h2 class="mcsech" id="mcsec2">Mis tendencias</h2>
@@ -3407,7 +3452,7 @@ function mcTend(L){
   const G=[['entrar','▲ Entrar','Conviene usarlos ahora.'],['esperar','■ '+esp,vinculo==='propia'?'Probalos sin comprometer stock.':'Todavía no, o ya no con tu plazo: vigilalos.'],['salir','▼ Salir','Para tu tipo de marca, ya pasó su momento.'],['sin-dato','○ Sin señal','No hay dato suficiente para decidir.']];
   const por={};L.forEach(o=>{const s=mcSeñal(o);(por[s.estado]=por[s.estado]||[]).push({o,s,d:terreno(o.id)});});
   C.innerHTML=`${L.length?'':'<p class="mcvacio">Nada para mostrar.</p>'}
-    ${G.filter(([k])=>por[k]&&por[k].length).map(([k,t,q])=>`<section class="mcgr"><div class="mcgrcab"><h3 class="${SEN[k].cls}">${t} <span>${por[k].length}</span></h3></div><div class="mcgrid" data-k="${k}"></div></section>`).join('')}`;
+    ${G.filter(([k])=>por[k]&&por[k].length).map(([k,t,q])=>`<section class="mcgr" id="mcgr-${k}" data-k="${k}"><div class="mcgrcab"><h3 class="${SEN[k].cls}">${t} <span>${por[k].length}</span></h3></div><div class="mcgrid" data-k="${k}"></div></section>`).join('')}`;
   G.forEach(([k])=>{const g=C.querySelector(`.mcgrid[data-k="${k}"]`);if(!g)return;
     por[k].sort((a,b)=>(!FOTO_ATR[a.o.id])-(!FOTO_ATR[b.o.id])||(k==='salir'?(a.d??0)-(b.d??0):(b.d??-1e9)-(a.d??-1e9))).forEach(x=>g.appendChild(mcFicha(x.o,x.s)));
     /* vuelta N: dos filas por grupo y «Ver los n»; así Esperar y Salir se ven sin bajar 65 tarjetas */
@@ -3425,13 +3470,52 @@ function mcFoco(id){
   if(mcExtra){const k=mcExtra;mcExtra=null;const c=$(k==='g'?'#mcpg':'#mcpp');if(c)c.innerHTML=mcPanel(k);mcEnlazarLineas();}
   $$('#mcgraf .movp').forEach(m=>m.classList.remove('mcon'));$$('#mcgraf .mvc.foco').forEach(g=>g.classList.remove('foco'));
   $$('#mctend .mcf.foco').forEach(c=>c.classList.remove('foco'));
-  if(!id||!mcG)return;
+  if(!id||!mcG){if(innerWidth>=1000)mcEnFoco(mcFocoDef);return;}
   let g=$(`#mcgraf .mvc[data-r="${id}"]`);
-  if(!g){const x=mcG.con.find(z=>z.o.id===id);if(!x)return;const k=x.d>=0?'g':'p';mcExtra=k;const c=$(k==='g'?'#mcpg':'#mcpp');c.innerHTML=mcPanel(k,x);mcEnlazarLineas();g=$(`#mcgraf .mvc[data-r="${id}"]`);}
+  if(innerWidth>=1000)mcEnFoco(id);
+  if(!g&&innerWidth<1000){const x=mcG.con.find(z=>z.o.id===id);if(!x)return;const k=x.d>=0?'g':'p';mcExtra=k;const c=$(k==='g'?'#mcpg':'#mcpp');c.innerHTML=mcPanel(k,x);mcEnlazarLineas();g=$(`#mcgraf .mvc[data-r="${id}"]`);}
   if(g){g.classList.add('foco');g.closest('.movp').classList.add('mcon');
     const car=$('#mcgraf .mcdos');if(car&&car.scrollWidth>car.clientWidth+4){const pn=g.closest('#mcpg,#mcpp');car.scrollTo({left:pn.offsetLeft-car.offsetLeft,behavior:'smooth'});}}
   const t=$(`#mctend .mcf[data-r="${id}"]`);if(t)t.classList.add('foco');
 }
+/* vuelta R · la columna lateral es la brújula de la lista:
+   B «En foco»: la línea 2016→2024 de una tarjeta (por defecto, la primera del grupo que está en pantalla; cambia con el
+   hover o el foco de teclado); C «Tu proyecto en 65»: una barra Entrar / Esperar / Salir que baja a cada grupo, con
+   scrollspy */
+let mcFocoDef=null,mcFocoAct=null,mcEspia=null;
+function mcEnFoco(id){const C=$('#mcfoco');if(!C||!mcG)return;if(!id){C.innerHTML='';mcFocoAct=null;return;}if(id===mcFocoAct)return;
+  const x=mcG.con.find(z=>z.o.id===id);if(!x){C.innerHTML='';return;}mcFocoAct=id;
+  const o=x.o,s=mcSeñal(o),et=mcEnKM(o)?etapaDe(o.n):null,W=Math.max(260,Math.round(C.clientWidth||300));
+  const cab=`<p class="eti">En foco</p><button type="button" class="mcfocob" data-r="${o.id}" aria-label="${o.n}: abrir su ficha">
+      <span class="mcfocon"><b>${o.n}</b><span class="sen ${s.cls}">${s.icono} ${s.palabra}</span></span>
+      <span class="mcfocod">${et&&et.n?et.n+' · ':''}<span${src('t')}>${mcPts(x.d)} 2022→2024</span></span>`;
+  const lado=$('#v-radar .mclado');if(lado)lado.classList.remove('sinfoco');
+  C.innerHTML='<div class="mcfocoi">'+cab+'</button></div>';const libre=C.clientHeight-C.firstElementChild.offsetHeight-12;
+  const Hf=Math.max(110,Math.min(340,Math.round(libre)));
+  C.innerHTML=cab+moviPanel([x],'',x.d>=0?'+':'−',W,Hf,true,110)+'</button>';
+  C.querySelector('.mcfocob').onclick=()=>mcAbrir(o.id);mcAjustarLado();}
+/* si la columna no entra en la pantalla, se va «En foco» (nunca un scroll dentro de la columna) */
+function mcAjustarLado(){const a=$('#v-radar .mclado');if(!a||innerWidth<1000)return;if(!a.clientHeight){requestAnimationFrame(()=>{if(a.clientHeight){mcFocoAct=null;mcEnFoco(mcFocoDef);}});return;}
+  const f=$('#mcfoco');if(a.scrollHeight>a.clientHeight+1||(f&&f.clientHeight<150)){a.classList.add('sinfoco');
+    // sin «En foco», los dos gráficos crecen hasta llenar la columna (sin hueco entre ellos y la barra)
+    const g=$('#mcgraf'),c=$('#mc65');if(g&&c&&mcG){const hueco=c.offsetTop-(g.offsetTop+g.offsetHeight)-14;
+      if(hueco>16){mcG.Hh=Math.min(260,mcG.Hh+Math.floor(hueco/2));$('#mcpg').innerHTML=mcPanel('g');$('#mcpp').innerHTML=mcPanel('p');mcEnlazarLineas();}}}}
+function mc65(L){const C=$('#mc65');if(!C)return;const por={};L.forEach(o=>{const k=mcSeñal(o).estado;por[k]=(por[k]||0)+1;});
+  const esp=vinculo==='propia'?'Explorar':'Esperar',G=[['entrar','▲ Entrar'],['esperar','■ '+esp],['salir','▼ Salir'],['sin-dato','○ Sin señal']].filter(([k])=>por[k]),n=L.length;
+  C.innerHTML=`<p class="eti">Tu proyecto en ${n}</p><div class="mc65b">${G.map(([k,t])=>`<a href="#mcgr-${k}" data-k="${k}" class="s-${k}" style="flex:${por[k]}" aria-label="${t.slice(2)}: ${por[k]}"></a>`).join('')}</div>
+    <p class="mc65t">${G.map(([k,t])=>`<a href="#mcgr-${k}" data-k="${k}" class="${SEN[k]?SEN[k].cls:''}">${t} <span>${por[k]}</span></a>`).join('')}</p>`;
+  C.querySelectorAll('a[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$(`#mcgr-${a.dataset.k}`);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});});}
+function mcEspiar(){if(mcEspia)mcEspia.disconnect();const secs=$$('#mctend .mcgr');if(!secs.length)return;
+  const marcar=k=>{$$('#mc65 a[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+    const sec=$(`#mcgr-${k}`),c=sec&&[...sec.querySelectorAll('.mcf')].find(e=>!e.hidden);mcFocoDef=c?c.dataset.r:null;if(!$('#mctend .mcf.foco'))mcEnFoco(mcFocoDef);};
+  const vis=new Map();mcEspia=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.dataset.k,e.isIntersecting?e.intersectionRatio:0));
+    const k=[...secs].map(x=>x.dataset.k).find(k=>vis.get(k)>0);if(k)marcar(k);},{rootMargin:'-80px 0px -45% 0px',threshold:[0,.01,.2]});
+  secs.forEach(x=>mcEspia.observe(x));marcar(secs[0].dataset.k);mcAjustarLado();}
+document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('#mctend .mcf');if(c)mcFoco(c.dataset.r);});
+/* el carrusel del celular: las pestañas «Gana · Pierde» marcan cuál se ve y se pueden tocar */
+function mcCarrusel(){const car=$('#mcgraf .mcdos'),ps=$$('#mcgraf .mcpest button');if(!car||!ps.length)return;
+  ps.forEach(b=>b.onclick=()=>{const pn=car.children[+b.dataset.i];car.scrollTo({left:pn.offsetLeft-car.offsetLeft,behavior:'smooth'});});
+  car.addEventListener('scroll',()=>{const i=car.scrollLeft>car.scrollWidth/4?1:0;ps.forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));},{passive:true});}
 function mcEnlazarLineas(){$$('#mcgraf .mvc').forEach(g=>{if(g.dataset.ok)return;g.dataset.ok=1;const ir=()=>mcAbrir(g.dataset.r);g.setAttribute('tabindex','0');g.setAttribute('role','button');
   g.addEventListener('click',ir);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ir();}});
   g.addEventListener('mouseenter',()=>{if(mcExtra)return;mcFocoLinea(g.dataset.r,true);});g.addEventListener('mouseleave',()=>{if(mcExtra)return;mcFocoLinea(g.dataset.r,false);});});}
@@ -3450,9 +3534,10 @@ function mcGrafica(L){
     const G=ga.slice(0,5),P=pi.slice(0,5);
     /* vuelta Q: los gráficos van junto a Mis tendencias (columna lateral en la compu, carrusel en el celular), siempre a la
        vista; cada línea se conecta con su tarjeta (mcFoco) */
-    const angosto=W<560,Wc=movil?Math.min(W,360):W,Hh=movil?130:150,Rx=angosto?150:200;
+    const angosto=W<560,Wc=movil?Math.round((W-32)*0.88):W,Hh=150,Rx=movil?168:angosto?150:200; // celular: el ancho del panel del carrusel (88 %)
     mcG={G,P,ga,pi,con,Wc,Hh,Rx};
-    h=`<div class="mcdos"><div id="mcpg">${mcPanel('g')}</div><div id="mcpp">${mcPanel('p')}</div></div>
+    h=`<div class="mcpest" role="tablist" aria-label="Gráfico"><button type="button" role="tab" data-i="0" aria-selected="true">Gana</button><button type="button" role="tab" data-i="1" aria-selected="false">Pierde</button></div>
+      <div class="mcdos"><div id="mcpg">${mcPanel('g')}</div><div id="mcpp">${mcPanel('p')}</div></div>
       <p class="mcfuente"><span data-src="gm" tabindex="0">Google, todo el mundo · 2022→2024 · +50 = subió 50 puntos <span class="ifu" aria-hidden="true">i</span></span></p>`;
   }else{
     const F=L.map(o=>({o,y:tvMaxAnio(o.id).my})).filter(x=>x.y).sort((a,b)=>a.y-b.y||a.o.n.localeCompare(b.o.n));
@@ -3469,7 +3554,7 @@ function mcGrafica(L){
   C.querySelectorAll('.mcgsel button').forEach(b=>b.onclick=()=>{mcGraf=b.dataset.g;mcGrafica(mcLista());});
   $('#mcpicostodos')?.addEventListener('click',()=>{mcPicosTodos=true;mcGrafica(mcLista());});
   C.querySelectorAll('.mcgit').forEach(b=>b.onclick=()=>mcAbrir(b.dataset.r));
-  mcEnlazarLineas();
+  mcEnlazarLineas();mcCarrusel();
   C.querySelectorAll('.mcfila').forEach(g=>{const ir=()=>mcAbrir(g.dataset.r);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.addEventListener('click',ir);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ir();}});});
 }
 /* «Cuándo picó cada uno», ahora una línea de tiempo con los años en el eje (arriba y abajo) */
@@ -3545,10 +3630,10 @@ function pintarExplorarDatos(o){
    y Mis tendencias (las tarjetas por señal). El buscador y las categorías pasaron a Explorar ciclos: acá van los 65. */
 let mcRz=false;
 function pintarRadar(){
-  if(!mcRz){mcRz=true;let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vista==='radar')mcGrafica(mcLista());},200);});}
+  if(!mcRz){mcRz=true;let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vista==='radar'){mcGrafica(mcLista());mcFocoAct=null;mcEnFoco(mcFocoDef);mcAjustarLado();}},200);});}
   mcQ='';mcCat='todos';
   const L=mcLista();
-  mcGrafica(L);mcTend(L);
+  mcGrafica(L);mcTend(L);mc65(L);mcEspiar();
   setTimeout(()=>{try{window.pintarGancho&&window.pintarGancho();}catch(e){}},0); // El brief vive más abajo, en otro bloque
 }
 

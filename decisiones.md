@@ -4534,3 +4534,40 @@ Un detalle sí: en el recorrido de Explorar, al sacar «Explorar muestra los dat
 para ver tu señal.» quedó solo, suelto en una tercera columna a la derecha. Ahora va debajo de los datos, y los dos datos
 (etapa y búsqueda) van de a 4 columnas, no de punta a punta. Captura `S/3_recorrido/despues_explorar_recorrido_1400.png`.
 `probar_demo.js` 8 de 8.
+
+## 2026-11-29 · Vuelta R (último ajuste antes de presentar), punto 1: la columna lateral de Mis ciclos, completa
+
+Pedido: «Termina a unos 600 px y abajo queda un hueco blanco de 300 px o más… Queda sticky, pero la columna tiene que
+quedar completa… la columna pasa a ocupar el alto de la pantalla y se convierte en la brújula de la lista».
+
+**Antes** (medido con un script, con la columna fija al bajar), el hueco bajo la columna era de 208 px en 1280×800, 325
+en 1440×900 y 505 en 1920×1080.
+
+**Ahora** la columna mide el alto de la pantalla (`height: calc(100vh − 88px)`, flex en columna) y tiene tres bloques:
+- **A · Gana / Pierde:** sin cambios.
+- **B · En foco:** la línea 2016→2024 de una sola tarjeta, con su nombre, su señal, su etapa y el +N, en el mismo
+  estilo que Gana/Pierde.
+  - Por defecto muestra la primera tarjeta del grupo que está en pantalla.
+  - Cambia con el hover o con el foco de teclado sobre cualquiera de las 65 tarjetas. Antes sólo se iluminaban las del
+    top 5.
+  - Un click abre la ficha.
+  - Ocupa el alto que sobra y su gráfico se estira (entre 110 y 340 px).
+- **C · Tu proyecto en 65:** una barra apilada Entrar / Esperar / Salir con las cuentas y los colores de la señal.
+  - Cada segmento y cada texto baja a su grupo.
+  - Un scrollspy (IntersectionObserver sobre los grupos) marca el grupo que está en pantalla.
+  - Va pegada al piso de la columna.
+
+**Si no entra todo**, se va primero B, nunca aparece un scroll dentro de la columna, y Gana/Pierde crecen hasta llenar
+el lugar. En 1280×800 pasa eso.
+
+Verificado: la columna termina 16 px antes del borde de la pantalla, sin scroll interno, en 1280×800, 1440×900 y
+1920×1080.
+
+**Celular:** arriba del carrusel hay dos pestañas, «Gana · Pierde», que marcan cuál se ve y se pueden tocar. El ancho
+del gráfico ahora es el del panel, y las etiquetas ya no se cortan. La tableta no cambia.
+
+En la compu, el foco de una tarjeta fuera del top 5 ya no agrega su línea a Gana/Pierde: para eso está «En foco». En el
+celular, que no tiene «En foco», sí la sigue agregando.
+
+Capturas en `diseno/rediseno_2026-11-24/R/1_columna/`: `antes_*` y `despues_*` en las tres pantallas y en el celular,
+el hover, el click en «Salir» y las pestañas. `probar_demo.js` 8 de 8 en los dos anchos.

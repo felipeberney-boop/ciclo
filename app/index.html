@@ -3546,7 +3546,7 @@ function mcVentanaSVG(o,D,W,H){const L=36,R=14,T=12,B=22,y0=2016,y1=D.P.hasta,X=
     <polyline fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 4" points="${D.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>
     <circle cx="${xh}" cy="${Y(D.b)}" r="4.5" fill="${col}"/>
     <line x1="${xh}" x2="${xh}" y1="${T}" y2="${H-B}" stroke="var(--tinta)" stroke-dasharray="2 3" opacity=".5"/>${!izq||xv-xh>130?`<text x="${xh-4}" y="${T+10}" text-anchor="end" fill="var(--tinta-2)">hoy</text>`:`<text x="${xh-4}" y="${H-B-6}" text-anchor="end" fill="var(--tinta-2)">hoy</text>`}
-    <line x1="${xv}" x2="${xv}" y1="${T}" y2="${H-B}" stroke="var(--tinta)" stroke-width="1.5"/><text x="${izq?xv-4:xv+4}" y="${T+10}" text-anchor="${izq?'end':'start'}" fill="var(--tinta)">tu ventana · ${y1}</text>
+    <line x1="${xv}" x2="${xv}" y1="${T}" y2="${H-B}" stroke="var(--tinta)" stroke-width="1.5"/><text x="${izq?xv-4:xv+4}" y="${T+10}" text-anchor="${izq?'end':'start'}" fill="var(--tinta)" stroke="var(--card)" stroke-width="5" stroke-linejoin="round" paint-order="stroke">tu ventana · ${y1}</text>
     ${[y0,2020,ANIO_G].map(y=>`<text x="${X(y)}" y="${H-6}" text-anchor="middle" fill="var(--tinta-2)">${y}</text>`).join('')}</svg>`;}
 function mcEnFoco(id){const movil=innerWidth<600,C=movil?$('#mcpv'):$('#mcfoco');if(!C||!mcG)return;if(!id){C.innerHTML='';mcFocoAct=null;return;}if(id===mcFocoAct&&C.innerHTML)return;
   const o=REC.find(z=>z.id===id),D=o&&mcVentanaDatos(id);if(!D){C.innerHTML='';return;}mcFocoAct=id;

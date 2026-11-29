@@ -628,6 +628,15 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v1.93 · 29/11/2026 · Vuelta T: «Tu ventana» y un plan B sin red
+
+En la columna de Mis ciclos, «En foco» y «Tu proyecto en 65» dejan su lugar a «Tu ventana». Toma la búsqueda de la tarjeta
+que mirás y le suma el cono medido hasta el año en que decide tu sector, con una oración en números. Fast fashion ve un
+cono corto hasta 2026 y un diseñador emergente uno largo hasta 2030. Una línea explica por qué Gana / Pierde no suma lo
+mismo que Entrar / Esperar / Salir: la señal suma la etapa del K-means y el tipo de marca; Reddit no entra. El nombre del
+proyecto ya no se corta adentro de una opción. Y para presentar sin red, un script baja las fotos de la demo a una
+carpeta que no se publica, y `?offline=1` las usa.
+
 ## v1.92 · 29/11/2026 · Vuelta R: la columna de Mis ciclos completa, antes de presentar
 
 Mis ciclos tiene una columna lateral del alto de la pantalla: Gana / Pierde, «En foco» (la línea de cualquier tarjeta, con

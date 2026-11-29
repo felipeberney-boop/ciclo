@@ -4712,3 +4712,22 @@ foco, más el cono medido (CONO) estirado hasta el año de la ventana del perfil
 
 Capturas en `diseno/rediseno_2026-11-24/T/`, antes y después, para fast fashion y diseñador emergente en 1280×800,
 1440×900, 1920×1080 y 393 (con la pestaña «Tu ventana»). `probar_demo.js` 8 de 8.
+
+## 2026-11-29 · Vuelta T, punto 2: por qué Gana / Pierde y Entrar / Esperar / Salir no suman lo mismo
+
+Pedido: «Un profesor va a preguntar por qué ganan 29 pero entran 24… Agregar una línea chica debajo de los gráficos de
+Gana/Pierde… (Ajustá la redacción a cómo se calcula de verdad la señal: revisalo en el código antes de escribirla.)»
+
+- **Lo revisé en `señal()` y la redacción propuesta no era correcta: Reddit no entra en la señal.** La señal de una
+  tarjeta de Mis ciclos sale de dos caminos:
+  - los 13 de 65 atributos que están en el K-means (tienen pasarela) usan la etapa del ciclo cruzada con el tipo de
+    marca (`CONSEJO[cliente][etapa]`);
+  - los otros 52 usan Google 2022→2024 con un margen de ±3 puntos (más de +3 entra, menos de −3 sale, en el medio espera).
+  - Reddit se muestra en la tarjeta («Reddit, mujeres −12 puntos») pero no decide nada.
+  - Gana / Pierde, en cambio, cuenta sólo el signo de Google, sin margen.
+- **Línea nueva** debajo de la fuente de los gráficos: «Gana / Pierde mira sólo Google. La señal suma la etapa del
+  K-means (13 atributos) y tu tipo de marca: por eso las cuentas no coinciden.»
+- **Para que «Tu ventana» siga entrando en 1440×900** con esa línea, los gráficos de Gana / Pierde bajan de 150 a 130 px
+  en la compu. Las etiquetas se juntan hasta 22 px (antes, 28 fijos) para que cinco nombres entren en ese alto.
+- **Arreglo de paso:** cuando «Tu ventana» no entraba una vez, Gana / Pierde crecían y ya no volvían a su alto, así que
+  el bloque no volvía a aparecer. Ahora vuelven a su alto base antes de medir.

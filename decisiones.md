@@ -5371,3 +5371,25 @@ ventana móvil de 24 h. La mayoría se gastó hoy en pruebas: `probar_demo.js` c
 Netlify (la función acepta ese origen) y se corrió unas 20 veces. Desde ahora la demo y los scripts de capturas bloquean
 `/api/preguntar` salvo `CON_GROQ=1`, y la función pasa los encabezados de cupo (`x-ratelimit-*`). Para las 9 del 01/12:
 pegar una clave nueva en Preguntar («usar mi clave»); sin eso, contestan las reglas. Está en el guion, «Antes de entrar».
+
+## 2026-11-30 · Vuelta AD: menos texto en los gráficos de Mis ciclos
+
+La vuelta AB había metido «Hoy 100 % · récord: hoy» en cada fila, «en 2022: 58 %», conclusiones en frase y «50 % = la
+mitad que ese año».
+- **La leyenda es una tablita:** encabezados una sola vez (HOY · RÉCORD, en etiqueta, sobre el primer gráfico) y cada
+  fila con el puesto, el nombre en su color, el % de hoy y el año del récord («1 Jeans baggy 100 % 2024»). Debajo, sólo si
+  existe: «Reddit 70 % · Zara: 20 prendas».
+- **El orden se ve en el gráfico:** salen las conclusiones. Las líneas van por cuánto cambiaron de 2022 a 2024 (la 1 es
+  la que más subió o más cayó), con colores por puesto iguales en los dos gráficos (1 azul, 2 naranja, 3 verde, 4 rosa,
+  5 violeta; el violeta, #8a5cd6, no estaba en la paleta y se sumó para este uso), la 1 más gruesa y, al final de cada
+  línea, un circulito con su número (si dos quedan pegados, se separan). Quedan el punto lleno en 2024 y el vacío en el
+  récord, y el subtítulo «Las 5 que más crecen de tus 15».
+- **La línea de arriba:** «Cuánto se buscó cada tendencia en Google, en todo el mundo, de 2010 a 2024. 100 % = su año
+  récord. / Ej.: Gamuza, hoy 86 %: un poco menos que en 2016.» El ejemplo se arma con los datos (`mcEjemplo`): la primera
+  de «Para entrar» que hoy no está en 100 %; si no hay, la primera de «Para salir». «Un poco menos» desde 80 %, «bastante
+  menos» de 45 a 79, «mucho menos» debajo.
+- **Control de palabras** (texto del bloque «Tu proyecto» en 1440×900, Mujer · Fast fashion, sin nombres de atributos ni
+  números): antes de la vuelta AB, 53; después de la AB, 70 con la primera versión de esta vuelta; **ahora, 52**. Para
+  llegar se acortó el ejemplo (el pedido decía «Gamuza hoy está en 86 %: se busca un poco menos que en 2016, su récord»),
+  los encabezados van una sola vez, el subtítulo no repite «para entrar» (ya lo dice el título) y Reddit dice «Reddit
+  70 %» cuando el proyecto tiene un solo público (el chip ya dice «Mujer»; sin género sigue «Reddit mujeres / hombres»).

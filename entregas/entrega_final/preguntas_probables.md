@@ -7,9 +7,10 @@ paréntesis, dónde mostrarlo en la app.
 El año en que más se buscó esa tendencia, entre 2010 y 2024. Todo se mide contra ese año: 50 % es la mitad de lo que se
 buscaba entonces.
 
-**1b · ¿Por qué una tendencia está en 86 % y no en 100 %?** (Mis ciclos → la leyenda: «Hoy 86 % · récord en 2016»)
-Porque 100 % es su récord, y su récord fue otro año. Gamuza picó en 2016; hoy (2024) se busca el 86 % de lo que se buscaba
-ese año. El punto vacío en la línea marca el récord; el lleno, hoy.
+**1b · ¿Por qué una tendencia está en 86 % y no en 100 %?** (Mis ciclos → la línea de arriba: «Ej.: Gamuza, hoy 86 %: un poco menos que en 2016»)
+Porque 100 % es su récord, y su récord fue otro año. Gamuza picó en 2016; hoy (2024) se busca un poco menos que ese año:
+el 86 %. En la tabla se ve en dos columnas, HOY 86 % y RÉCORD 2016; en la línea, el punto vacío es el récord y el lleno,
+hoy.
 
 **1c · ¿Por qué no hay cantidades de búsquedas?** (la (i) de arriba)
 Porque Google no las da: sólo dice cuánto se buscó algo comparado con otros momentos. Por eso hablamos en porcentaje de su

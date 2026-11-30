@@ -628,6 +628,12 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.3 · 30/11/2026 · Vuelta AD: los gráficos se leen solos
+
+La leyenda de Mis ciclos pasa a ser una tablita con puesto, nombre, % de hoy y año del récord, y el orden se ve en el
+gráfico: colores por puesto y el número al final de cada línea. Salen las frases de conclusión; la línea de arriba trae
+un ejemplo armado con los datos. El bloque tiene menos palabras que antes de la vuelta AB.
+
 ## v2.2 · 30/11/2026 · Vuelta AC: fotos limpias y Preguntar que no se traba
 
 Las fotos ya no tienen el crédito escrito encima: queda en el título de la imagen. Preguntar tiene ejemplos que CICLO sí

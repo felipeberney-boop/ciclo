@@ -356,3 +356,10 @@ Requires `npm install playwright` / `pip install pillow`.
 - En `mcWSVG`, `.mcwrec` es el punto vacío del récord; el lleno es el último año. `mcWConc(k,id)` arma la conclusión.
 - La (i) de Mis ciclos y la tabla de Acerca de («De dónde es cada dato», 16 filas) están escritas sin «peso», «índice»,
   «normalizado» ni «mediana»: los gráficos dividen por 16 palabras de moda de referencia (no 35: esas son del K-means).
+
+## Vuelta AD (30/11): los gráficos se leen solos
+
+- La leyenda de Mis ciclos es una tablita (`.mcwcab3` encabezado HOY · RÉCORD sólo en el primer gráfico; `.mcwt3` filas:
+  `.mcwrk` puesto, nombre, `.mcwh` hoy, `.mcwr` año del récord; `.mcwxd` Reddit/Zara sólo si existe). Sin conclusiones
+  en frase. Colores por puesto `MCW_RANK` (azul, naranja, verde, rosa, violeta); la 1 más gruesa; `.mcwnum` es el número
+  al final de cada línea. `mcEjemplo()` arma el ejemplo de la línea de arriba. El bloque no debe pasar de 52 palabras.

@@ -2874,6 +2874,14 @@ html body .app #v-radar .mcbsec:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not
 html body .app #v-radar #mcgrafs .mcwxd:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .app #v-radar #mcgrafs .mcw:not(.mcon) .mcwl:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){opacity:1!important}
 html body .app #v-radar #mcgrafs .mcw:not(.mcon) .mcwi:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){opacity:1!important}
+
+/* ===== vuelta AA, punto 2: la (i) es lo único que abre la fuente ===== */
+html body .app [data-src]:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){cursor:inherit}
+html body .app :not(text):not(tspan)[data-src]:hover:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){text-decoration:none}
+html body .app .ifu.ifusrc:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:inline-flex;width:15px;height:15px;border:1px solid var(--tinta-2);border-radius:50%!important;align-items:center;justify-content:center;font:600 10px/1 var(--sf);color:var(--tinta-2);cursor:pointer;vertical-align:1px;margin-left:4px;text-transform:none;letter-spacing:0}
+html body .app .ifu.ifusrc:hover:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--accion);border-color:var(--accion)}
+html body .app [data-src]:has(> .ifu):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){cursor:pointer}
+#tip.src:not(#w1):not(#w2):not(#w3){max-width:min(420px,calc(100vw - 16px))!important;gap:4px!important}
 </style>
 
 <div class="app">
@@ -3323,7 +3331,7 @@ La búsqueda de cada término se divide por el promedio de los 35 términos de m
   <div class="dgcol"><span class="dgk">Comprueban, no entran</span><div data-src="r" class="dgb dgpunt"><b>Reddit</b><span>de qué se habla · mujeres y hombres, 2012–2025</span></div><div data-src="s" class="dgb dgpunt"><b>Google Shopping y Amazon</b><span>intención y compra · 2008–2025</span></div><div data-src="hm" class="dgb dgpunt"><b>H&amp;M</b><span>venta masiva · 30,6 M de compras, 2018–2020</span></div></div>
   <div class="dgotra"><span class="dgk">Con otra clave</span><div data-src="l" class="dgb dgotr"><b>Lyst Index</b><span>marca × trimestre · 55 marcas, Q1-18 a Q2-26</span></div><div data-src="z" class="dgb dgotr"><b>Catálogo de Zara</b><span>atributo, en un solo mes · 228 prendas, febrero de 2024</span></div></div>
   <figcaption class="dgley"><span><i class="dgl"></i>entra al modelo</span><span><i class="dgl dgp"></i>comprueba después</span></figcaption></figure></div>
-        <div class="metfull" id="met3f" hidden><p><b>Vogue Runway.</b> <b>Vogue Runway</b> (HuggingFace, traopia): 1.281.633 imágenes con diseñador, temporada y etiquetas. Usamos las de la sección «Collection», sin novias, 2000–2023, y medimos qué parte de los looks de cada año lleva cada etiqueta. Las etiquetas vienen de un modelo de visión genérico: antes de 2010 detecta menos.</p><p><b>Google Trends.</b> <b>Google Trends</b>: 65 series mundiales en inglés (con «trench coat» de ancla común) y 14 términos en español para Argentina; índice mensual promediado por año y corregido por el crecimiento general de las búsquedas de moda. El análisis corta en 2024: 2025 y 2026 traen un salto de medición que afecta a casi todos los términos a la vez. <a href="https://github.com/felipeberney-boop/ciclo/blob/main/datasets/trends_lotes/informe.md" target="_blank" rel="noopener">Qué entró y qué no, término por término →</a></p><p><b>Reddit.</b> <b>Reddit</b> vía Arctic Shift, dos comunidades en dos series separadas que no se suman. <b>Mujeres, r/femalefashionadvice</b>: 4.404 posts cuyo título nombra alguno de los 25 términos, 2012–2025, sobre los 178.519 posts del subreddit en esos años, suavizados con media de 3 años; <b>completado a octubre de 2026</b> con 14.495 posts nuevos. <b>Hombres, r/malefashionadvice</b> (sumado el 17/11): los 581.184 posts de 2012–2025, contados con la misma regla; entran 12 términos con 100 posts o más (los otros, como corset o crop top, casi no aparecen), y «lace» queda afuera porque ahí nombra los cordones, no el encaje. <b>Qué mide esta capa:</b> la conversación de dos foros de consejos de moda en inglés, con mayoría de Estados Unidos; no mide ventas ni otros países, y la ropa sin género o la que no se discute en esos foros queda afuera. La validación del modelo (abajo, «¿La etapa coincide con afuera?») se hizo sólo con la de mujeres.</p><p><b>Google Shopping y Amazon.</b> <b>Google Shopping</b> (búsquedas de compra, 2008–2025) y <b>Amazon Reviews 2023</b>: muestra de 1,1 millones de reseñas de ropa, 2012 a abril 2023. No son ventas: son intención de compra y compras reseñadas. No existe un dataset público de ventas de moda posterior a 2020 con atributos.</p><p><b>H&amp;M.</b> <b>H&amp;M</b>: 30,6 millones de compras de ropa adulta, mes por mes, con color, estampa y descripción de cada artículo.</p><p><b>Lyst Index.</b> <b>Lyst Index</b>: los <b>34 trimestres</b> desde Q1-18 hasta Q2-26, transcritos de los informes públicos. 55 marcas distintas en 640 puestos. Los de 2018 son top 10 porque el índice recién se amplió a 20 en Q1-19. <b>En Q1-26 Lyst cambió la fórmula</b> (de apoyarse en búsquedas a cruzar deseo, demanda y descubrimiento; Chanel y Dior entraron directo al 1º y 3º): las métricas se calculan dentro de cada tramo, nunca a través.</p><p><b>Catálogo de Zara.</b> Minería de texto sobre las descripciones reales del catálogo de Zara de febrero 2024: 38 prendas amplias, 16 rectas, 5 ajustadas sobre 228 únicas.</p></div>
+        <div class="metfull" id="met3f" hidden><div id="met3larga"></div><p><b>Vogue Runway.</b> <b>Vogue Runway</b> (HuggingFace, traopia): 1.281.633 imágenes con diseñador, temporada y etiquetas. Usamos las de la sección «Collection», sin novias, 2000–2023, y medimos qué parte de los looks de cada año lleva cada etiqueta. Las etiquetas vienen de un modelo de visión genérico: antes de 2010 detecta menos.</p><p><b>Google Trends.</b> <b>Google Trends</b>: 65 series mundiales en inglés (con «trench coat» de ancla común) y 14 términos en español para Argentina; índice mensual promediado por año y corregido por el crecimiento general de las búsquedas de moda. El análisis corta en 2024: 2025 y 2026 traen un salto de medición que afecta a casi todos los términos a la vez. <a href="https://github.com/felipeberney-boop/ciclo/blob/main/datasets/trends_lotes/informe.md" target="_blank" rel="noopener">Qué entró y qué no, término por término →</a></p><p><b>Reddit.</b> <b>Reddit</b> vía Arctic Shift, dos comunidades en dos series separadas que no se suman. <b>Mujeres, r/femalefashionadvice</b>: 4.404 posts cuyo título nombra alguno de los 25 términos, 2012–2025, sobre los 178.519 posts del subreddit en esos años, suavizados con media de 3 años; <b>completado a octubre de 2026</b> con 14.495 posts nuevos. <b>Hombres, r/malefashionadvice</b> (sumado el 17/11): los 581.184 posts de 2012–2025, contados con la misma regla; entran 12 términos con 100 posts o más (los otros, como corset o crop top, casi no aparecen), y «lace» queda afuera porque ahí nombra los cordones, no el encaje. <b>Qué mide esta capa:</b> la conversación de dos foros de consejos de moda en inglés, con mayoría de Estados Unidos; no mide ventas ni otros países, y la ropa sin género o la que no se discute en esos foros queda afuera. La validación del modelo (abajo, «¿La etapa coincide con afuera?») se hizo sólo con la de mujeres.</p><p><b>Google Shopping y Amazon.</b> <b>Google Shopping</b> (búsquedas de compra, 2008–2025) y <b>Amazon Reviews 2023</b>: muestra de 1,1 millones de reseñas de ropa, 2012 a abril 2023. No son ventas: son intención de compra y compras reseñadas. No existe un dataset público de ventas de moda posterior a 2020 con atributos.</p><p><b>H&amp;M.</b> <b>H&amp;M</b>: 30,6 millones de compras de ropa adulta, mes por mes, con color, estampa y descripción de cada artículo.</p><p><b>Lyst Index.</b> <b>Lyst Index</b>: los <b>34 trimestres</b> desde Q1-18 hasta Q2-26, transcritos de los informes públicos. 55 marcas distintas en 640 puestos. Los de 2018 son top 10 porque el índice recién se amplió a 20 en Q1-19. <b>En Q1-26 Lyst cambió la fórmula</b> (de apoyarse en búsquedas a cruzar deseo, demanda y descubrimiento; Chanel y Dior entraron directo al 1º y 3º): las métricas se calculan dentro de cada tramo, nunca a través.</p><p><b>Catálogo de Zara.</b> Minería de texto sobre las descripciones reales del catálogo de Zara de febrero 2024: 38 prendas amplias, 16 rectas, 5 ajustadas sobre 228 únicas.</p></div>
       </section>
       <section class="metsec" aria-labelledby="metpais">
         <h2 class="methd" id="metpais"><button type="button" class="methead" aria-expanded="false" aria-controls="metpaisf"><span class="metn">3</span><span class="mett">De dónde es cada dato</span><span class="metab" aria-hidden="true">+</span></button></h2>
@@ -3521,30 +3529,56 @@ const FUENTE_INFO={
   x:{de:'CLIP ViT-B/32 (OpenAI), un modelo que relaciona fotos y textos, corriendo en tu navegador con 14.000 looks de Vogue de 2010 a 2023.',
      como:'Compara la foto con textos de los 17 atributos y con los looks; los umbrales se calibraron contra las etiquetas de Vogue.',
      saca:'Qué atributos ve en una foto y looks parecidos. Es interpretación, no medición.'}};
-const fuenteHTML=(k,n,extra)=>{const F=FUENTES[k],I=FUENTE_INFO[k];if(!F)return '';const e=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* vuelta AA: lo que se ve en pantalla de cada fuente, tres renglones como máximo: fuente · país · años / qué es / un
+   límite. El detalle largo (FUENTE_INFO: de dónde viene, cómo lo procesamos, qué sacamos) va en Acerca de, en el racional
+   y en preguntas_probables.md, no en el cuadro */
+const FUENTE_CORTO={
+  gm:['Google Trends · todo el mundo · 2010–2024','Cuánto pesa esa palabra frente a otras 16 búsquedas de moda, cada año. 100 % = su año récord.','No son cantidades de búsquedas: Google no las da.'],
+  t:['Google Trends · todo el mundo · 2010–2024','Cuánto pesa esa palabra frente a otras 16 búsquedas de moda, cada año. 100 % = su año récord.','No son cantidades de búsquedas: Google no las da.'],
+  g:['Google Trends · todo el mundo · 2004–2024','Cuánto pesa la palabra entre las búsquedas de moda. Es la búsqueda que usa la etapa.','En inglés. 2025 queda afuera: Google cambió cómo mide.'],
+  cx:['Cómo se lee el gráfico','Cada curva va de 0 a 100 % de su propio récord: no compara una con otra.','Lo punteado no es un pronóstico.'],
+  v:['Vogue Runway · París, Milán, Nueva York, Londres · 2010–2025','Qué parte de los looks de cada año tiene ese atributo, frente a su año récord.','Desde 2022 lo lee un modelo de imágenes: Vogue dejó de etiquetar.'],
+  r:['Reddit, foro de moda de mujeres · sin país · 2012–2025','Cuántos posts nombran la palabra en el título, frente a su año récord.','Es en inglés: no dice de dónde es cada usuario.'],
+  h:['Reddit, foro de moda de hombres · sin país · 2012–2025','Cuántos posts nombran la palabra en el título, frente a su año récord.','Es en inglés: no dice de dónde es cada usuario.'],
+  z:['Zara, catálogo · zara.com · febrero de 2024','Cuántas de sus 228 prendas tienen ese corte o material.','Es un solo día, no una serie.'],
+  l:['Lyst Index · global · 2018–2026','El puesto de cada marca en el ranking de cada trimestre.','En 2026 Lyst cambió la fórmula.'],
+  k:['La etapa de CICLO · 17 atributos · hasta 2024','Un algoritmo agrupa pasarela y búsqueda en cuatro etapas.','Dice dónde está, no adónde va.'],
+  a:['Google Trends · Argentina · 2004–2025','Lo mismo que el mundial, con 14 palabras en español.',''],
+  c:['El cono de CICLO · todo el mundo · 2004–2024','Cuánto se movió de verdad la búsqueda en 224 casos parecidos.','No es un pronóstico.'],
+  s:['Google Shopping · todo el mundo · 2008–2025','Cuánto se busca la palabra para comprar.','Comprueba, no decide.'],
+  m:['Amazon · Estados Unidos · 2012–2023','Cuántas reseñas de ropa nombran la palabra.','Comprueba, no decide.'],
+  hm:['H&M · sin país · 2018–2020','Qué compraron los adultos, artículo por artículo.','Es contexto: no entra en ninguna cuenta.'],
+  ly:['Lyst, informes anuales · global · un dato por año','Los crecimientos que publica Lyst, tal cual.',''],
+  x:['CLIP · en tu navegador · looks de 2010 a 2023','Un modelo que compara tu foto con palabras y con looks de pasarela.','Interpreta, no mide.']};
+const fuenteHTML=(k,n,extra)=>{const C=FUENTE_CORTO[k];if(C){const e=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));return `<b>${e(C[0])}</b><span>${e(C[1])}</span>${C[2]?`<span>${e(C[2])}</span>`:''}`;}const F=FUENTES[k],I=FUENTE_INFO[k];if(!F)return '';const e=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   return `<b>${e(F[0])}</b>`+(I?`<span><i>De dónde viene</i>${e(I.de)}</span><span><i>Cómo lo procesamos</i>${e(I.como)}</span><span><i>Qué sacamos</i>${e(I.saca)}</span>`:`<span>${e(F[1])}</span>`)+`<span class="fobs">${e(n||F[2])}</span>`+(extra?`<span class="fobs">${extra}</span>`:'');};
 const src=(k,n)=>` data-src="${k}${n!=null?'|'+String(n).replace(/"/g,'&quot;'):''}"`;
-(function(){
-  const tactil=matchMedia('(hover:none)').matches;let fijo=null;
-  const ver=(ev,d)=>{const [k,n]=d.dataset.src.split('|'),F=FUENTES[k];if(!F)return;const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-    tip.innerHTML=fuenteHTML(k,n);tip.classList.add('src');
-    if(ev.clientX!=null&&!tactil)showPos(ev);else{const r=d.getBoundingClientRect();showPos({clientX:r.left+r.width/2,clientY:r.bottom+18});}};
-  const showPos=ev=>{tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=ev.clientX+13,y=ev.clientY-8;
-    if(x+r.width>innerWidth-8)x=Math.max(8,ev.clientX-r.width-13);if(tactil)x=Math.min(Math.max(8,ev.clientX-r.width/2),innerWidth-r.width-8);if(y+r.height>innerHeight-8)y=innerHeight-r.height-8;
-    tip.style.left=x+'px';tip.style.top=Math.max(4,y)+'px';};
-  const de=t=>t&&t.closest?t.closest('[data-src]'):null;
-  if(!tactil){
-    document.addEventListener('mouseover',ev=>{const d=de(ev.target);if(d)ver(ev,d);});
-    document.addEventListener('mousemove',ev=>{if(tip.classList.contains('src')&&de(ev.target))showPos(ev);});
-    document.addEventListener('mouseout',ev=>{const d=de(ev.target);if(d&&!d.contains(ev.relatedTarget))hideTip();});
-  }else{
-    // en el celular, el primer toque muestra la fuente y no dispara lo que haya debajo; el segundo, sí
-    document.addEventListener('click',ev=>{const d=de(ev.target);if(!d){if(fijo){fijo=null;hideTip();}return;}
-      if(fijo!==d){ev.preventDefault();ev.stopPropagation();fijo=d;ver(ev,d);}else{fijo=null;hideTip();}},true);
-    addEventListener('scroll',()=>{if(fijo){fijo=null;hideTip();}},{passive:true});
-  }
+/* vuelta AA: el cuadro de la fuente se abre SÓLO con click o toque en una (i) (un elemento con data-src que es o tiene
+   una .ifu); nunca al pasar el mouse. Se cierra con click afuera, Esc o al bajar. Nunca hay dos carteles abiertos: abrir
+   uno cierra los «?» y las (i) desplegables, y al revés */
+const ifu=(k,n)=>`<span class="ifu ifusrc"${src(k,n)} role="button" tabindex="0" aria-label="De dónde sale este dato">i</span>`;
+const cerrarCarteles=()=>$$('details.qm[open],details.mcfu[open]').forEach(x=>x.open=false);
+(function(){let fijo=null;
+  const cerrar=()=>{fijo=null;hideTip();};
+  const abrir=d=>{const [k,n]=d.dataset.src.split('|');if(!FUENTES[k]&&!FUENTE_CORTO[k])return;cerrarCarteles();
+    tip.innerHTML=fuenteHTML(k,n);tip.classList.add('src');tip.style.opacity=1;const r=d.getBoundingClientRect(),t=tip.getBoundingClientRect();
+    let x=Math.min(Math.max(8,r.left+r.width/2-t.width/2),innerWidth-t.width-8),y=r.bottom+8;if(y+t.height>innerHeight-8)y=r.top-t.height-8;
+    tip.style.left=x+'px';tip.style.top=Math.max(4,y)+'px';fijo=d;};
+  const conI=d=>d&&(d.classList.contains('ifu')||!!d.querySelector('.ifu'));
+  document.addEventListener('click',ev=>{const d=ev.target.closest&&ev.target.closest('[data-src]');
+    if(d&&conI(d)&&(ev.target.closest('.ifu')||!d.closest('button,a'))){ev.preventDefault();ev.stopPropagation();if(fijo===d)cerrar();else abrir(d);return;}
+    if(fijo)cerrar();
+    if(!ev.target.closest('details.qm,details.mcfu'))cerrarCarteles();},true);
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(fijo)cerrar();cerrarCarteles();return;}
+    if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('ifusrc')){ev.preventDefault();ev.stopPropagation();fijo===ev.target?cerrar():abrir(ev.target);}},true);
+  document.addEventListener('toggle',ev=>{const t=ev.target;if(t.open&&t.matches&&t.matches('details.qm,details.mcfu')){if(fijo)cerrar();$$('details.qm[open],details.mcfu[open]').forEach(x=>{if(x!==t)x.open=false;});}},true);
+  addEventListener('scroll',()=>{if(fijo)cerrar();},{passive:true});
 })();
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* vuelta AA: en Acerca de, «De dónde es cada dato» guarda el detalle largo de cada fuente que antes abría el cuadro negro */
+function pintarFuentesLargas(){const c=document.getElementById('met3larga');if(!c||c.dataset.ok)return;c.dataset.ok=1;const e=x=>String(x).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+  c.innerHTML=`<p><b>Cada fuente, en detalle.</b></p>`+Object.keys(FUENTE_INFO).map(k=>{const I=FUENTE_INFO[k],F=FUENTES[k]||[k];return `<p><b>${e(F[0])}.</b> ${e(I.de)} ${e(I.como)} ${e(I.saca)}</p>`;}).join('');}
+setTimeout(()=>{try{pintarFuentesLargas();}catch(e){}},0);
 
 let cliente='premium', filtro='todos';
 const PLAZO={fast:'lead time 6 semanas · decide a 1 año',medio:'lead time 4 meses · decide a 2 años',premium:'lead time 6 meses · decide a 3 años',nicho:'lead time 3 meses · decide a 5 años'};
@@ -3860,10 +3894,10 @@ function abrirFichaProyecto(id){
     <div class="fpdec">
       <div class="fpsen"><span class="sen ${s.cls}">${s.icono} ${s.estado==='sin-dato'?'Sin señal':s.palabra}</span><p>${s.corto||s.porque}</p>${t?dzEnFicha(t):''}</div>
       <dl class="fpdat">
-        <div><dt>Etapa</dt><dd${et&&et.n?src(et.busqueda?'t':'k'):''}>${et&&et.n?et.n+(et.busqueda?', por la búsqueda':''):'Sin etapa: casi quieta en la búsqueda'}</dd></div>
-        <div><dt>Búsqueda 2022 → 2024</dt><dd${d!=null?src('t'):''} title="${mcFrase(o.id)}">${d!=null?mcFlecha(o.id):'sin dato'}</dd></div>
-        <div><dt>Reddit de tu público</dt><dd>${rd.length?rd.map(r=>`<span${src(r.k)}>${mcForo(r)}: ${mcPctAB(r.a,r.b)}</span>`).join('<br>'):`no aparece en ${foro}`}</dd></div>
-        <div><dt>Tu ventana</dt><dd${src('c')}>hasta ${P.hasta} · ±${Math.round(P.banda)} puntos</dd></div>
+        <div><dt>Etapa ${ifu(et&&et.busqueda?'t':'k')}</dt><dd>${et&&et.n?et.n+(et.busqueda?', por la búsqueda':''):'Sin etapa: casi quieta en la búsqueda'}</dd></div>
+        <div><dt>Búsqueda 2022 → 2024 ${ifu('t')}</dt><dd>${d!=null?mcFlecha(o.id):'sin dato'}</dd></div>
+        <div><dt>Reddit de tu público ${ifu(publico==='hombre'?'h':'r')}</dt><dd>${rd.length?rd.map(r=>`<span>${mcForo(r)}: ${mcPctAB(r.a,r.b)}</span>`).join('<br>'):`no aparece en ${foro}`}</dd></div>
+        <div><dt>Tu ventana ${ifu('c')}</dt><dd>hasta ${P.hasta} · ±${Math.round(P.banda)} puntos</dd></div>
       </dl>
     </div>
     <section class="fpgraf"><h2>Pasarela, búsqueda y Reddit de tu público</h2>
@@ -3885,8 +3919,8 @@ function pintarExplorarDatos(o){
   const et=mcEnKM(o)?etapaDe(o.n):etapaBusqueda(o.id),d=terreno(o.id),p=pyActivo();
   const ter=d==null?'sin dato':`${d>5?'subió':d<-5?'bajó':'casi igual'}: ${mcFlecha(o.id)}`;
   $('#rdecide').innerHTML=`<dl class="fpdat expl">
-      <div><dt>Etapa</dt><dd${et&&et.n?src(et.busqueda?'t':'k'):''}>${et&&et.n?et.n+(et.busqueda?', por la búsqueda':''):'Sin etapa: casi quieta en la búsqueda'}</dd></div>
-      <div><dt>Búsqueda mundial 2022 → 2024</dt><dd${d!=null?src('t'):''}>${ter}</dd></div></dl>
+      <div><dt>Etapa ${ifu(et&&et.busqueda?'t':'k')}</dt><dd>${et&&et.n?et.n+(et.busqueda?', por la búsqueda':''):'Sin etapa: casi quieta en la búsqueda'}</dd></div>
+      <div><dt>Búsqueda mundial 2022 → 2024 ${ifu('t')}</dt><dd>${ter}</dd></div></dl>
     <p class="fpnota">${p?`<a href="#radar" data-fp="${o.id}">Ver ${o.n.toLowerCase()} para «${pyEsc(p.nombre)}» →</a>`:`<a href="#crear" data-crear>Creá tu proyecto</a> para ver tu señal.`}</p>`;
   $('#rdecide [data-fp]')?.addEventListener('click',e=>{e.preventDefault();abrirFichaProyecto(e.currentTarget.dataset.fp);});
 }
@@ -5884,9 +5918,9 @@ function recChart(o,W=640,H=300,solo=null){
     const enY=se=>{const v=y<=se.ult?se.vals[y-2004]:(se.hab.find(q=>q[0]===y)||[])[1];return v==null?null:v;};
     let cerca=null,dm=22*H/r.height;S.forEach(se=>{const v=enY(se);if(v==null)return;const d=Math.abs(Y(v)-py);if(d<dm){dm=d;cerca=se;}});
     s.classList.toggle('rfoco',!!cerca);$$('.rcapa',s).forEach(g=>g.classList.toggle('on',!!cerca&&g.dataset.k===cerca.k));
-    if(cerca){const F=FUENTES[cerca.k]||['','',''],v=enY(cerca),e2=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+    if(cerca){const v=enY(cerca),med=y<=cerca.ult&&cerca.vals[y-2004]!=null;
       cross.setAttribute('x1',X(y));cross.setAttribute('x2',X(y));cross.setAttribute('opacity',.6);
-      tip.innerHTML=fuenteHTML(cerca.k,cerca.obs||F[2],`${e2(cerca.d.split(' · ').slice(1).join(' · '))}`)+`<span class="fval">${y}: ${Math.round(v)} ${cerca.clip&&y>=cerca.clip&&y<=cerca.ult?'leído con CLIP (Vogue dejó de etiquetar)':y<=cerca.ult&&!(cerca.dudoso===y)?'medido':cerca.dudoso===y?'dudoso (salto de Google)':'mediana de la historia, no un pronóstico'}</span>`;
+      tip.innerHTML=`<b>${cerca.n} · ${y}</b><span>${med?Math.round(v)+' % de su año récord':'casos parecidos: '+Math.round(v)+' % (no es un pronóstico)'}</span>`;
       tip.classList.add('src');tipEn(e);return;}
     tip.classList.remove('src');
     cross.setAttribute('x1',X(y));cross.setAttribute('x2',X(y));cross.setAttribute('opacity',.6);
@@ -5896,7 +5930,7 @@ function recChart(o,W=640,H=300,solo=null){
         const dd=se.dudoso===y&&se.vals[y-2004]!=null?` · dato ${Math.round(se.vals[y-2004])} dudoso (salto de Google)`:'';
         return q?`mediana ${Math.round(q[1])}${se.banda?` (6 de 10 casos: ${Math.round(q[3])}–${Math.round(q[4])}) · error ±${Math.round(CONO_EAM[q[6]])}`:''}${dd}${m}`:'—';}
       const v=se.vals[y-2004];return v==null?'—':Math.round(v)+' medido';};
-    showTip(e,y+'\n'+S.map(se=>(se.corto||se.n).padEnd(16)+val(se)).join('\n'));
+    hideTip(); // vuelta AA: lejos de una curva, sólo la línea del año (antes, una lista de todas las capas)
   };
   hit.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mover(e);});
   hit.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){mover(e);e.stopPropagation();}});

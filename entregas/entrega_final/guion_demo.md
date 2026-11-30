@@ -29,7 +29,7 @@ aplicación online y los puntos 2, 3 y 4. Presentar link a los repositorios»).
   **Correrla una sola vez:** cada corrida usa unos 12.000 tokens. El 29/11, después de unas 20 corridas seguidas, Groq
   rechazó las preguntas (429) hasta el día siguiente, y Preguntar se quedó en «Groq pide esperar…».
 - **El plan B sin red**, preparado el lunes (ver «Plan B» abajo): `node codigo/bajar_fotos_offline.js` con internet.
-  **No publicar en Netlify con la carpeta `app/fotos_offline/` adentro.**
+  Para publicar en Netlify, siempre `sh codigo/publicar_netlify.sh`, que deja esa carpeta afuera.
 
 ## 0:00 · Qué es CICLO y para quién · 1:00
 

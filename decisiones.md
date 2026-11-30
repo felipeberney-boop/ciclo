@@ -4978,3 +4978,16 @@ ski…»).
 - El 30/11, la misma pregunta respondió en 3 segundos (6.453 tokens) y la demo dio 8 de 8 contra
   https://ciclo-udesa.netlify.app/.
 - El guion ahora dice que la demo se corre una sola vez antes de la presentación.
+
+## 2026-11-30 · Netlify se publica sin las fotos de Vogue
+
+Pedido: «que paso con teflify, no podes arrglarlo?». El aviso decía que no se publicara en Netlify con
+`app/fotos_offline/` adentro, porque `netlify deploy --dir app` sube la carpeta desde el disco sin mirar `.gitignore`.
+
+- **Nuevo script `codigo/publicar_netlify.sh`.**
+  - Copia `app/` a una carpeta temporal, sin `fotos_offline/`, y se niega a publicar si la carpeta se coló en la copia.
+  - Publica esa copia como borrador y la pasa a producción con `restoreSiteDeploy`, como desde el 03/11.
+- **Probado con 264 fotos ya bajadas en el disco.** Netlify quedó publicado y `/fotos_offline/indice.json` y una foto
+  dan 404 en https://ciclo-udesa.netlify.app/.
+- GitHub Pages no tenía el problema: publica lo que está en git.
+- El readme, el script de fotos, el guion y CLAUDE.md ahora dicen que se publica con este script.

@@ -14,8 +14,8 @@
 // Quedan afuera los otros looks de Preguntar (los parecidos a una foto que sube la persona): sin red,
 // esas respuestas salen sin fotos.
 //
-// La carpeta app/fotos_offline/ está en .gitignore: son fotos de Vogue y no se publican. Ojo: el deploy de Netlify sube
-// la carpeta app/ desde el disco, sin mirar .gitignore; antes de publicar en Netlify, borrarla o moverla.
+// La carpeta app/fotos_offline/ está en .gitignore: son fotos de Vogue y no se publican. Netlify no mira .gitignore:
+// se publica con `sh codigo/publicar_netlify.sh`, que deja esta carpeta afuera.
 // Sin dependencias: Node 18 o más (fetch).
 const fs = require('fs');
 const path = require('path');

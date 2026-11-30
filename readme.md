@@ -181,9 +181,10 @@ y abrir **http://localhost:8000/?offline=1**.
 - **Qué hace `?offline=1`.** Usa una foto local sólo si está en `app/fotos_offline/indice.json`; lo que falte se sigue
   pidiendo a Vogue. Sin `?offline=1`, la app no cambia.
 - **Qué más depende de la red.** Las tipografías (Google Fonts): sin red, la app usa las del sistema.
-- **No se publica.** `app/fotos_offline/` está en `.gitignore` porque son fotos de Vogue. Ojo con Netlify: el deploy
-  sube la carpeta `app/` desde el disco y no mira `.gitignore`. Antes de publicar en Netlify, hay que borrar
-  `app/fotos_offline/` o moverla.
+- **No se publica.** `app/fotos_offline/` está en `.gitignore` porque son fotos de Vogue: GitHub Pages no la ve.
+  Netlify sube `app/` desde el disco y no mira `.gitignore`, así que **en Netlify se publica siempre con
+  `sh codigo/publicar_netlify.sh`**, que copia `app/` sin esa carpeta y publica la copia. Nunca con
+  `netlify deploy --dir app` directo.
 
 ## Hipótesis
 

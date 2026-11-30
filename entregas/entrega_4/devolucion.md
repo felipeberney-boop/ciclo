@@ -107,3 +107,15 @@ K · EXTRA
   acertada sobre el estilo gráfico y sostener la impronta estética». O sea: la identidad de moda (fotos de pasarela,
   logo, blanco) se mantiene; se ordena, no se borra.
 - En el boceto, Mis ciclos abre a dos vistas: «Gráfica» y «Tendencias». Usá esos nombres si no proponés uno mejor.
+
+## Devolución de Iván, 30/11 (por mail, tal cual)
+
+«Inconsistencia en los gráficos: algunos elementos tienen dos gráficos separados, mientras que otros combinan múltiples
+líneas en un solo gráfico. Sería conveniente unificar este criterio.
+
+Ubicación de los gráficos: no considero ideal que todos los gráficos se encuentren agrupados al final de la última
+página. Podríamos distribuirlos mejor junto a sus secciones correspondientes.»
+
+Qué se hizo (vuelta W, 30/11): en Mis ciclos, un solo formato de gráfico arriba de cada grupo (ver `decisiones.md`,
+vuelta W). El resto de la app queda en espera hasta que Iván confirme a qué pantalla se refiere; la lista de los
+gráficos que chocan con el criterio está en `decisiones.md`, vuelta W, punto 2.

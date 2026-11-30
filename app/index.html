@@ -3813,10 +3813,9 @@ addEventListener('scroll',()=>{if(vista==='radar')mcBarraVer();},{passive:true})
    «Tu proyecto», el nombre en H2, las opciones como chips y «Editar». Sin proyecto (o con el perfil de un link), el
    aviso de siempre queda arriba, quieto, y el bloque sólo dice lo que filtra */
 function mcCab(){const c=$('#mcbcab'),b=$('#v-radar .mcproy');if(!c)return;const p=pyActivo(),mio=p&&!mirando&&p.publico===publico&&p.vinculo===vinculo&&p.cliente===cliente;
-  const honesta='<p class="mcbhon">Google no separa por público ni por tipo de marca: lo que cambia con tu proyecto es cuáles te convienen.</p>';
   if(b)b.classList.toggle('mcfija',!!mio);
-  if(!mio){c.innerHTML=honesta;mcBarraVer();return;} // el aviso de arriba ya dice de quién es el perfil
-  c.innerHTML=`<p class="eti">Tu proyecto</p><div class="mcbfila"><h2 class="mcbnom" id="mcbnom">${pyEsc(p.nombre)}</h2><ul class="mcbchips">${pyResumen(p).split(' · ').map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="mcbedit lnk" id="mcbedit">Editar</button></div>${honesta}`;
+  if(!mio){c.innerHTML='';mcBarraVer();return;} // el aviso de arriba ya dice de quién es el perfil (vuelta Z: sin la línea honesta)
+  c.innerHTML=`<p class="eti">Tu proyecto</p><div class="mcbfila"><h2 class="mcbnom" id="mcbnom">${pyEsc(p.nombre)}</h2><ul class="mcbchips">${pyResumen(p).split(' · ').map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="mcbedit lnk" id="mcbedit">Editar</button></div>`;
   $('#mcbedit').onclick=()=>{cuentaEdita=p.id;cuentaFoco='proyectos';mostrar('cuenta');};mcBarraVer();}
 /* ---------- 24/11 · la ficha de Mis ciclos y Explorar, separadas (devolución: «Mis ciclos y Explorar tienen que
    mostrar información distinta»; «Abro Rayas y aparece Reddit hombres») ----------

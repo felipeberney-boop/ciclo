@@ -5487,3 +5487,26 @@ importantes que tuvieron, que repercutieron en la versión final».
   cambió desde la devolución» se reemplazó por los hitos.
 - El guion tiene los hitos en 45 segundos; las notas de la lámina 4, el detalle de cada uno; `preguntas_probables.md`,
   «¿Cuál fue el cambio más importante?». Capturas de las dos láminas en `diseno/rediseno_2026-11-24/AG/`.
+
+## 2026-11-30 · Vuelta AH: Mis ciclos mínimo y el racional como el making of del 16/11
+
+1. **Mis ciclos.** Salen todos los renglones chicos de la leyenda (Reddit, Zara: aparecían en unos sí y en otros no) y,
+   en las tarjetas, Reddit y la etapa: queda sólo la búsqueda. Cada fila de la tablita: número, nombre en su color y una
+   barrita de 60 px (fondo gris hasta 100 %, relleno del color de la línea hasta el % del último dato) con el número al
+   lado (`mcBarra`). Encabezado, una vez: «Último dato · máx. 100 %». La tarjeta: «Búsqueda» + barrita + «86 %». La línea
+   de arriba y la (i) quedan como estaban. La etapa y el Reddit siguen en la ficha.
+2. **El racional corto** (`app/presentacion/`, 7 láminas, con el formato del making of del 16/11: pocas láminas, capturas
+   grandes, casi nada de texto; 20 palabras como máximo por lámina, contadas con un script): portada · de dónde salen los
+   datos (el cuadro de Acerca de) · calculado e interpretado (la ficha de Jeans baggy: etapa, búsqueda, Reddit y ventana,
+   con su (i), contra los chips de CLIP con la marca «interpretado · CLIP») · una pregunta real (la captura de «¿Cómo está
+   Prada?» respondida por gpt-oss-120b en Groq el 30/11 a las 19:30, 5.750 tokens, con qué le mandamos, qué le pedimos y
+   qué no puede) · la entrada antes (las tres preguntas de la Entrega 4) y ahora (el home y crear tu proyecto) · Mis
+   ciclos antes (Tendencias) y ahora · gracias y links. Debajo de los antes/ahora, «nos pidieron → cambiamos» sacado de
+   `devolucion.md`. Salen el problema (Tagwalk), los hitos, el recorrido, el sistema, Figma a código y El brief; lo de
+   Figma a código quedó en las notas de la lámina 6 y en `preguntas_probables.md`. La lámina de los hitos que pidió
+   Cristian (vuelta AG) salió con este pedido: los hitos quedan en `preguntas_probables.md` («¿Cuál fue el cambio más
+   importante?») y en la vuelta AG de este archivo.
+3. **El guion:** app en vivo 7 min → Acerca de → «Leer el racional» → 7 láminas en 6 min (tiempo por lámina) → preguntas.
+
+Capturas en `diseno/rediseno_2026-11-24/AH/` (Mis ciclos 1440 y 393, una tarjeta, la ficha y las 7 láminas en
+`laminas/`).

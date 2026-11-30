@@ -628,6 +628,12 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.7 · 30/11/2026 · Vuelta AH: lo mínimo
+
+Mis ciclos queda con lo mínimo: cada fila de la tablita es un número, un nombre y una barrita hasta el % del último dato,
+y las tarjetas sólo muestran la búsqueda. El racional vuelve al formato del 16/11: siete láminas con capturas grandes y
+muy poco texto, entre ellas una pregunta real respondida por el modelo.
+
 ## v2.6 · 30/11/2026 · Vuelta AG: los hitos
 
 La presentación del racional suma una lámina con los tres hitos que dieron forma a la versión final (octubre: CICLO no

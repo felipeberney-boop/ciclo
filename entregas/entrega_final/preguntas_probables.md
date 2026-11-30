@@ -139,3 +139,11 @@ año se usa más Google. Después se lleva a 100 en su mejor año entre 2010 y 2
 Aceptar que CICLO no predice (octubre): ningún método le ganó a repetir el último valor, así que la app pasó de anticipar
 a leer en qué etapa está cada atributo, con el cono como escala y no como pronóstico. Todo lo demás se ordenó alrededor de
 eso: el rediseño del 24/11 y, al final, que los gráficos salgan de tu proyecto.
+
+**¿Cómo pasaron de Figma a código?** (criterio 4; notas de la lámina 6 del racional)
+Los bocetos están en Figma con fecha (25/08 y 05/10). La app no se construyó leyendo el Figma: se escribió en código con
+Claude Code; el MCP de Figma se usó para subir capturas y, el 03/11, para reconstruir el sistema en Figma desde el código.
+Se decidió en código lo que el Figma no tenía: los estados de lo que se toca, el celular a 393 px, la carga del modelo de
+imágenes, los errores (Groq sin respuesta o sin cupo, una foto que CLIP no reconoce, un atributo sin serie), el modo sin
+red y el proyecto guardado en el navegador. La diferencia más grande: fondo blanco, fotos de pasarela a sangre y la letra
+del sistema.

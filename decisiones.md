@@ -4772,3 +4772,54 @@ script: dejame el comando escrito en el readme».
   la excluyen.
 - **Sigue dependiendo de la red:** las tipografías (Google Fonts, sin red cae a las del sistema) y los looks parecidos
   de Preguntar a una foto subida.
+
+## 2026-11-29 · Vuelta U, parte 1: Mis ciclos cumple la sección D de la devolución
+
+Pedido: «Releé entregas/entrega_4/devolucion.md, sección D… (1) explicar en la pantalla qué son los puntos, (2) que
+cada gráfico tenga su conclusión escrita en una frase, (3) que "Cuándo picó cada uno" sea una línea de tiempo de verdad,
+con años en el eje. "Tu ventana"… no sirve: el gráfico es chico y el cono no se lee. Sale de la columna (el cono sigue
+estando en la ficha).»
+
+- **Una conclusión sobre cada gráfico**, calculada con GREL (`mcConclusion`). Toma el que más gana o pierde y sus
+  valores de 2022 y 2024: «Lo que más gana es Jeans baggy: en dos años pasó de la mitad de su máximo a su máximo.» /
+  «Lo que más pierde es Blusa: bajó 31 puntos en dos años, de 98 a 67.»
+- **«Cómo se lee», abierto** (`mcComoSeLee`), en lugar de la línea «+50 = subió 50 puntos».
+  - Verifiqué GREL en `codigo/pegar_lotes_trends.py` y `codigo/regrupar_jeans.py`: es el promedio anual de Google Trends
+    de cada término (todo el mundo), dividido cada año por la **mediana de 16 búsquedas de moda de referencia**, y
+    llevado a 100 en su año más fuerte entre 2010 y 2024. En las 65 series el máximo de 2010 a 2024 da 100.
+  - El texto dice eso. El ejemplo y la comparación se calculan: «+50: en 2022 estaba en 50 y en 2024 llegó a 100,
+    duplicó su peso. No compara atributos: Jeans baggy +50 no quiere decir que se busque más que Gamuza +29.»
+  - **El tooltip (i) estaba mal:** decía «100 es el año más buscado de cada atributo desde 2004». Ahora dice 2010–2024
+    y nombra la mediana de 16.
+  - La línea de por qué no coinciden las cuentas (vuelta T) quedó adentro del bloque.
+- **«Cuándo picó cada uno · tus tendencias en el tiempo»**, en el lugar de «Tu ventana» (`mcTiempo*`).
+  - Tres filas, Entrar / Esperar (Explorar si es por tu cuenta) / Salir, con su color de señal. Hay un punto por
+    atributo del proyecto en el año de su pico (`tvMaxAnio`). Los del mismo año se acomodan en una grilla chica sin
+    taparse, con el paso más grande que entra.
+  - El eje va de 2010 a `PERFIL[cliente].hasta`, con los años escritos. Después de 2024 está la franja
+    «tu ventana · Fast fashion · hasta 2026», sin puntos.
+  - **El ejemplo del pedido no era cierto con los datos.** «20 de 24 picaron en 2023 o 2024»: son 5 de 24 para fast
+    fashion (3 de 20 para el diseñador emergente). La frase se calcula: «De tus 24 para entrar, 5 picaron en 2023 o
+    2024: están en su punto más alto ahora. De los 29 para salir, la mitad picó en 2012 o antes.» Uso la mediana y no
+    el promedio, por lo que sigue.
+  - **El primer año dice «≤2010».** GREL empieza en 2010, así que un pico ahí puede ser de antes: 9 de Entrar y 11 de
+    Salir caen en 2010. El tooltip de esos puntos dice «pico en 2010 o antes».
+  - Pasar por un punto (o tocarlo, en el celular) muestra el nombre, el año y «Ver la ficha →»; un click abre la ficha.
+    Pasar por una tarjeta agranda su punto y muestra lo mismo (`mcFoco` → `mcTiempoFoco`).
+  - El pie es el pedido, tal cual.
+- **Tamaño. La regla de la vuelta R no alcanzaba y la cambié.**
+  - Con las conclusiones y «Cómo se lee», la columna tiene mucho más texto. En 1440×900, aun con Gana / Pierde en 86 px,
+    al gráfico le quedaban 60 px.
+  - Primero se compacta: Gana / Pierde bajan hasta 100 px y pasan a cuatro líneas.
+  - Si aun así no entra (1280×800 y 1440×900), la columna **no esconde el bloque ni hace scroll adentro**: se vuelve
+    más alta que la pantalla y se pega por abajo (sticky con `top` negativo). Baja con la página hasta que se ve su
+    final y ahí queda fija, sin hueco.
+  - En 1920×1080 todo entra en la pantalla y el gráfico se estira.
+- **Celular:** el carrusel queda «Gana · Pierde · En el tiempo». «Cómo se lee» va afuera del carrusel (que es sticky),
+  debajo, para no tapar las tarjetas.
+- Sale el código de «Tu ventana» (vuelta T) y el observador de grupos de la vuelta R. Las funciones `mcEnFoco`,
+  `mcAjustarLado` y `mcEspiar` ya no existen.
+
+Capturas en `diseno/rediseno_2026-11-24/U/`. Hay antes y después, en fast fashion y diseñador emergente, en 1280×800,
+1440×900 y 1920×1080 (con la página arriba, abajo y con hover) y en 393 (con la pestaña «En el tiempo»).
+`comparacion_fast_vs_autor.png` las pone una al lado de la otra. `probar_demo.js` da 8 de 8 en la compu y en el celular.

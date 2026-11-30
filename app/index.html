@@ -3804,8 +3804,10 @@ function mcDueloConc(a,b){const A=GREL[a],B=GREL[b];let cy=null,arr=null;
 /* vuelta Y: la línea de arriba de los dos gráficos, para alguien que nunca vio Google Trends; el (i), lo que hace GREL
    (codigo/pegar_lotes_trends.py: cada año, la búsqueda sobre la mediana de 16 búsquedas de moda de referencia, y 100 en
    su mejor año entre 2010 y 2024) */
-function mcFuente(){return `<details class="mcfu mcwfu mcwarr"><summary><span>Cuánto se buscó cada tendencia en Google, en todo el mundo, de 2010 a 2024. 100 % = su año récord.</span> <span class="ifu" aria-label="Qué quiere decir">i</span></summary>
-  <div class="mcfud"><p>No son cantidades de búsquedas (Google no las da): es cuánto pesa esa palabra frente a otras 16 búsquedas de moda, año por año. Cada tendencia se compara con su propio récord, no con otra. 2025 queda afuera porque ese año Google cambió cómo mide.</p></div></details>`;}
+/* vuelta AB: dos renglones arriba y una (i) para una persona (verificado: cada año se divide por la mediana de 16
+   búsquedas de moda de referencia, codigo/pegar_lotes_trends.py; las 35 son sólo de la etapa del K-means) */
+function mcFuente(){return `<details class="mcfu mcwfu mcwarr"><summary><span>Cuánto se buscó cada tendencia en Google, en todo el mundo, de 2010 a 2024.<br>100 % = el año en que más se buscó. 50 % = la mitad que ese año.</span> <span class="ifu" aria-label="Qué quiere decir">i</span></summary>
+  <div class="mcfud"><p>Google no dice cuánta gente buscó algo: sólo dice cuánto se buscó comparado con otros momentos. Por eso usamos porcentajes de su mejor año.</p><p>Lo medimos entre las búsquedas de moda (16 palabras de moda como referencia), para que no cuente que cada año se usa más Google.</p><p>Cada tendencia se compara sólo con su propia historia, no con otra. 2025 no está porque ese año Google cambió la forma de medir.</p></div></details>`;}
 function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=48,R=12,T=12,B=24,X=y=>Lm+(y-MCW_Y0)/(MCW_Y1-MCW_Y0)*(W-Lm-R),Y=q=>T+(1-Math.max(0,Math.min(100,q))/100)*(H-T-B);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Búsqueda mundial ${MCW_Y0}–${MCW_Y1}: ${ids.map(mcRecN).join(', ')}">`;
   s+=`<rect x="${X(2022)}" y="${T}" width="${X(2024)-X(2022)}" height="${H-T-B}" fill="#fff" rx="4"/>`;

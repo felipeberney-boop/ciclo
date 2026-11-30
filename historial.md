@@ -628,6 +628,12 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.5 · 30/11/2026 · Vuelta AF: el racional, dentro de la app
+
+Mis ciclos muestra una sola columna, «de su máximo», y la (i) de la búsqueda se lee en tres renglones simples. El
+racional se presenta desde la app: Acerca de → «Leer el racional» abre doce láminas con notas, que cubren el racional de
+la consigna y los criterios 2, 3 y 4.
+
 ## v2.4 · 30/11/2026 · Vuelta AE: los datos son de 2024, no de hoy
 
 Nada que venga de los datos dice «hoy» ni «ahora»: la tablita de Mis ciclos dice ÚLTIMO DATO, las tarjetas «último dato

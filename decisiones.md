@@ -5435,3 +5435,31 @@ año de su fuente.
 | Acerca de, la hipótesis | «en qué etapa está cada atributo hoy» | «…estaba… en el último dato medido (2024)» |
 | Lo que se le manda a Groq (AS_INSTR, prompt v10) | sin regla sobre «hoy» | regla nueva: estamos en 2026, lo último medido no es el presente, nunca «hoy/ahora/actual» para un dato |
 | Prompt, el ejemplo | «A, la que más sube.» | «Hasta 2024, A era la que más subía.» |
+
+## 2026-11-30 · Vuelta AF: una sola columna, la (i) clara y el racional como presentación
+
+1. **La tablita de Mis ciclos** tenía una columna RÉCORD que, por construcción, era siempre 100 %. Queda una sola
+   columna, «De su máximo» (puesto, nombre, % del último dato). La línea de arriba: «Cuánto se buscó cada tendencia en
+   Google, en todo el mundo, de 2010 a 2024, frente a su propio máximo (100 %).». Tarjetas: «Búsqueda: 86 % de su
+   máximo». La ficha y Explorar dicen además el año del máximo y del último dato.
+2. **La (i) de la búsqueda**, en tres renglones: «Google no da cantidad de búsquedas: da una escala de 0 a 100, donde
+   100 es el momento en que más se buscó esa palabra. / Cada tendencia tiene su propio 100, así que no se compara una con
+   otra. / Cortamos en 2024 porque en 2025 Google cambió la forma de medir.» Las tres (i) de Google (`FUENTE_CORTO` t, gm
+   y g) dicen lo mismo. Lo de las 16 búsquedas de moda de referencia queda en `preguntas_probables.md` y en las tablas de
+   fuentes.
+3. **El racional como presentación** (`app/presentacion/`, «Racional · Making of»; la versión anterior, el making of de
+   siete láminas, está en git). Acerca de → «El racional completo» → «Leer el racional →» la abre en la misma pestaña; el
+   PDF y GitHub quedan como links chicos debajo; la presentación tiene «← Volver a CICLO» (vuelve a `#racional`). Son 12
+   láminas (la vuelta AG pidió 12 como máximo, y se armó directamente así), una idea y 25 palabras como máximo cada una
+   (contadas con un script, sin números ni nombres; el cuadro de fuentes es la excepción, porque se copió igual):
+   portada · el problema (con WGSN, Tagwalk y Heuritech) · la hipótesis y lo que no afirmamos · los hitos · las fuentes y
+   cómo se cruzan · calculado o interpretado · lo que los datos no dicen · la IA · dos recorridos · el sistema y Mis
+   ciclos antes y después · del boceto al código · El brief y links. Las notas del presentador (N) traen el detalle del
+   racional. Teclado (← →, espacio, Inicio, Fin), click (derecha avanza, izquierda vuelve), F pantalla completa, número de
+   lámina, y la lámina de 1920×1080 se escala a la ventana (probado en 1920×1080 y 1440×900). Salieron las cronologías
+   de vueltas y las listas de commits. Imágenes nuevas en `app/presentacion/capturas/r_*.webp`, de la app de hoy.
+4. **El guion** empieza por la app en vivo (5:30) y sigue con «Leer el racional» y las láminas (7:50), con el camino
+   exacto y el tiempo de cada lámina. Las secciones de los criterios 2, 3 y 4 pasaron a «Si preguntan».
+
+Capturas en `diseno/rediseno_2026-11-24/AF/` (Mis ciclos, la (i), una tarjeta, la ficha, Acerca de con el link y las 12
+láminas en `laminas/`).

@@ -130,3 +130,7 @@ decimos en una línea y proponemos algo parecido.
 Porque en 2025 Google cambió la forma de medir y casi todo salta a la vez: 2024 es el último año que se puede comparar.
 Por eso la app nunca dice «hoy»: dice «último dato» o el año. Reddit llega a 2025, la pasarela a 2025 y Lyst a mitad de
 2026, y cada una dice hasta cuándo. Con los datos de 2025 corregidos, CICLO se actualizaría solo.
+
+**¿Contra qué se mide la búsqueda?** (lo que antes decía la (i); ahora sólo acá y en la tabla de fuentes)
+Cada año, la búsqueda de la palabra se compara con otras 16 búsquedas de moda de referencia, para que no cuente que cada
+año se usa más Google. Después se lleva a 100 en su mejor año entre 2010 y 2024.

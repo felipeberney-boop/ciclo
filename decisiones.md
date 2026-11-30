@@ -4852,3 +4852,41 @@ tres preguntas de entrada, "Cambiar perfil" y la clave de Groq pegada a mano, y 
   - el año de la ventana es por categoría, no por el plazo de producción: el diseñador emergente produce en 3 meses y
     decide para 2030.
 - **El recorrido** (`entregas/entrega_4/recorrido/`, 33 capturas) se regeneró con la Mis ciclos nueva.
+
+## 2026-11-29 · Vuelta V, punto 1: Mis ciclos con lo mínimo necesario y vuelve «Uno contra otro»
+
+Pedido: «lo mínimo necesario. En la pantalla sólo queda el título, el dato, una conclusión de una línea por gráfico y de
+dónde sale el dato… SACAR todo lo de la vuelta U… GANA TERRENO arriba y PIERDE TERRENO abajo, MÁS GRANDES… VUELVE "UNO
+CONTRA OTRO"».
+
+- **Salen** «Cuándo picó cada uno», «Cómo se lee» y la línea de por qué no coinciden las cuentas. Esa explicación pasa a
+  `entregas/entrega_final/preguntas_probables.md`.
+- **Gana / Pierde más grandes.** Su alto base es 210 px. Queda en 188 px (fast fashion) y 200 (diseñador emergente) en
+  1440×900, 233–245 en 1920×1080 y 150 en 1280×800.
+  - Para hacer lugar en 1440: «Editar» va en la misma línea que el proyecto, el título y los selectores de «Uno contra
+    otro» comparten renglón, y bajan los márgenes.
+  - Queda lo que ya funcionaba: el hover aísla una línea, el click abre la ficha y la línea de una tarjeta que no está
+    entre las cinco se suma al pasar.
+- **Una conclusión de una línea**, calculada: «Jeans baggy duplicó su peso en dos años» (el cociente 2024/2022 entre 1,9
+  y 2,85) / «Blusa bajó 31 puntos en dos años». Otros casos: «triplicó» y «perdió la mitad de su peso».
+- **«Uno contra otro», compacto** (`mcDuelo*`, a partir de `tvDuelo` del 10/11).
+  - Dos líneas de 2010 a 2024, en la misma escala 0–100 que Gana / Pierde. Por defecto, Jeans skinny contra Jeans baggy.
+  - Los nombres son selectores en color de link, subrayados, con ⌄ y fondo al pasar el mouse. Abren la lista de los 65
+    atributos con buscador.
+  - La conclusión se calcula con el último cruce: «Jeans baggy pasó a Jeans skinny en 2021». Si no se cruzan: «No se
+    cruzan: X siempre pesó más».
+  - Click en una línea → la ficha de ese atributo.
+  - Si no entra, se achica primero «Uno contra otro» (hasta 150 px) y después Gana / Pierde (hasta 150, con cuatro
+    líneas). Si aun así no entra, sigue la regla de la vuelta U: la columna baja con la página y se pega por abajo, sin
+    scroll interno. No hizo falta en ninguna de las seis combinaciones medidas.
+- **Una sola línea de fuente** al final de la columna: «Google Trends · todo el mundo · 2010–2024. 100 = el año en que
+  más pesó la búsqueda de ese atributo; 1 punto = 1 % de ese máximo (no es una cantidad de búsquedas).»
+  - Cambié «más se buscó» por «más pesó la búsqueda»: GREL no es volumen, es el peso frente a las otras búsquedas de
+    moda. Así no contradice el detalle.
+  - El (i) despliega tres renglones: es el peso frente a la mediana de 16 búsquedas de moda; 2025 queda afuera por el
+    salto de medición; no compara un atributo con otro.
+- **Celular:** el carrusel queda «Gana · Pierde · Uno contra otro», con la línea de fuente debajo.
+
+Capturas en `diseno/rediseno_2026-11-24/V/`. Hay antes y después, en fast fashion y diseñador emergente, en 1280×800,
+1440×900, 1920×1080 y 393, más la lista abierta (`*_hover`) y el (i) abierto. `probar_demo.js` da 8 de 8 en la compu y
+en el celular.

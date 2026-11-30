@@ -103,12 +103,28 @@ h2{font-size:84px;line-height:1.04;margin:0 0 34px;max-width:1500px}
 .notas{position:fixed;left:0;right:0;bottom:0;max-height:36vh;overflow:auto;background:#1d1d1f;color:#fff;padding:18px 28px 22px;font-size:17px;line-height:1.5;z-index:6;display:none}
 body.vernotas .notas{display:block}
 .notas b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px}
+
+/* ===== vuelta AH: siete láminas, como el making of del 16/11 ===== */
+.ci{display:flex;flex-direction:column;gap:46px;margin-top:10px}
+.cifila{display:grid;grid-template-columns:420px minmax(0,1fr);gap:50px;align-items:center}
+.cik{font-size:44px;font-weight:600;margin:0 0 10px;letter-spacing:-.015em}.cid{font-size:32px;color:var(--tinta-2);margin:0}
+.cifila .img{border:1px solid var(--linea)}
+.iareal{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;align-items:start}
+.iareal .img{max-height:760px;width:auto;max-width:100%}
+.aa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:0}
+.aa.dos2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aa figure{margin:0}.aa figcaption{font-size:24px;color:var(--tinta-2);margin-top:12px}
+.np{display:flex;flex-direction:column;gap:14px;margin-top:40px}
+.np p{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:baseline;margin:0;font-size:34px}
+.np span{color:var(--tinta-2)}.np i{font-style:normal;color:var(--tinta-2);text-align:center}.np b{font-weight:600}
+.lam[data-id="entrada"] h2,.lam[data-id="misciclos"] h2,.lam[data-id="calculado"] h2,.lam[data-id="ia"] h2{font-size:72px;margin-bottom:34px}
+.cierre{display:flex;flex-direction:column;justify-content:center;height:100%;gap:40px}
+.cierre h2{font-size:150px;margin:0}
 </style>
 </head>
 <body>
 <div class="barra"><a href="../#racional" id="volver">← Volver a CICLO</a><span class="sec" id="sec"></span><span class="ayuda">← → · F pantalla completa · N notas</span><button type="button" id="ant" aria-label="Lámina anterior">‹</button><span class="num" id="num"></span><button type="button" id="sig" aria-label="Lámina siguiente">›</button></div>
 <main class="escena" id="escena" aria-live="polite">
-
 <section class="lam" data-id="portada" data-sec="CICLO">
   <div class="portada">
     <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#1d1d1f"><circle cx="50" cy="14" r="9"/><circle cx="84" cy="39" r="9"/><circle cx="71" cy="80" r="9"/><circle cx="29" cy="80" r="9"/><circle cx="16" cy="39" r="9"/></g></svg>CICLO</div>
@@ -116,35 +132,11 @@ body.vernotas .notas{display:block}
     <p class="quienes">Felipe Berney · Abril Dobler</p>
     <p class="curso">Sistemas generativos e IA para Diseño · UdeSA · 2026</p>
   </div>
-  <aside class="nota">El racional explica por qué CICLO es como es. Arranco por el problema y la hipótesis, sigo con los hitos que cambiaron la app, los datos y la IA, y cierro con el diseño y la pirueta. La app está abierta en la otra pestaña: todo lo que digo se ve ahí.</aside>
-</section>
-
-<section class="lam" data-id="problema" data-sec="Problema y contexto">
-  <h2>Decidir antes de saber</h2>
-  <p class="txt">Entrar, esperar o salir de un color, corte o material. Hoy: informes pagos que no muestran el cálculo.</p>
-  <div class="ej"><div><b>WGSN</b><span>Fashion Buying · 2024</span></div><div><b>Tagwalk</b><span>2.500–6.000 €</span></div><div><b>Heuritech</b><span>3 M imágenes/día</span></div></div>
-  <aside class="nota">Quien diseña ropa compromete una decisión antes de saber cómo le va a ir, y depende del tipo de marca: fast fashion produce en seis semanas; una marca de autor, en tres meses, pero su apuesta tiene que aguantar cinco años. La decisión es sobre un atributo (un color, una estampa, un corte, un material), no sobre «una tendencia», que no se puede contar. La industria ya decide con informes y tableros: WGSN lanzó Fashion Buying en 2024 («how deeply to invest in specific styles»); Tagwalk cobra entre 2.500 y 6.000 euros por un informe de temporada; Heuritech lee unos tres millones de imágenes de redes por día (Dior y Rabanne lo usaron). Todos muestran el resultado, no el cálculo. CICLO trabaja con datos públicos, dice de dónde sale cada número y lo que no puede hacer. No hicimos entrevistas: un jurado ciego se descartó el 27/10.</aside>
-</section>
-
-<section class="lam" data-id="hipotesis" data-sec="Hipótesis">
-  <p class="eti">Hipótesis</p>
-  <p class="cita">Pasarela y búsqueda ubican cada atributo en su etapa; Reddit, que el modelo no ve, lo confirma.</p>
-  <p class="no">No afirmamos que prediga.</p>
-  <aside class="nota">La hipótesis completa: cruzando lo que propone la pasarela con lo que busca la gente, se puede ubicar cada atributo en su etapa y distinguir lo que sube de lo que no; esa lectura coincide con fuentes que el modelo no vio. Lo probado: lo que el K-means pone en ascenso es lo que más crece en Reddit (+194 %, +64 %, −29 % por etapa; η² = 0,71, p = 0,013), con la prueba fijada antes de calcular. Lo que no podemos afirmar: que prediga (cuatro métodos no le ganan a repetir el último valor), que la pasarela adelante a la búsqueda (se rechazó, prueba preregistrada el 27/10) ni que la búsqueda prediga la venta (contra 5.577 productos de VISUELLE explica el 0,1 %). La hipótesis de la Entrega 1 prometía anticipar; los datos la corrigieron dos veces: de «tendencia» a atributo, y de anticipar a leer el presente.</aside>
-</section>
-
-<section class="lam" data-id="hitos" data-sec="Los hitos">
-  <h2>Hitos</h2>
-  <div class="linea">
-    <div class="hito"><p class="f">Octubre</p><h3>CICLO no predice</h3><p>Ningún método predijo: nace el cono.</p><span class="quien">IA</span></div>
-    <div class="hito"><p class="f">24/11</p><h3>El rediseño</h3><p>Home que explica y proyecto propio.</p><span class="quien">Cátedra</span></div>
-    <div class="hito"><p class="f">29–30/11</p><h3>Tus ciclos</h3><p>Gráficos de tu proyecto, menos texto.</p><span class="quien">Nosotros</span></div>
-  </div>
-  <aside class="nota">Tres hitos que se ven en la versión final (decisiones.md e historial.md). Octubre (13/10): las pruebas de predicción que corrió la IA (cuatro métodos y tres intentos más, como un modelo global) no le ganaron a repetir el último valor. De ahí salen el cono (cuánto se movió la búsqueda en 224 casos parecidos, «no es un pronóstico») y la ventana por tipo de marca; la pantalla dice «CICLO no predice». 24/11: la devolución de la Entrega 4 (6/10) abrió el rediseño: un home que explica qué es y de dónde salen los datos, crear tu proyecto (público, vínculo, tipo de marca), Mis ciclos separado de Explorar ciclos, una escala tipográfica y una paleta por rol, una grilla. 29 y 30/11: pedimos que los gráficos salgan del proyecto («Para entrar» y «Para salir», de tus tarjetas) y cortamos texto hasta que el bloque tuvo menos palabras que antes; para que cambiaran con el tipo de marca, los 52 atributos sin pasarela recibieron una etapa por la búsqueda.</aside>
+  <aside class="nota">El racional, en siete láminas: de dónde salen los datos, qué calculamos y qué interpreta una IA, la IA con un ejemplo real, y lo que cambiamos desde la Entrega 4. Recién vieron la app en vivo; todo lo que digo se ve ahí.</aside>
 </section>
 
 <section class="lam" data-id="datos" data-sec="Datos">
-  <h2>Las fuentes de CICLO y cómo se cruzan</h2>
+  <h2>De dónde salen los datos</h2>
   <figure class="dg dgdatos" role="img" aria-label="Las fuentes de CICLO y cómo se cruzan: pasarela y búsqueda entran al modelo por atributo y año; Reddit, Google Shopping, Amazon y H&amp;M comprueban; Lyst se cruza por marca y Zara es una foto de un mes.">
   <div class="dgcol"><span class="dgk">Entran al modelo</span><div class="dgb "><b>Vogue Runway</b><span>cuánto aparece en los desfiles · 902.566 looks, 2000–2023</span></div><div class="dgb "><b>Google Trends</b><span>cuánto lo busca la gente · 65 series, 2004–2024</span></div></div>
   <div class="dgflecha" aria-hidden="true"></div>
@@ -156,70 +148,51 @@ body.vernotas .notas{display:block}
   <aside class="nota">Es el mismo cuadro de Acerca de → «Los datos». Dos fuentes entran al modelo, por atributo y año: Vogue Runway (qué parte de los looks de desfile tiene el atributo; desde 2022 lo lee CLIP porque Vogue dejó de etiquetar) y Google Trends en todo el mundo (cuánto se buscó, frente a su propio máximo; cortado en 2024 por el salto de medición). La clave es el nombre del atributo: jeans amplios es «denim» en Vogue y «baggy jeans» en Google y en Reddit. Comprueban después, sin entrar al modelo: Reddit (foros de mujeres y de hombres, en inglés y sin país), Google Shopping y Amazon. H&amp;M es contexto. Lyst se cruza por marca, no por atributo, y Zara es una foto de un mes (febrero de 2024, 228 prendas reales). Licencias, fechas de descarga y diccionario de variables: racional, sección 3, y datasets/.</aside>
 </section>
 
-<section class="lam" data-id="calculo" data-sec="Calculado o interpretado">
-  <p class="eti">Criterio 2 · rigor con los datos</p>
-  <h2>Calculado o interpretado</h2>
-  <div class="esq"><div><small>Entra</small>Pasarela + búsqueda</div><i></i><div><small>Se calcula</small>Etapa y señal</div><i></i><div><small>Sale</small>Entrar, esperar o salir</div></div>
-  <div class="dos ancha"><p class="txt">Lo medido lleva (i); lo del modelo, quién contestó.</p><img class="img" src="capturas/r_preguntar.webp" alt="Preguntar: una respuesta con su pie, que dice quién contestó"></div>
-  <aside class="nota">Qué se calcula, sobre los datos y verificable: nivel y momento de pasarela y de búsqueda (cuatro rasgos estandarizados), un K-means con k = 4 que arranca de centroides fijos y nombra cada grupo por la etapa más cercana; la señal sale de una regla fija (CONSEJO) que cruza la etapa con el tipo de marca. Los 52 atributos sin pasarela tienen una etapa por la búsqueda, con la misma regla. Todo corre en el navegador. En la interfaz: cada número medido tiene una (i) que abre su fuente en tres renglones; lo que interpreta CLIP lleva la marca «interpretado · CLIP»; lo que escribe el modelo de lenguaje dice al pie quién contestó (el modelo y sus tokens, CLIP o las reglas de CICLO).</aside>
-</section>
-
-<section class="lam" data-id="limites" data-sec="Límites">
-  <p class="eti">Criterio 2 · límites</p>
-  <h2>Lo que los datos no dicen</h2>
-  <ul class="lista"><li>Llegan a 2024: Google cambió la forma de medir.</li><li>Sin género en Google ni en Vogue.</li><li>Reddit: inglés, sin país.</li><li>No predice.</li></ul>
-  <aside class="nota">La búsqueda termina en 2024: en 2025 Google cambió la medición (15 de 16 series suben a la vez; en 2026, 69 de 70). Por eso la app nunca dice «hoy»: dice «último dato» o el año. Reddit llega a 2025, la pasarela a 2025 y Lyst a Q2-26. Google y Vogue no separan por género: sólo Reddit, con un foro de mujeres y otro de hombres, y la pantalla lo dice. Reddit es en inglés y no dice de dónde es cada usuario. No hay ventas por atributo después de 2020; H&amp;M es contexto. «En retorno» hoy no tiene con qué probarse. Y no predice: lo punteado es cuánto se movieron casos parecidos, no un pronóstico.</aside>
-</section>
-
-<section class="lam" data-id="ia" data-sec="La IA">
-  <p class="eti">Criterio 3</p>
-  <h2>La IA redacta, no decide</h2>
-  <div class="filas"><b>Pregunta</b><span>¿Qué hago con esto, para mi marca?</span><b>Recibe</b><span>Métricas calculadas, nunca filas.</span><b>Devuelve</b><span>Conclusión, dato y detalle.</span><b>Si falla</b><span>Contestan las reglas.</span></div>
-  <p class="pie">gpt-oss-120b · Groq · prompts/prompt_asistente_v10.md · CLIP ViT-B/32 en el navegador</p>
-  <aside class="nota">El modelo de lenguaje (gpt-oss-120b, servido por Groq a través de una función de Netlify con la clave del proyecto) contesta preguntas sobre tendencias y sobre la foto que subís. El system prompt (v10) le pide primero una conclusión en una frase, después el número que la respalda y el detalle plegado; nunca decir un número que no esté en DATOS; empezar por lo que sí hay; no pronosticar; y desde el 30/11, no decir «hoy» de un dato. Recibe sólo las fichas de DATOS que nombra la pregunta (métricas ya calculadas, ciclo_datos.md), nunca una fila. Devuelve JSON: conclusión, respaldo, detalle, acciones. Si Groq tarda más de 12 segundos, no tiene cupo o no hay red, contestan por escrito las reglas de CICLO, y lo dice. CLIP lee las fotos en el navegador y no manda nada a ningún lado.</aside>
-</section>
-
-<section class="lam" data-id="flujo" data-sec="Usuario y flujo">
-  <p class="eti">Usuario y flujo</p>
-  <h2>Dos recorridos</h2>
-  <div class="flujo"><span class="k">Con proyecto</span><span>Home</span><i>→</i><span>Crear tu proyecto</span><i>→</i><span>Mis ciclos</span><i>→</i><span>Ficha</span><i>→</i><span>Diseñar</span></div>
-  <div class="flujo"><span class="k">Sin proyecto</span><span>Sólo estoy mirando</span><i>→</i><span>Explorar ciclos</span><i>→</i><span>Preguntar</span><i>→</i><span>El brief</span></div>
-  <p class="txt gris">Para quien diseña para una marca, o por su cuenta.</p>
-  <aside class="nota">El usuario es quien diseña ropa para una marca (fast fashion, contemporary, high fashion) o por su cuenta. Crear el proyecto son tres preguntas en una pantalla: público (elige qué foro de Reddit se lee), vínculo (por tu cuenta, Esperar pasa a ser Explorar) y tipo de marca (cambia la señal y la ventana). Con proyecto, la app abre en Mis ciclos: lo que te conviene, con los gráficos «Para entrar» y «Para salir»; cada tarjeta abre su ficha y «Diseñar con…». Sin proyecto, «Sólo estoy mirando» va a Explorar ciclos: todo, para todos, sin señal. Mis ciclos y Explorar muestran cosas distintas a propósito (devolución del 24/11).</aside>
-</section>
-
-<section class="lam" data-id="diseno" data-sec="Decisiones de diseño">
-  <p class="eti">Criterio 4 · diseño</p>
-  <h2>Un sistema, una pantalla clave</h2>
-  <div class="dos ancha">
-    <div><p class="txt">SF Pro en una escala. Color = señal; azul = se toca. Grilla de 12 columnas.</p><img class="img" src="capturas/r_sistema.webp" alt="La hoja del sistema: escala tipográfica y paleta por rol"></div>
-    <div class="antesdes"><div><img class="img" src="capturas/tendencias_16-11.webp" alt="Tendencias, 16/11"><p class="pie">Antes · 16/11</p></div><div><img class="img" src="capturas/r_misciclos.webp" alt="Mis ciclos hoy"><p class="pie">Después · Mis ciclos</p></div></div>
+<section class="lam" data-id="calculado" data-sec="Calculado e interpretado">
+  <h2>Calculado e interpretado</h2>
+  <div class="ci">
+    <div class="cifila"><div class="cit"><p class="cik">Esto lo calculamos</p><p class="cid">Con su fuente (i).</p></div><img class="img" src="capturas/h_calculado.webp" alt="La ficha de Jeans baggy: etapa, búsqueda en Google, Reddit y tu ventana, cada uno con su (i)"></div>
+    <div class="cifila"><div class="cit"><p class="cik">Esto lo interpretó una IA</p><p class="cid">Con la marca «interpretado».</p></div><img class="img" src="capturas/h_interpretado.webp" alt="Preguntar: lo que leyó CLIP en una foto, con la marca «interpretado · CLIP»"></div>
   </div>
-  <aside class="nota">El sistema (24/11, después de la devolución): la letra del sistema de Apple (SF Pro; Inter afuera), siete estilos con un uso cada uno (H1 56, H2 32, H3 22, H4 18, párrafo 17, etiqueta 12 en mayúscula, dato 40), nada leído debajo de 16 px. La paleta es por rol: el color sólo dice la señal (verde Entrar, ámbar Esperar, rojo Salir, siempre con palabra e ícono), el azul sólo dice «se toca», los gráficos usan una paleta categórica. Una grilla de 12 columnas en la compu, 8 en tablet y 4 en el celular. La Bodoni sólo en el logo. Mis ciclos: de cinco gráficos que rotaban (16/11) a dos, «Para entrar» y «Para salir», con el mismo formato (lo pidió Iván el 30/11), una tablita «de su máximo» y las tarjetas por señal.</aside>
+  <aside class="nota">Un ejemplo de pantalla: la ficha de Jeans baggy. Lo calculado, sobre los datos y verificable: la etapa (un K-means sobre pasarela y búsqueda, en el navegador), la búsqueda en Google (86 % o 100 % de su máximo, con el año del último dato), el Reddit de tu público y tu ventana (el error medido de la búsqueda a la distancia en que decide tu tipo de marca). Cada uno tiene una (i) que abre su fuente en tres renglones. Lo interpretado por una IA: lo que CLIP lee en una foto (los chips, con su probabilidad, y la marca «interpretado · CLIP», con borde punteado), la pasarela de 2022 a 2025 (Vogue dejó de etiquetar; va punteada en el gráfico) y lo que escribe el modelo en Preguntar, que dice al pie quién contestó y cuántos tokens usó. La procedencia nunca es un color: es texto, ícono o línea punteada.</aside>
 </section>
 
-<section class="lam" data-id="proceso" data-sec="Del boceto al código">
-  <p class="eti">Criterio 4 · proceso y uso de IA</p>
-  <h2>Del boceto al código</h2>
-  <div class="tres">
-    <div><img class="img" src="capturas/r_boceto_radar.webp" alt="El radar en Figma, Entrega 2 (05/10)"><p class="pie">Bocetos antes de la IA.</p></div>
-    <div><img class="img" src="capturas/r_ficha.webp" alt="La ficha de un atributo, en la app de hoy"><p class="pie">Hecho en código: estados, celular, errores.</p></div>
-    <div><img class="img" src="capturas/revista_27-10.webp" alt="La variante «revista» que se rechazó"><p class="pie">Rechazamos lo «muy IA».</p></div>
+<section class="lam" data-id="ia" data-sec="La IA, con un ejemplo real">
+  <h2>Una pregunta real</h2>
+  <div class="dos ancha iareal">
+    <div class="filas"><b>Le mandamos</b><span>Métricas de Lyst, nunca filas.</span><b>Le pedimos</b><span>Conclusión y dato.</span><b>No puede</b><span>Inventar números ni pronosticar.</span></div>
+    <img class="img" src="capturas/h_prada.webp" alt="Preguntar: «¿Cómo está Prada?» y la respuesta de gpt-oss-120b en Groq, con la pieza del Lyst Index">
   </div>
-  <aside class="nota">Los bocetos previos están en Figma con fecha (25/08, Entrega 1: la pregunta, qué medir, dónde entra la IA; 05/10, Entrega 2: el radar en escritorio y celular). La app no se construyó leyendo el Figma: se escribió en código con Claude Code; el MCP de Figma se usó para subir capturas y, el 03/11, para reconstruir el sistema en Figma desde el código. Lo que se decidió fuera de Figma: los estados de lo que se toca, el celular a 393 px, la carga del modelo de imágenes, los errores (Groq sin respuesta, sin cupo, una foto que CLIP no reconoce, un atributo sin serie), el modo sin red y el proyecto guardado en el navegador. Qué propuso la IA y qué decidimos: el 27/10 propuso tres estilos (revista, revista suave, estudio) y no convenció ninguno («el profe sigue diciendo que es muy IA»): la referencia vino de la cátedra. Corregimos con el oficio: «Sacá mom jeans y boyfriend», «El jersey es tela de remera, no de pantalón». El registro completo, en el racional, sección 8.</aside>
+  <aside class="nota">Pregunta real hecha en Preguntar el 30/11 a las 19:30, en ciclo-udesa.netlify.app: «¿Cómo está Prada?». Respondió gpt-oss-120b en Groq, con la clave de CICLO, 5.750 tokens: «Prada está #7 en Q1-26 y #6 en Q2-26 del Lyst Index.», con el respaldo en el tramo 2 (desde Q1-26, cuando Lyst cambió la fórmula). Qué le mandamos: las instrucciones (prompts/prompt_asistente_v10.md) y sólo las fichas de DATOS que nombra la pregunta (acá, la de Prada en el Lyst Index), métricas ya calculadas, nunca una fila. Qué le pedimos: JSON con conclusión en una frase, el dato que la respalda y el detalle. Qué no puede: decir un número que no esté en DATOS, pronosticar, decir «hoy» de un dato o comparar los dos tramos de Lyst. Si Groq no contesta en 12 segundos o no tiene cupo, contestan las reglas de CICLO. La pieza de abajo (el puesto y la línea) la dibuja la app con los datos, no el modelo.</aside>
 </section>
 
-<section class="lam" data-id="brief" data-sec="La pirueta · links">
-  <p class="eti">La pirueta</p>
-  <h2>El brief</h2>
-  <div class="dos ancha">
-    <div><p class="txt">Una casa real te encarga una prenda; sumás si cada elección estaba en su momento.</p>
-      <div class="links"><a href="../">ciclo-udesa.netlify.app</a><a href="https://github.com/felipeberney-boop/ciclo">github.com/felipeberney-boop/ciclo</a></div></div>
-    <div class="antesdes"><img class="img" src="capturas/brief_encargo.webp" alt="El brief: el encargo"><img class="img" src="capturas/brief_veredicto.webp" alt="El brief: el veredicto"></div>
+<section class="lam" data-id="entrada" data-sec="Antes / ahora · la entrada">
+  <h2>La entrada</h2>
+  <div class="aa">
+    <figure><img class="img" src="capturas/entrada_16-11.webp" alt="La entrada de la Entrega 4: tres preguntas a pantalla completa"><figcaption>Antes · Entrega 4</figcaption></figure>
+    <figure><img class="img" src="capturas/home_hoy.webp" alt="El home de hoy"><figcaption>Ahora</figcaption></figure>
+    <figure><img class="img" src="capturas/crear_hoy.webp" alt="Crear tu proyecto"><figcaption>&nbsp;</figcaption></figure>
   </div>
-  <aside class="nota">La pirueta vive en la app: El brief. Una casa real (con la foto de su desfile) te encarga una prenda para una temporada de 2024; elegís forma, material y estampa, y cada elección suma según el momento de su búsqueda en Google de 2022 a 2024. Los puntos por casa son una regla de juego (el lujo gana mientras sube, el fast fashion en el pico) y la pantalla lo dice. Tiene un segundo modo, «¿Lo viste venir?», y premios de archivo. Repositorio con el racional, decisiones, fuentes y el código: github.com/felipeberney-boop/ciclo. App: ciclo-udesa.netlify.app (también felipeberney-boop.github.io/ciclo).</aside>
+  <div class="np"><p><span>Tres preguntas sin contexto</span><i>→</i><b>Un home que explica</b></p><p><span>¿De dónde son los datos?</span><i>→</i><b>País y años</b></p></div>
+  <aside class="nota">Devolución del 24/11 (entregas/entrega_4/devolucion.md): «las tres preguntas sin contexto no arman expectativas» y «el home tiene que narrar de dónde sale la información, qué período cubre y qué se obtiene». Antes (Entrega 4, 17/11), la app abría en tres preguntas a pantalla completa sobre fotos de pasarela. Ahora abre en un home con una foto de pasarela por idea: qué es, cómo funciona, de dónde salen los datos (con país y período) y qué obtenés; «Crear tu proyecto» va al final, en una sola pantalla, con una línea que dice qué cambia cada respuesta. «Sólo estoy mirando» entra sin proyecto a Explorar.</aside>
 </section>
 
+<section class="lam" data-id="misciclos" data-sec="Antes / ahora · Mis ciclos">
+  <h2>Mis ciclos</h2>
+  <div class="aa dos2">
+    <figure><img class="img" src="capturas/tendencias_16-11.webp" alt="Tendencias en la Entrega 4"><figcaption>Antes · Tendencias, Entrega 4</figcaption></figure>
+    <figure><img class="img" src="capturas/h_misciclos.webp" alt="Mis ciclos hoy"><figcaption>Ahora · Mis ciclos</figcaption></figure>
+  </div>
+  <div class="np"><p><span>Un gráfico, una conclusión</span><i>→</i><b>Dos gráficos de tu proyecto</b></p><p><span>Unificar los gráficos</span><i>→</i><b>Un solo formato</b></p></div>
+  <aside class="nota">Devolución del 24/11 (Cristian): «demasiados niveles de información. Un gráfico por vez, con un texto con su conclusión. ¿Qué unidad tiene el eje vertical?»; y la de Iván del 30/11: «unificar el criterio» de los gráficos y ponerlos junto a su sección. Antes, Tendencias rotaba cinco gráficos animados. Ahora, Mis ciclos es tu proyecto: «Para entrar» y «Para salir» salen de tus tarjetas, en el mismo formato, en % de su propio máximo, con una tablita «último dato · máx. 100 %» y las tarjetas por señal debajo. Criterio 4, si preguntan (de Figma a código): los bocetos están en Figma con fecha (25/08 y 05/10); la app no se construyó leyendo el Figma, se escribió en código con Claude Code; el MCP de Figma se usó para subir capturas y, el 03/11, para reconstruir el sistema en Figma desde el código. Se decidió en código: los estados de lo que se toca, el celular a 393 px, la carga del modelo de imágenes, los errores (Groq sin respuesta o sin cupo, una foto que CLIP no reconoce, un atributo sin serie), el modo sin red y el proyecto guardado en el navegador. La diferencia más grande con el Figma: fondo blanco, fotos de pasarela a sangre y la letra del sistema.</aside>
+</section>
+
+<section class="lam" data-id="links" data-sec="Links">
+  <div class="cierre"><h2>Gracias</h2>
+    <div class="links"><a href="../">ciclo-udesa.netlify.app</a><a href="https://github.com/felipeberney-boop/ciclo">github.com/felipeberney-boop/ciclo</a></div>
+    <img class="qr" src="capturas/qr.webp" alt="Código QR de la app"></div>
+  <aside class="nota">La app: ciclo-udesa.netlify.app (también felipeberney-boop.github.io/ciclo, la del QR). El repositorio tiene el racional completo (entregas/entrega_4/racional.md y su PDF), decisiones.md, las fuentes y el código. Preguntas.</aside>
+</section>
 </main>
 <div class="notas" id="notas"><b>Notas · <span id="notasn"></span></b><div id="notastxt"></div></div>
 <script>

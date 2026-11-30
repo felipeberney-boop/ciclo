@@ -2902,6 +2902,12 @@ html body .app #v-radar .mcd3 dd:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):no
 /* ===== vuelta AB: hoy y récord ===== */
 html body .app #v-detalle .fp22:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:14px;color:var(--tinta-2)}
 html body .app #v-radar #mcgrafs .mcwi b:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:14px}
+
+/* ===== vuelta AC: sin créditos encima de las fotos (ni los degradés que estaban para leerlos) ===== */
+html body .app :is(.pcred,.bfcred):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none!important}
+html body .app #v-lectura .ltlooks a > span:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none!important}
+html body .app #v-lectura .tzfotos figcaption:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none!important}
+html body .app .bfgrid .dzimg.bfconf::after:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8),html body .app #v-lectura .tzfotos figure::after:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8),html body .app #v-lectura .tzfotos figure::before:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none!important}
 </style>
 
 <div class="app">
@@ -3373,7 +3379,7 @@ La búsqueda de cada término se divide por el promedio de los 35 términos de m
 <tr><td><b>Amazon</b></td><td>Cuántas reseñas de ropa nombran la palabra</td><td>Estados Unidos (amazon.com)</td><td>2012–2023</td><td>Un laboratorio de la Universidad de California en San Diego</td><td>Comprobar la etapa (Acerca de)</td><td>Son reseñas, no ventas</td></tr>
 <tr><td><b>H&amp;M</b></td><td>Qué compraron los adultos, artículo por artículo</td><td>No lo dice</td><td>2018–2020</td><td>H&amp;M (publicado en Kaggle)</td><td>Contexto (Acerca de)</td><td>No está cruzado por tendencia en la app</td></tr>
 <tr><td><b>Lyst, informes anuales</b></td><td>Los crecimientos que publica Lyst cada año</td><td>Global</td><td>Un dato por año</td><td>Lyst</td><td>Acerca de, para comparar</td><td>Son 19 datos sueltos</td></tr>
-</tbody></table></div><p>Todo se bajó una vez, entre septiembre y noviembre de 2026. Google y Reddit se podrían volver a bajar cada mes, Vogue con cada temporada y Lyst cada trimestre; Zara, H&amp;M y Amazon son archivos cerrados.</p></div>
+</tbody></table></div><p>Las fotos son de Vogue Runway (Condé Nast) y se enlazan, nunca se bajan: cada una dice su casa y su temporada si dejás el mouse encima. Todo se bajó una vez, entre septiembre y noviembre de 2026. Google y Reddit se podrían volver a bajar cada mes, Vogue con cada temporada y Lyst cada trimestre; Zara, H&amp;M y Amazon son archivos cerrados.</p></div>
       </section>
       <section class="metsec" aria-labelledby="met4">
         <h2 class="methd" id="met4"><button type="button" class="methead" aria-expanded="false" aria-controls="met4f"><span class="metn">4</span><span class="mett">El modelo</span><span class="metab" aria-hidden="true">+</span></button></h2>
@@ -3602,6 +3608,12 @@ const cerrarCarteles=()=>$$('details.qm[open],details.mcfu[open]').forEach(x=>x.
   addEventListener('scroll',()=>{if(fijo)cerrar();},{passive:true});
 })();
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* vuelta AC: ningún crédito escrito encima de una foto. El texto de .pcred / .bfcred / los looks de Preguntar pasa al title
+   (aparece al dejar el mouse) y al alt de su imagen; el elemento queda oculto por CSS. Corre cada vez que algo se pinta */
+function creditosAFoto(){document.querySelectorAll('.pcred:not([data-cr]),.bfcred:not([data-cr]),#v-lectura .ltlooks a > span:not([data-cr]),#v-lectura .tzfotos figcaption:not([data-cr])').forEach(c=>{
+  c.dataset.cr=1;const t=c.textContent.replace(/\s+/g,' ').trim(),img=c.parentElement&&c.parentElement.querySelector('img');if(!img||!t)return;
+  img.title=t;if(!img.getAttribute('alt'))img.setAttribute('alt',t);});}
+{let pc=0;new MutationObserver(()=>{if(pc)return;pc=requestAnimationFrame(()=>{pc=0;creditosAFoto();});}).observe(document.body,{childList:true,subtree:true});}
 /* vuelta AA: en Acerca de, «De dónde es cada dato» guarda el detalle largo de cada fuente que antes abría el cuadro negro */
 function pintarFuentesLargas(){const c=document.getElementById('met3larga');if(!c||c.dataset.ok)return;c.dataset.ok=1;const e=x=>String(x).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
   c.innerHTML=`<p><b>Cada fuente, en detalle.</b></p>`+Object.keys(FUENTE_INFO).map(k=>{const I=FUENTE_INFO[k],F=FUENTES[k]||[k];return `<p><b>${e(F[0])}.</b> ${e(I.de)} ${e(I.como)} ${e(I.saca)}</p>`;}).join('');}

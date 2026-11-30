@@ -2908,6 +2908,12 @@ html body .app :is(.pcred,.bfcred):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):
 html body .app #v-lectura .ltlooks a > span:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none!important}
 html body .app #v-lectura .tzfotos figcaption:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none!important}
 html body .app .bfgrid .dzimg.bfconf::after:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8),html body .app #v-lectura .tzfotos figure::after:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8),html body .app #v-lectura .tzfotos figure::before:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none!important}
+
+/* ===== vuelta AC: la respuesta de reglas en Preguntar ===== */
+html body .app #v-lectura .ltrc:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:18px!important;line-height:1.45!important;margin:0 0 6px!important;color:var(--tinta)!important}
+html body .app #v-lectura .ltrd:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:16px!important;line-height:1.45!important;margin:0 0 10px!important;color:var(--tinta-2)!important}
+html body .app #v-lectura .ltrsug:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px!important}
+html body .app #asenviar[disabled]:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){opacity:.4;cursor:wait}
 </style>
 
 <div class="app">
@@ -4931,7 +4937,11 @@ function rvDevolucion(A){const Dc=A.filter(a=>a.color).map(a=>({a,...rvDato(a)})
    looks parecidos y la devolución. Una pregunta trae adentro su pieza de datos (el recorrido en Lyst, la curva y la foto
    de un atributo, el catálogo de Zara), entre la conclusión y el detalle. No hay mesa ni panel fijo: lo que mirás es el
    hilo, y lo de arriba no se mueve cuando llega algo nuevo. */
-const TZ_SUG=['¿Qué está subiendo más ahora?','¿Cómo está Prada?','¿Cómo está Zara?','¿Qué material le va a un jean baggy?'];
+/* vuelta AC: cada ejemplo se contesta con datos que la app tiene (con Groq y sin Groq). Salió «¿Cómo está Zara?» (Zara no está
+   en el Lyst Index). Una de marca, una de atributo, una de comparación, una del proyecto, la del material y las fotos */
+const TZ_SUG_BASE=['¿Cómo está Prada?','¿Cómo vienen los jeans baggy?','¿Qué está en su récord ahora?','¿Qué material le va a un jean baggy?'];
+const tzSugProy=()=>`¿Qué conviene dejar para ${((PERFIL[cliente]||{}).n||'mi marca').toLowerCase()}?`;
+const TZ_SUG=TZ_SUG_BASE; // compatibilidad: la lista que se muestra sale de asSugerencias()
 const LT_EJ=[['Trench','trench'],['Denim','denim'],['Cuero','cuero']]; // looks de ejemplo: el primero del índice con esa etiqueta (QEJ)
 function tzNom(g){const o=REC.find(r=>r.id===g);if(o)return o.n;
   const L=[...TAX.materiales.flatMap(x=>x.items),...TAX.estampas.flatMap(f=>f.items),...TAX.detalles,...TAX.cortes,
@@ -4939,6 +4949,58 @@ function tzNom(g){const o=REC.find(r=>r.id===g);if(o)return o.n;
   const h=L.find(x=>x.serie===g||x.rec===g)||L.find(x=>x.id===g);return h?h.n:g;}
 const tzSube=()=>Object.keys(GREL).filter(g=>terreno(g)!=null).sort((a,b)=>terreno(b)-terreno(a));
 const tzPts=d=>`${d>0?'+':d<0?'−':''}${Math.abs(Math.round(d))} ${Math.abs(Math.round(d))===1?'punto':'puntos'}`;
+/* vuelta AC · las reglas de CICLO contestan por escrito, sin modelo de lenguaje: marca (Lyst), atributo (búsqueda, señal y
+   Reddit), comparación, récord, qué dejar o qué usar en tu proyecto, material para un corte, y lo que CICLO no tiene (lo
+   dice en una línea y propone algo parecido que sí tiene). Devuelve {c: conclusión, d: detalle, P: la pieza, sug: preguntas} */
+const LT_FUERA=['Zara','H&M','Shein','Mango','Uniqlo','Primark','Bershka','Pull&Bear','Stradivarius','Forever 21','Gap','Benetton','Topshop','Asos','Rapsodia','Kosiuko','Ayres','Desiderata'];
+const ltAlias=o=>{const n=asNorm(o.n),L=[n,n.replace(/^jeans /,''),n.replace(/^jeans /,'jean '),asNorm(o.ak||''),asNorm((o.gk||'').split(' (')[0]),asNorm((o.rk||'').split(' + ')[0])];
+  return [...new Set(L.flatMap(x=>[x,x.replace(/s$/,''),x.replace(/es$/,'')]).filter(x=>x&&x.length>=4))];};
+function ltAtrs(q){const Q=' '+q+' ';return REC.filter(o=>GREL[o.id]&&ltAlias(o).some(a=>Q.includes(' '+a+' ')||Q.includes(' '+a+'s ')));}
+const ltLink=(t,q)=>`<button type="button" class="ltsugb ltsugin" data-q="${escH(q)}">${escH(t)}</button>`;
+function ltReglas(texto){const q=asNorm(texto).replace(/[¿?¡!.,;:]/g,' ').replace(/\s+/g,' ').trim(),Q=' '+q+' ';
+  const marca=Object.keys(LYST.r).find(m=>Q.includes(' '+asNorm(m)+' ')),fuera=LT_FUERA.find(m=>Q.includes(' '+asNorm(m)+' ')&&!LYST.r[m]);
+  const quien=((PERFIL[cliente]||{}).n||'tu marca').toLowerCase(),A=ltAtrs(q);
+  const hoyDe=o=>{const x=mcHoyG(o.id);return x?mcHoyTxt(x).replace(/^Hoy/,'hoy'):'';};
+  const sen=o=>{const s=mcSeñal(o);return `<b class="${s.cls}">${s.icono} ${s.palabra}</b>`;};
+  const enLyst=['Massimo Dutti','COS','Prada','Miu Miu','Loewe'].filter(m=>LYST.r[m]);
+  // una marca que CICLO no tiene
+  if(fuera){const par=enLyst.filter(m=>m==='Massimo Dutti'||m==='COS');
+    return {c:`No tengo datos de ${escH(fuera)} en el ranking de marcas. Sí tengo a ${par.join(' y ')}, del mismo grupo de precio: ¿te muestro alguna?`,
+      d:fuera==='Zara'?'De Zara sí tengo una foto de su catálogo de febrero de 2024: cuántas prendas tenía de cada corte y material.':'',
+      P:fuera==='Zara'?{t:'resp',marca:'Zara',g:[]}:null,sug:par.map(m=>ltLink(m,`¿Cómo está ${m}?`))};}
+  // una marca del Lyst Index
+  if(marca){const d=lyLeer(marca);if(!d)return {c:`${escH(marca)} no tiene puestos medidos en el Lyst Index.`,P:null};
+    return {c:escH(lyFrase(marca,d)),d:'Es el ranking de marcas de Lyst, trimestre por trimestre. En 2026 Lyst cambió la forma de calcularlo, así que los dos tramos no se comparan.',P:{t:'resp',marca,g:[]}};}
+  // qué material para un corte o una prenda
+  if(/material|tela|tejido/.test(q)){const base=A.filter(o=>o.tipo!=='Material'),mats=REC.filter(o=>o.tipo==='Material'&&GREL[o.id]).map(o=>({o,s:mcSeñal(o),d:terreno(o.id)})).filter(x=>x.s.estado==='entrar'&&x.d!=null).sort((a,b)=>b.d-a.d).slice(0,3);
+    const nb=base.length?base[0].n.toLowerCase():'eso';
+    return {c:`No tengo un dato que cruce ${escH(nb)} con cada material. Lo que sí tengo: los materiales que hoy conviene usar para ${escH(quien)} son ${mats.map(x=>escH(x.o.n.toLowerCase())).join(', ').replace(/, ([^,]*)$/,' y $1')}.`,
+      d:`${mats.map(x=>`${escH(x.o.n)}: ${escH(hoyDe(x.o))}`).join(' · ')}. Para probar la combinación, armala en Diseñar.`,
+      P:{t:'resp',g:[...base.slice(0,1),...mats.map(x=>x.o)].map(o=>o.id).slice(0,3)},dz:base[0]||null};}
+  // qué está en su récord
+  if(/record|maximo|pico|mas alto/.test(q)){const R=REC.filter(o=>{const x=mcHoyG(o.id);return x&&x.rec===2024;}).sort((a,b)=>terreno(b.id)-terreno(a.id));
+    return {c:`${R.length} de las 65 tendencias están hoy en su récord (2024 es el año en que más se buscaron): ${R.slice(0,4).map(o=>escH(o.n.toLowerCase())).join(', ')}${R.length>4?' y otras':''}.`,
+      d:R.slice(0,4).map(o=>`${escH(o.n)}: en 2022 estaba en ${mcHoyG(o.id).a22} %`).join(' · ')+'.',P:{t:'resp',g:R.slice(0,3).map(o=>o.id)}};}
+  // qué dejar / qué usar en tu proyecto
+  const dejar=/dejar|salir|sacar|abandon/.test(q),usar=/conviene|entrar|usar|sumar|apostar/.test(q);
+  if((dejar||usar)&&!A.length){const k=dejar?'salir':'entrar',L=mcLista().map(o=>({o,s:mcSeñal(o),d:terreno(o.id)})).filter(x=>x.s.estado===k&&x.d!=null).sort((a,b)=>dejar?a.d-b.d:b.d-a.d);
+    return {c:`Para ${escH(quien)}, ${dejar?'lo que más conviene dejar':'lo que más conviene usar'} es ${L.slice(0,3).map(x=>escH(x.o.n.toLowerCase())).join(', ').replace(/, ([^,]*)$/,' y $1')}: ${L.length} tendencias tienen la señal ${dejar?'▼ Salir':'▲ Entrar'}.`,
+      d:L.slice(0,3).map(x=>`${escH(x.o.n)}: ${escH(hoyDe(x.o))}`).join(' · ')+'. La señal cruza la etapa de cada una con tu tipo de marca.',P:{t:'resp',g:L.slice(0,3).map(x=>x.o.id)}};}
+  // comparación entre dos
+  if(A.length>=2){const [a,b]=A,xa=mcHoyG(a.id),xb=mcHoyG(b.id),ga=terreno(a.id),gb=terreno(b.id),m=ga>=gb?a:b,o2=m===a?b:a;
+    return {c:Math.min(ga,gb)<0&&Math.max(ga,gb)>0?`De 2022 a 2024, ${escH(m.n.toLowerCase())} creció y ${escH(o2.n.toLowerCase())} bajó.`:`De 2022 a 2024 creció más ${escH(m.n.toLowerCase())} que ${escH(o2.n.toLowerCase())}.`,
+      d:`${escH(a.n)}: ${escH(hoyDe(a))} (en 2022: ${xa.a22} %), ${sen(a)}. ${escH(b.n)}: ${escH(hoyDe(b))} (en 2022: ${xb.a22} %), ${sen(b)}. Cada una se mide contra su propio récord.`,P:{t:'resp',g:[a.id,b.id]}};}
+  // un atributo
+  if(A.length===1){const o=A[0],x=mcHoyG(o.id),s=mcSeñal(o),rd=mcReddit(o),cr=x.rec===2024?'y en 2024 llegó a su récord':x.hoy>=x.a22?`y hoy está en ${x.hoy} % (su récord fue en ${x.rec})`:`y hoy bajó a ${x.hoy} % (su récord fue en ${x.rec})`;
+    return {c:`${escH(o.n)}: en 2022 se buscaba el ${x.a22} % de su mejor año ${cr}. Para ${escH(quien)}: ${sen(o)}.`,
+      d:`${escH(s.corto||'')}${rd.length?` En Reddit de ${rd.map(r=>`${mcForo(r)}, hoy ${(mcHoyR(r)||{}).hoy} %`).join('; ')}.`:''}`,P:{t:'resp',g:[o.id]}};}
+  // lo que más sube
+  if(/sub|crec|ahora|tendencia|moda/.test(q)){const L=tzSube().slice(0,3);
+    return {c:`Lo que más creció en Google de 2022 a 2024: ${L.map(g=>escH(tzNom(g).toLowerCase())).join(', ').replace(/, ([^,]*)$/,' y $1')}.`,d:L.map(g=>`${escH(tzNom(g))}: ${escH(mcHoyTxt(mcHoyG(g)).replace(/^Hoy/,'hoy'))}`).join(' · ')+'.',P:{t:'inicio'}};}
+  // algo que no está
+  const cap=(texto.match(/c[oó]mo (?:est[aá]n?|vienen?|va|van) (?:el |la |los |las )?([^?]+)/i)||[])[1];
+  return {c:cap?`No tengo datos de «${escH(cap.trim())}». Tengo 65 tendencias (cortes, materiales, estampas y prendas) y 55 marcas del Lyst Index.`:'No encontré esto en los datos de CICLO.',
+    d:'',P:null,sug:asSugerencias().slice(0,3).map(t=>ltLink(t,t))};}
 /* el recorrido de una marca en el Lyst Index (17/11, rehecho: «¿cómo está Prada?» salía ilegible). Se lee en tres cosas:
    el puesto de hoy, grande; de dónde viene (la línea, con su mejor puesto); y el corte de Q1-26 como dos paneles separados,
    para que ninguna línea lo cruce. Los trimestres fuera del ranking van en una franja aparte, debajo del #20. */
@@ -5069,6 +5131,7 @@ function ltBurbuja(m,k,ultLect){
   if(m.r)return `<div class="ltcic">${ltEscrita(m,pieza)}${ltPie(m)}</div>`;
   if(m.pend)return `<div class="ltcic" id="lt-m${k}">${ltPend(m.espera||'Escribiendo…')}${pieza}</div>`;
   if(m.error)return `<div class="ltcic">${ltErr(m)}${pieza}</div>`;
+  if(m.reg){const R=m.reg;return `<div class="ltcic"><p class="ltrc">${R.c}</p>${R.d?`<p class="ltrd">${R.d}</p>`:''}${R.sug&&R.sug.length?`<p class="ltrsug">${R.sug.join(' ')}</p>`:''}${R.dz?`<p class="ltrsug"><a href="#disenar" data-vista="disenar" class="lnk">Armarlo en Diseñar →</a></p>`:''}${pieza}<div class="ltpie ltpie2">${LT_REGLAS}</div>${ltClave()?'':ltActivar()}</div>`;}
   return `<div class="ltcic"><p class="ltsin">${pieza?'Lo que CICLO tiene sobre esto:':'No encontré esto en los datos de CICLO.'}</p>${pieza||ltPieza({t:'inicio'})}<div class="ltpie ltpie2">${LT_REGLAS}</div>${ltActivar()}</div>`;}
 /* tu mensaje: la imagen grande, como la mandaste, y el texto si escribiste algo */
 const ltYo=m=>`<div class="ltyo${m.img?' conimg':''}">${m.img&&m.img.src?`<figure><img src="${m.img.src}" alt="${escH(m.img.alt)}"><figcaption>${escH(m.img.pie)}</figcaption></figure>`:''}${m.content?`<p>${escH(m.content)}</p>`:''}</div>`;
@@ -5082,7 +5145,7 @@ function ltEjemplos(){
     ...(sf?[['¿Me conviene el floral?',`Está ${et&&et.n?'en '+et.n.toLowerCase().replace(/^en /,''):'sin etapa'} según el K-means. Para ${escH(quien)}: <b class="${sf.cls}">${sf.icono} ${sf.palabra}</b>. ${escH(sf.corto||'')}`]]:[])];
   return `<div class="ltejemplos"><p class="eti">Así contesta CICLO</p>${E.map(([q,a])=>`<div class="ltejm"><p class="ltejq">${escH(q)}</p><p class="ltejr">${a}</p><p class="ltejquien">Contestó: reglas de CICLO con datos medidos, sin modelo de lenguaje · <button type="button" class="lnk" data-q="${escH(q)}">Preguntalo</button></p></div>`).join('')}</div>`;}
 function ltVacio(){const D=asDiseno(),idx=CLIP.idx;
-  const sug=[...TZ_SUG,...(D.chips.length?[`Leé mi diseño: ${D.chips.map(c=>c.v.toLowerCase()).join(' · ')}`]:[])];
+  const sug=[...asSugerencias(),...(D.chips.length?[`Leé mi diseño: ${D.chips.map(c=>c.v.toLowerCase()).join(' · ')}`]:[])];
   return `<div class="ltvacio"><div class="ltsug">${sug.map(t=>`<button type="button" class="ltsugb" data-q="${escH(t)}">${escH(t)}</button>`).join('')}</div>
     ${ltEjemplos()}
     <div class="ltej"><span>O probá con un look de pasarela</span><div>${LT_EJ.map(([n,k])=>`<button type="button" class="ltejb" data-i="${QEJ[k]}" data-n="${n}">${idx?`<img alt="" src="${vogueFoto(idx.f[QEJ[k]],320)}">`:''}<span>${n}</span></button>`).join('')}</div></div></div>`;}
@@ -5122,13 +5185,14 @@ function asIA(){const s=$('#asias'),c=$('#asiac');if(!s)return;const mod=$('#asm
     <dt>Sin clave</dt><dd>Lo medido aparece igual; la devolución la arman reglas fijas de CICLO y lo dice.</dd></dl>`;}
 function asPintar(nuevo){
   const ch=$('#aschat');if(!ch)return;const D=asDiseno();
+  {const b=$('#asenviar');if(b){b.disabled=!!as.ocupado;b.setAttribute('aria-busy',as.ocupado?'true':'false');}}
   const ultLect=as.hist.reduce((u,m,k)=>m.tipo==='lectura'&&!m.leyendo&&!m.fallo?k:u,-1);
   if(as.hist.length)ltRender(ch,as.hist.map((m,k)=>m.role==='user'?ltYo(m):ltBurbuja(m,k,ultLect)));else{ch.innerHTML=ltVacio();ch._ltp=null;fotosCargando(ch);setTimeout(preguntarVacio,0);}
   $('#ltnueva').hidden=!as.hist.length;asIA();
   $('#asdisw').hidden=!D.chips.length||!as.hist.length;
   $('#asdis').innerHTML=D.chips.length?`Con tu diseño: <button type="button" class="ltdisb">${escH(D.chips.map(c=>c.v.toLowerCase()).join(' · '))}</button>`:'';
   const ult=[...as.hist].reverse().find(m=>m.r),hechas=as.hist.filter(m=>m.role==='user').map(m=>m.content),
-    sug=as.hist.length?(ult&&ult.r.siguiente.length?ult.r.siguiente:TZ_SUG.filter(t=>!hechas.includes(t))):[];
+    sug=as.hist.length?(ult&&ult.r.siguiente.length?ult.r.siguiente:asSugerencias().filter(t=>!hechas.includes(t))):[];
   $('#assug').innerHTML=sug.map(t=>`<button type="button" data-q="${escH(t)}">${escH(t)}</button>`).join('');
   $('#asenviar').disabled=as.ocupado;$('#asenviar').setAttribute('aria-label',as.ocupado?'Escribiendo…':'Mandar');
   if(nuevo&&as.hist.length){const ul=ch.lastElementChild,pen=ul&&ul.previousElementSibling;(pen&&pen.classList.contains('ltyo')?pen:ul)?.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -5136,7 +5200,7 @@ function asPintar(nuevo){
 /* los clics del hilo, una sola vez (delegados) */
 function ltEventos(){if(ltEventos.listo)return;ltEventos.listo=true;const ch=$('#aschat');
   ch.addEventListener('click',e=>{const t=e.target;let b;
-    if((b=t.closest('.ltsugb,#assug [data-q],.ltejquien [data-q]')))return ltMandar(b.dataset.q);
+    if((b=t.closest('.ltsugb,#assug [data-q],.ltejquien [data-q]'))){if(as.ocupado)return;return ltMandar(b.dataset.q);}
     if((b=t.closest('.ltejb')))return rvEjemplo(+b.dataset.i,b.dataset.n);
     if((b=t.closest('.ltx')))return ltCorregir(+b.dataset.x,null);
     if((b=t.closest('.ltactb'))){const d=$('#asclave');d.open=true;d.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(()=>$('#askey').focus(),300);return;}
@@ -5748,7 +5812,7 @@ function asSpark(g){
   const W=150,H=34,mx=Math.max(...v.map(p=>p.x)),X=i=>2+i/(v.length-1)*(W-4),Y=x=>H-3-(x/mx)*(H-6);
   return `<span class="aspk"><svg class="asspark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.4" points="${v.map((p,i)=>X(i).toFixed(1)+','+Y(p.x).toFixed(1)).join(' ')}"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1].x)}" r="2.2" fill="currentColor"/><title>Búsqueda mundial ${v[0].y}–${v[v.length-1].y}</title></svg><span class="asanios">${v[0].y}–${v[v.length-1].y}</span></span>`;
 }
-function asSugerencias(){return TZ_SUG;}
+function asSugerencias(){return [...TZ_SUG_BASE.slice(0,3),tzSugProy(),TZ_SUG_BASE[3]];}
 /* aplicar un cambio sugerido sobre el diseño, sin perder el resto */
 function asAplicar(a){
   if(!a)return;const antes=dzValor(a.paso)||'nada';dz[a.paso]=a.valor;
@@ -5793,13 +5857,15 @@ async function asLlamar(texto,clip,previas,espera){
   // vista (con cuenta regresiva en la burbuja) y se reintenta sola, hasta dos veces
   let res,data;
   for(let intento=0;;intento++){
-    try{res=await fetch(viaServ?AS_SERV:AS_API,{method:'POST',headers:viaServ?{'content-type':'application/json'}:{'content-type':'application/json',authorization:'Bearer '+key},
+    const ctl=new AbortController(),tt=setTimeout(()=>ctl.abort(),12000); // vuelta AC: 12 s como máximo
+    try{res=await fetch(viaServ?AS_SERV:AS_API,{method:'POST',signal:ctl.signal,headers:viaServ?{'content-type':'application/json'}:{'content-type':'application/json',authorization:'Bearer '+key},
       body:JSON.stringify({model:modelo,temperature:0.3,max_tokens:700,response_format:{type:'json_object'},
         ...(modelo.startsWith('openai/gpt-oss')?{reasoning_effort:'low',include_reasoning:false}:{}),
         messages:[{role:'system',content:system},...mensajes]})});}
-    catch(e){throw {st:0};}
+    catch(e){clearTimeout(tt);throw {st:e&&e.name==='AbortError'?'tiempo':0};}
+    clearTimeout(tt);
     data=await res.json().catch(()=>({}));
-    if(res.status!==429||intento>=2)break;
+    if(res.status!==429||intento>=0)break; // vuelta AC: sin esperar ni reintentar: con 429 contestan las reglas
     const msg=(data.error&&data.error.message)||'',ms=msg.match(/try again in (?:(\d+)m)?([\d.]+)(ms|s)/i);
     let seg=Math.ceil(+(res.headers.get('retry-after')||0)||(ms?(+(ms[1]||0)*60+(+ms[2])/(ms[3]==='ms'?1000:1)):20))+1;seg=Math.min(Math.max(seg,2),65);
     for(;seg>0;seg--){espera&&espera(`Groq pide esperar: el plan gratis deja 8.000 tokens por minuto. Reintento en ${seg} s…`);await new Promise(r=>setTimeout(r,1000));}
@@ -5820,7 +5886,7 @@ async function ltEscribir(m){
   if(!as.datos){await asAbrir();if(!as.datos){m.pend=false;asPintar();return;}}
   m.pend=true;m.espera='';m.r=null;m.error='';as.ocupado=true;asPintar();
   try{Object.assign(m,await asLlamar(m.q,m.clip,ltPrevias(as.hist.indexOf(m)),ltEspera(m)));}
-  catch(e){m.error=asError(e.st,e.msg);}
+  catch(e){m.cayo=e.st||'error';m.error='';} // vuelta AC: contesta rvDevolucion (reglas), sin mensaje técnico
   m.pend=false;as.ocupado=false;asPintar();}
 async function asPreguntar(){
   const texto=$('#astexto').value.trim();
@@ -5831,12 +5897,16 @@ async function asPreguntar(){
   if(!as.datos){await asAbrir();if(!as.datos)return;}
   as.hist.push({role:'user',content:texto});
   const Eq=asElegir(as.datos,texto,[]),P0=tzMesaDe(Eq,texto),general=/sub|baj|moda|ahora|tendencia|cae|crece/i.test(asNorm(texto));
-  const m={role:'assistant',tipo:'resp',q:texto,P:P0.t==='inicio'&&!general&&ltClave()?null:P0};as.hist.push(m);
-  if(!ltClave()){if(!m.P)m.P=P0;asPintar(true);return;}
-  m.pend=true;m.espera='';as.ocupado=true;asPintar(true);
+  /* vuelta AC: las reglas contestan siempre (y son la respuesta si no hay Groq, si no llega en 12 s o si no hay cupo); lo
+     que CICLO no tiene (una marca fuera de Lyst, algo sin serie) lo contestan sólo las reglas, sin gastar tokens */
+  let reg=null;try{reg=ltReglas(texto);}catch(e){reg=null;}
+  const m={role:'assistant',tipo:'resp',q:texto,reg,P:reg&&reg.P!==undefined?reg.P:(P0.t==='inicio'&&!general&&ltClave()?null:P0)};as.hist.push(m);
+  const sinDato=reg&&(/^No tengo datos|^No encontré/.test(reg.c));
+  if(!ltClave()||sinDato){if(!m.P&&!reg)m.P=P0;asPintar(true);return;}
+  m.pend=true;m.espera='Pensando…';as.ocupado=true;asPintar(true);
   try{const x=await asLlamar(texto,as.clip,ltPrevias(as.hist.length-2),ltEspera(m));Object.assign(m,x);
     const Pr=tzMesaDe(Eq,texto,x.r.atributos.map(id=>x.E.serie[id]).filter(Boolean));if(Pr.t!=='inicio')m.P=Pr;}
-  catch(e){m.error=asError(e.st,e.msg);if(!m.P)m.P=P0;}
+  catch(e){m.cayo=e.st||'error';if(!reg)m.error=asError(e.st,e.msg);if(!m.P)m.P=P0;}
   m.pend=false;as.ocupado=false;asPintar();$('#astexto').focus({preventScroll:true});
 }
 /* el campo crece con lo que escribís, hasta cinco líneas */

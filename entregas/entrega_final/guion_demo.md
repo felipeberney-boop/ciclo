@@ -1,16 +1,14 @@
 # Presentación final · guion (martes 01/12/2026, 9 h)
 
-15 minutos. Primero **la app en vivo** (unos 6 minutos) y después **el racional como presentación**, desde la misma app:
-Acerca de → «El racional completo» → «Leer el racional» (unos 8 minutos, 12 láminas). Cristian dijo que lo que se
-presenta es el racional y que después pregunta sobre eso. Las láminas cubren los ítems del racional de la consigna
-(parte A) y los criterios 2, 3 y 4; lo largo está en las notas (tecla N).
+15 minutos. Primero **la app en vivo** (unos 7 minutos); después, desde la misma app, Acerca de → «El racional completo»
+→ «Leer el racional»: **7 láminas** (unos 6 minutos); al final, preguntas. Cristian dijo que lo que se presenta es el
+racional y que después pregunta sobre eso. Lo largo está en las notas de cada lámina (tecla N).
 
 | Tiempo | Bloque | Criterio |
 |---|---|---|
-| 0:00 – 0:30 | Qué es CICLO · el home | 1 |
-| 0:30 – 6:00 | **La app en vivo**: crear el proyecto, Mis ciclos, la ficha, Explorar, Preguntar | 1, 3 y 4 |
-| 6:00 – 14:00 | **El racional**: «Leer el racional» y las 12 láminas | 1 a 5 |
-| 14:00 – 15:00 | Cierre y preguntas | 5 |
+| 0:00 – 7:00 | **La app en vivo**: el home, crear el proyecto, Mis ciclos, la ficha, Explorar, Preguntar | 1, 3 y 4 |
+| 7:00 – 13:00 | **El racional**: «Leer el racional» y las 7 láminas | 1 a 5 |
+| 13:00 – 15:00 | Preguntas | 5 |
 
 ## Antes de entrar
 
@@ -40,7 +38,7 @@ presenta es el racional y que después pregunta sobre eso. Las láminas cubren l
 - **El plan B sin red**, preparado el lunes (ver «Plan B» abajo): `node codigo/bajar_fotos_offline.js` con internet.
   Para publicar en Netlify, siempre `sh codigo/publicar_netlify.sh`, que deja esa carpeta afuera.
 
-## 0:00 · Qué es CICLO · 0:30
+## 0:00 · Qué es CICLO · 0:30 (dentro de la app en vivo)
 
 En el home, sin tocar nada.
 
@@ -50,7 +48,7 @@ En el home, sin tocar nada.
 
 Bajar una vez: «Cómo funciona» y la tabla de fuentes, con su período y cada cuánto se actualizaría.
 
-## Si preguntan · qué cambió desde la devolución del 24/11 (ahora, lámina 4)
+## Si preguntan · qué cambió desde la devolución del 24/11 (ahora, láminas 5 y 6)
 
 > «Nos pusieron 6 sobre 10. Lo que nos dijeron, y lo que hicimos.»
 
@@ -72,10 +70,10 @@ Bajar una vez: «Cómo funciona» y la tabla de fuentes, con su período y cada 
 
 El detalle, pedido por pedido, está en `decisiones.md`, de la vuelta K a la X.
 
-## 0:30 · La app en vivo · 5:30
+## 0:30 · La app en vivo · 6:30
 
-En 5:30: crear el proyecto (0:45), Mis ciclos (1:30), la ficha (0:45), Explorar (0:30), Preguntar (1:30) y
-Acerca de para abrir el racional (0:30). El brief y Diseñar se ven en las láminas; si sobra tiempo, se muestran.
+En 6:30: crear el proyecto (0:45), Mis ciclos (1:30), la ficha (1:00), Explorar (0:45), Preguntar (1:30), El brief (0:30)
+y Acerca de para abrir el racional (0:30).
 
 **1 · Crear tu proyecto** (0:45). Bajar hasta el final del home.
 Nombre «Verano 27», un email, Mujer → Para una marca → Fast fashion → «Crear proyecto».
@@ -119,30 +117,25 @@ las marcas del sector («como Zara, H&M, Shein»).
 > se juzga con su serie de búsqueda real. Los puntos son una regla de juego, y la pantalla lo dice.»
 Si sobra tiempo, la pestaña «¿Lo viste venir?».
 
-## 6:00 · El racional, lámina por lámina · 8:00
+## 7:00 · El racional, lámina por lámina · 6:00
 
 **El camino exacto:** en la barra, **Acerca de** → bajar hasta **8 · El racional completo** → tocar el **+** → **Leer el
-racional →** (abre `/presentacion/` en la misma pestaña). Apretar **F** para pantalla completa. **→** avanza, **←** vuelve,
-**N** muestra las notas. Para volver a la app: **Esc** y «← Volver a CICLO» (vuelve a Acerca de).
+racional →** (abre `/presentacion/` en la misma pestaña). **F** pantalla completa, **→** avanza, **←** vuelve, **N** notas.
+Para volver a la app: **Esc** y «← Volver a CICLO».
 
-| # | Lámina | Tiempo | Qué decir (una frase; el resto está en las notas) |
+| # | Lámina | Tiempo | Qué decir |
 |---|---|---|---|
-| 1 | Portada | 0:15 | «CICLO: qué diseñar y cuándo.» |
-| 2 | Decidir antes de saber | 0:45 | Quien diseña decide antes de saber; hoy, con informes pagos (WGSN, Tagwalk, Heuritech) que no muestran el cálculo. |
-| 3 | Hipótesis | 0:45 | Pasarela y búsqueda ubican cada atributo en su etapa; Reddit lo confirma. No afirmamos que prediga. |
-| 4 | Hitos | 0:45 | Octubre: ningún método predijo, nace el cono (lo encontró la IA). 24/11: el rediseño (la cátedra). 29–30/11: los gráficos de tu proyecto, menos texto (nosotros). |
-| 5 | Las fuentes y cómo se cruzan | 0:50 | Es el cuadro de Acerca de: dos fuentes entran al modelo, la clave es atributo × año, las demás comprueban. |
-| 6 | Calculado o interpretado | 0:40 | Lo medido lleva su (i); lo que escribe el modelo dice quién contestó. |
-| 7 | Lo que los datos no dicen | 0:35 | Llegan a 2024, sin género en Google ni Vogue, Reddit sin país, no predice. |
-| 8 | La IA redacta, no decide | 0:50 | Qué pregunta responde, qué recibe (métricas, nunca filas), qué devuelve y qué pasa si falla. |
-| 9 | Dos recorridos | 0:30 | Con proyecto y sin proyecto. |
-| 10 | Un sistema, una pantalla clave | 0:45 | SF Pro en una escala, color = señal, azul = se toca, grilla de 12; Mis ciclos antes y después. |
-| 11 | Del boceto al código | 0:45 | Bocetos antes de la IA, lo que se decidió en código, lo que rechazamos. |
-| 12 | El brief y links | 0:25 | La pirueta, el link de la app y el del repositorio. |
+| 1 | Portada | 0:15 | «Por qué CICLO es como es, en siete láminas.» |
+| 2 | De dónde salen los datos | 1:00 | Vogue Runway y Google Trends entran al modelo, cruzados por atributo y año; Reddit, Shopping, Amazon y H&M comprueban; Lyst y Zara, con otra clave. |
+| 3 | Calculado e interpretado | 1:00 | En la ficha de Jeans baggy, lo calculado tiene su (i); lo que leyó CLIP lleva la marca «interpretado». |
+| 4 | Una pregunta real | 1:15 | «¿Cómo está Prada?», respondida por gpt-oss-120b en Groq: le mandamos métricas, nunca filas; le pedimos conclusión y dato; no puede inventar ni pronosticar. |
+| 5 | La entrada, antes y ahora | 1:00 | De tres preguntas sin contexto a un home que explica, con país y años de cada fuente. |
+| 6 | Mis ciclos, antes y ahora | 1:00 | De cinco gráficos que rotaban a dos gráficos de tu proyecto, con un solo formato. Si preguntan por Figma, está en las notas. |
+| 7 | Gracias | 0:30 | Los links de la app y del repositorio. |
 
-Total: 7:50. Si el tiempo aprieta, la 9 y la 11 se dicen en una frase cada una.
+Total: 6:00.
 
-## Si preguntan · criterio 2, lo calculado y lo inferido (lámina 6)
+## Si preguntan · criterio 2, lo calculado y lo inferido (lámina 3)
 
 Abrir **Acerca de → 3 · De dónde es cada dato** (y, si hace falta, la lámina 01 del making of).
 - **Calculado (medido):** la búsqueda (GREL: Google Trends, todo el mundo, cada año sobre la mediana de 16 búsquedas
@@ -158,7 +151,7 @@ Abrir **Acerca de → 3 · De dónde es cada dato** (y, si hace falta, la lámin
   de medición de Google; un pico en 2010 puede ser de antes; el K-means cubre los atributos con pasarela y búsqueda (13
   de los 65 de Mis ciclos), el resto decide por la búsqueda; CICLO no pronostica.
 
-## Si preguntan · criterio 3, el system prompt (lámina 8)
+## Si preguntan · criterio 3, el system prompt (lámina 4)
 
 Lámina 02 del making of («El system prompt», con ↓ para el antes y el después).
 - **Qué pregunta responde:** las dudas de quien está diseñando una prenda («¿qué material le va a un jean baggy?»).
@@ -175,7 +168,7 @@ Lámina 02 del making of («El system prompt», con ↓ para el antes y el despu
 - **Límites:** no inventa cifras, años ni marcas; si no hay dato, empieza por lo que sí hay y lo que falta va al final;
   si le piden futuro, dice que CICLO no pronostica. Si Groq no responde, la respuesta la arman reglas, y lo dice.
 
-## Si preguntan · criterio 4, de Figma a código (lámina 11)
+## Si preguntan · criterio 4, de Figma a código (notas de la lámina 6)
 
 Láminas 03 a 06 del making of.
 - **03 · El prototipo original** (5/10, Figma): la etapa como posición, las vistas, la paleta. La app no se construyó
@@ -192,7 +185,7 @@ Láminas 03 a 06 del making of.
 - **La diferencia más grande con el Figma:** desde el 17/11, fondo blanco y fotos de pasarela a sangre. El Figma sigue
   mostrando el sistema del 03/11, y el racional lo dice.
 
-## 14:00 · Cierre y preguntas · 1:00
+## 13:00 · Preguntas · 2:00
 
 Lámina 08 del making of, con el QR.
 - La app: https://ciclo-udesa.netlify.app/ (la misma en https://felipeberney-boop.github.io/ciclo/)

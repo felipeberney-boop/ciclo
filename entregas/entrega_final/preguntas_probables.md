@@ -3,13 +3,15 @@
 Cada respuesta tiene dos líneas y sale de lo que hace el código, no de lo que nos gustaría que hiciera. Entre
 paréntesis, dónde mostrarlo en la app.
 
-**1 · ¿Qué es un punto? ¿Qué quiere decir «50 → 100»?** (Mis ciclos → «Cuánto se buscó cada tendencia en Google» y su (i))
-No son cantidades de búsquedas: Google no las da. Es cuánto pesa esa palabra frente a otras 16 búsquedas de moda que
-tomamos de referencia, cada año, y se lleva a 100 en su mejor año. «50 → 100» es que en 2022 se buscaba la mitad que en
-su año más buscado y en 2024 llegó a su máximo. Cada tendencia se compara sólo con su propia historia, no con otra.
+**1 · ¿Qué quiere decir «58 % → 86 %»?** (Mis ciclos → «Cuánto se buscó cada tendencia en Google» y su (i))
+Es cuánto se buscó en 2022 y en 2024, en porcentaje de su año récord entre 2010 y 2024. Gamuza: en 2022, el 58 % de lo
+que se buscaba en 2016, su récord; en 2024, el 86 %. No son cantidades de búsquedas (Google no las da): es cuánto pesa la
+palabra frente a otras 16 búsquedas de moda. Cada tendencia se compara con su propio récord, no con otra.
 
 **2 · ¿Por qué los gráficos cambian con el proyecto?** (Mis ciclos → el bloque «Tu proyecto»)
-Google no separa por público ni por tipo de marca: las curvas son las mismas para todos. Lo que cambia es cuáles te
+Google no separa por público ni por tipo de marca: las curvas son las mismas para todos. Al lado de cada nombre sí
+cambia lo que depende de vos: el Reddit de tu público (mujeres u hombres), el catálogo de Zara si sos fast fashion, y
+debajo del proyecto las marcas de tu sector con su puesto en Lyst. Lo que cambia es cuáles te
 convienen: «Para entrar» sale de tus tarjetas Entrar, y eso depende de la etapa de cada atributo cruzada con tu tipo de
 marca. Con fast fashion entran 15 y con high fashion 8: lo que está en su pico (Mocasines) entra para fast fashion y
 espera para el lujo. Lo que cae es Salir para casi todos, así que «Para salir» cambia poco.
@@ -49,9 +51,9 @@ no elige cuatro (k=4 0,30; k=5 0,31): con menos no se distinguen etapas y con m�
 Es hasta cuándo sirve tu decisión según tu categoría (`PERFIL`): fast fashion, 2026; contemporary, 2027; high fashion,
 2028; un diseñador emergente, 2030. El ± es el error medido de la búsqueda a esa distancia.
 
-**11 · ¿Por qué un solo formato de gráfico?** (Mis ciclos → Gana terreno y Pierde terreno)
+**11 · ¿Por qué un solo formato de gráfico?** (Mis ciclos → «Para entrar» y «Para salir»)
 Lo pidió Iván el 30/11: había gráficos separados y gráficos de varias líneas, todos juntos en una columna. Ahora son dos,
-Gana arriba y Pierde abajo, como propuso Cristian, con el mismo eje 2010–2024, alto, ancho, colores y letra, así se
+«Para entrar» arriba y «Para salir» abajo, como propuso Cristian, con el mismo eje 2010–2024, alto, ancho, colores y letra, así se
 leen igual y se comparan. El resto de la app lo vemos con él: la lista está en `decisiones.md`.
 
 ## ¿De dónde viene esto? Todas las fuentes de la app

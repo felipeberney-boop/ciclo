@@ -5180,3 +5180,56 @@ queda arriba y el bloque sólo tiene la línea honesta.
   puntos ganados, que ya no se muestran.
 - **Probado:** demo 8 de 8 después de cada punto; 1440×900 con «Mis tendencias» en el píxel 850 (gráficos de 166 px);
   393 apilado con la leyenda en una columna; sin errores. Capturas en `diseno/rediseno_2026-11-24/Y/`.
+
+## 2026-11-30 · Vuelta Z: Mis ciclos en % de su récord y con datos del proyecto; Explorar desde 2010
+
+**1 · Lo que sale.** La línea «Google no separa por público ni por tipo de marca: lo que cambia con tu proyecto es
+cuáles te convienen». No quedaba otra frase de «te conviene» en Mis ciclos (los títulos de grupo sólo dicen la señal y
+la cuenta). El bloque «Tu proyecto» queda.
+
+**2 · Colores.** Cada línea vuelve a la paleta categórica (`--s1`, `--s2`, `--s4`, `--s3`, `--s5`), con el nombre del
+mismo color. Sólo «▲ Para entrar» y «▼ Para salir» llevan el color de la señal.
+
+**3 · En porcentaje de su año récord.**
+- Arriba: «Cuánto se buscó cada tendencia en Google, en todo el mundo, de 2010 a 2024. 100 % = su año récord.» El eje
+  dice 0 %, 50 %, 100 %.
+- Cada nombre: «Jeans baggy 50 % → 100 %» (2022 → 2024). Al pasar o tocar (`mcFrase`, con `mcRecord`): «2022: 58 % de su
+  año récord (2016). 2024: 86 %.»; si un año es el récord, «2024: 100 %, su año récord».
+- Tarjetas, ficha y Explorar: «Búsqueda 2022 → 2024: 58 % → 86 %».
+- El (i), en lenguaje simple. El texto pedido decía «entre todas las búsquedas de moda»; GREL divide por la mediana de
+  16 búsquedas de moda de referencia (`codigo/pegar_lotes_trends.py`), así que dice «frente a otras 16 búsquedas de
+  moda, año por año». Es la misma corrección de la vuelta Y: se cambia el texto, no el cálculo.
+
+**4 · Datos que cambian con el proyecto. Inventario** (qué hay por atributo que dependa del público o del sector):
+
+| Dato | Depende de | ¿Por atributo en la app? | ¿Se muestra? |
+|---|---|---|---|
+| Reddit r/femalefashionadvice (`RDS`) | Público: mujeres | Sí, 2012–2025, por término | Sí, en la leyenda: «Reddit mujeres +43» (puntos 2022→2024 de su índice); si no aparece, nada |
+| Reddit r/malefashionadvice (`RDH`) | Público: hombres | Sí, 2012–2025, por término | Sí: «Reddit hombres +57». Sin género: los dos |
+| Catálogo de Zara, 19/02/2024 (228 prendas reales) | Sector: fast fashion | Sólo 5 de los 65: amplio (38 prendas), recto (16), ajustado (5), cuero (28), gamuza (20). Amplio, recto y ajustado son siluetas de todo el catálogo, no sólo jeans | Sí, sólo en fast fashion: «Zara: 20 prendas de gamuza» (la fecha, en la frase y en la fuente). «Punto» (37) no tiene atributo igual entre los 65 («Punto trenzado» es otra cosa): no se usa |
+| Zara 2018–2022 | Sector: fast fashion | Es un catálogo sintético | No: nada simulado |
+| H&M, compras 2018–2020 (30,6 M) | Sector: fast fashion | No: en la app sólo está el total | No |
+| Lyst Index, Q1-18 a Q2-26 | Sector: contemporary / high fashion | No: es por marca | Sí, como marcas del sector: debajo de los chips, «High fashion: como Loewe (n.º 17 en Lyst, Q2-26), Miu Miu (n.º 2), Bottega Veneta (n.º 14)» y «Contemporary: como COS, Massimo Dutti (n.º 10 en Lyst, Q2-26), Arket». COS y Arket no están en el top 20 de Q2-26: van sin puesto. Miu Miu está n.º 2, no n.º 1 |
+| Las marcas de referencia de `PERFIL` | Sector | — | Fast fashion: «como Zara, H&M, Shein» (ninguna está en Lyst). Diseñador emergente no tiene marcas de referencia: no hay línea |
+| Amazon, Google Shopping, informes de Lyst | Nada del proyecto | — | No cambian con el proyecto |
+
+Para que «Mis tendencias» siga asomando en 1440×900 con la segunda línea de la leyenda, la leyenda es más compacta y
+la vista tiene menos aire arriba (en la compu): queda en 852–886 px según el proyecto.
+
+**5 · Explorar.**
+- «ver desde 2004» aparece sólo si el atributo tiene algún dato real antes de 2010 (`recPre2010`). Hoy no lo tiene
+  ninguno: la búsqueda corregida empieza en 2010, la pasarela de Vogue en 2010 y Reddit en 2012. El botón no aparece
+  y el gráfico arranca en 2010 (antes arrancaba en el primer año con dos capas, que podía ser 2012).
+- **Atributos sin gráfico.** Se revisaron los 65 del selector (el `<select>` oculto y el panel «Cambiar») en 393, 800
+  y 1440, en local, en Netlify y en GitHub Pages: los 65 dibujan (31 con el gráfico de capas, 34 en franjas). Campera
+  dibuja dos franjas (búsqueda y Reddit hombres). Lo que sí pasaba: al buscar «Campera» en el buscador de arriba
+  aparece su tarjeta, pero el recorrido de abajo seguía mostrando el atributo anterior hasta tocar la tarjeta. Ahora, si
+  la búsqueda deja una sola tarjeta, el recorrido pasa a ese atributo. Además, `recDibujable` saca del selector, del
+  panel, de «Probá también» y de las tarjetas cualquier atributo que no tenga al menos una serie con dos años para
+  dibujar (hoy no saca ninguno).
+
+**6 · Fuentes.** `entregas/entrega_final/preguntas_probables.md` termina con una tabla de las 17 fuentes y piezas
+calculadas: qué mide, país, período, quién lo produce, cómo se cruza, límite y dónde se ve (verificado contra el código).
+
+Probado: demo 8 de 8 después de cada punto; mujer · fast, hombre · high, sin género · contemporary y mujer · emergente;
+393; sin errores. Capturas en `diseno/rediseno_2026-11-24/Z/`.

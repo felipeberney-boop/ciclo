@@ -628,6 +628,14 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v1.99 · 30/11/2026 · Vuelta Z: en % de su récord y con datos del proyecto
+
+Mis ciclos se lee en porcentaje de su año récord («58 % → 86 %», «2022: 58 % de su año récord (2016)»), cada línea con su
+color y sólo el título en el de la señal. La leyenda suma el Reddit del público y, en fast fashion, el catálogo de Zara
+de febrero de 2024; debajo del proyecto, las marcas de referencia del sector con su puesto en Lyst. Explorar arranca en
+2010 y sólo ofrece «ver desde 2004» si hay datos antes; buscar una sola tarjeta cambia el recorrido. Las preguntas
+probables tienen una tabla de todas las fuentes.
+
 ## v1.98 · 30/11/2026 · Vuelta Y: los gráficos del proyecto, y el texto para cualquiera
 
 «Para entrar» y «Para salir» salen de las tarjetas Entrar y Salir de tu proyecto, en el color de la señal, dentro de un

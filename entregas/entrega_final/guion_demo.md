@@ -70,14 +70,16 @@ Nombre «Verano 27», un email, Mujer → Para una marca → Fast fashion → «
 > «Todo en una pantalla. Cada respuesta dice qué cambia: el público elige qué foro de Reddit leo; el tipo de marca, qué
 > plazo tenés y qué te conviene. Se guarda en este navegador, sin servidor.»
 
-**2 · Mis ciclos** (1:45). El bloque gris es tu proyecto: «Verano 27», Mujer · Para una marca · Fast fashion.
-> «Google no separa por público ni por tipo de marca. Lo que cambia con mi proyecto es cuáles me convienen.»
-- **La línea de arriba** (es lo primero que van a preguntar): > «Cuánto se buscó cada tendencia en Google, año por año.»
-  Tocar el (i): no son cantidades, Google no las da; es cuánto pesa la palabra, y 100 es su año más buscado.
-- **«▲ Para entrar»**: > «De mis 15 para entrar, las 5 que más crecen.» Pasar el mouse por Jeans baggy: > «En 2022 se
-  buscaba la mitad que en su año más buscado; en 2024 llegó a su máximo.» **«▼ Para salir»**, lo mismo con las que caen.
-- **Si da el tiempo:** tocar «Editar», pasar a High fashion y volver. > «Para entrar baja de 15 a 8: Mocasines, que está
-  en su pico, sale para el lujo porque llegaría tarde.»
+**2 · Mis ciclos** (1:45). El bloque gris es tu proyecto: «Verano 27», Mujer · Para una marca · Fast fashion, y debajo
+las marcas del sector («como Zara, H&M, Shein»).
+- **La línea de arriba** (es lo primero que van a preguntar): > «Cuánto se buscó cada tendencia en Google, en todo el
+  mundo, de 2010 a 2024. 100 % es su año récord.» Tocar el (i): no son cantidades, Google no las da.
+- **«▲ Para entrar»**: > «De mis 15 para entrar, las 5 que más crecen.» Pasar el mouse por Gamuza: > «2022: 58 % de su
+  año récord, que fue 2016. 2024: 86 %.» Debajo del nombre: > «Reddit de mujeres +7, y en el catálogo de Zara de
+  febrero de 2024, 20 prendas de gamuza.» **«▼ Para salir»**, lo mismo con las que caen.
+- **Si da el tiempo:** tocar «Editar», pasar a Hombre · High fashion y volver. > «Para entrar baja de 15 a 8: Mocasines,
+  que está en su pico, sale para el lujo porque llegaría tarde. El Reddit pasa a ser el de hombres, desaparece Zara y
+  aparecen Loewe, Miu Miu y Bottega Veneta con su puesto en Lyst.»
 - **Bajar a Mis tendencias**: las tarjetas por señal, Entrar / Esperar / Salir. Pasar el mouse por una tarjeta: su línea
   se resalta.
 - Si preguntan por qué cambian los gráficos con el proyecto, está en `preguntas_probables.md` (la 2).

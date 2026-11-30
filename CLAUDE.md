@@ -323,3 +323,15 @@ Requires `npm install playwright` / `pip install pillow`.
   tarjetas Entrar) y «▼ Para salir» (`mcW.pi`, de las Salir), con tonos de la señal (`mcWCols`). Con proyecto propio,
   `.mcproy.mcfija` aparece al bajar (`mcBarraVer`).
 - **Números de búsqueda:** siempre «50 → 100» (`mcFlecha`) y la frase `mcFrase` (title, `.mcwexp`); nunca «+50 puntos».
+
+## Vuelta Z (30/11): % de su récord, datos del proyecto, Explorar desde 2010
+
+- **Mis ciclos:** sin la línea honesta; líneas en la paleta categórica (`mcWCols`; los tonos de la señal quedan en
+  `mcWColsSeñal`, sin usar) y nombres del color de su línea. Todo número de búsqueda va en % de su año récord: `mcFlecha`
+  («58 % → 86 %»), `mcRecord`, `mcFrase` («2022: 58 % de su año récord (2016). 2024: 86 %.»), eje en %.
+- **Datos del proyecto, sólo reales:** `mcExtras(id)` (Reddit del público vía `mcReddit`; Zara feb-2024 vía `mcZara`, sólo
+  fast fashion y 5 atributos de `T`) en `.mcwxd`; `mcSector()` (marcas de `PERFIL.d` y su puesto en el último trimestre
+  de `LYST`, no en fast fashion ni emergente). Zara 2018–22 es sintético: nunca. H&M no tiene dato por atributo.
+- **Explorar:** `recPre2010(o)` decide «ver desde 2004» (hoy ningún atributo) y el eje arranca en 2010; `recDibujable(o)`
+  filtra selector, panel, «Probá también» y tarjetas; `exUnico`: si la búsqueda deja una tarjeta, el recorrido pasa a ella.
+- La tabla de todas las fuentes está al final de `entregas/entrega_final/preguntas_probables.md`.

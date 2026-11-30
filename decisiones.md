@@ -5049,3 +5049,46 @@ explicaban.
   Explorar y lleva igual «Uno contra otro») y sin proyecto; 393, 800, 1280, 1440 y 1920 de ancho, sin errores.
 - Capturas de antes y después en `diseno/rediseno_2026-11-24/W/` (1440×900, 1920×1080 y 393×852: arriba, Esperar,
   Salir, la página entera, hover, el (i) y el buscador).
+
+## 2026-11-30 · Vuelta W, punto 2: los gráficos del resto de la app, en espera
+
+Felipe le preguntó a Iván a qué pantalla se refiere. Hasta que conteste, no se toca nada fuera de Mis ciclos. Se
+recorrieron todas las pantallas (con todo lo plegable abierto) y el código de cada gráfico. Esta es la lista, para
+decidir.
+
+**(a) Gráficos separados que podrían ir en uno solo**
+
+1. **La ficha (desde Mis ciclos y en Explorar, «El recorrido de…»).** Es el caso que describe Iván palabra por palabra.
+   - Un atributo con 3 o 4 capas (31 de 65) va en un solo gráfico de varias líneas (`recChart`).
+   - Uno con 1 o 2 capas (34 de 65: 15 con una, 19 con dos) va en franjas separadas, una por fuente (`capaFranjas`,
+     desde el 17/11). Por ejemplo, Falda maxi o Blusa: dos gráficos, uno por fuente.
+   - El mismo lugar de la misma pantalla cambia de criterio según el atributo.
+2. **Preguntar, «La curva que importa»** (la respuesta a una foto). El atributo principal va solo en un gráfico y
+   «Ver las otras» abre un segundo gráfico con el resto (`ltCurva` llama dos veces a `rvCurvas`). Son la misma serie y
+   el mismo eje (búsqueda 2010–2024): podrían ir en un gráfico con la principal resaltada.
+
+**(b) Gráficos lejos de la sección que explican**
+
+1. **Explorar ciclos.** «El recorrido de <atributo>» es su único gráfico y está al final de la página, después de cinco
+   filas de tarjetas: a 1440 px empieza en el píxel 11.200 de 11.900. Cada tarjeta dice «Ver su recorrido ↓» y baja
+   hasta ahí. Es el patrón «agrupados al final».
+2. **El PDF de pantallas del 17/11** (`entregas/entrega_4/ciclo_pantallas_paso_a_paso.pdf`, 37 páginas, no está en git).
+   Si Iván miró ese PDF, la «última página» puede ser Explorar de entonces («El ciclo»), que terminaba con los tres
+   gráficos de jeans por corte (amplios, medios, ajustados), uno por corte. Esos tres gráficos ya no están en la app:
+   salieron el 24/11 con sus funciones (`jeansShare`, `jeansSub`, `pintarJeans`; commit `568f747`). Hoy no hay nada
+   que unificar ahí.
+
+**Revisados, sin choque**
+
+- Home, Diseñar, El brief (el encargo), Mi cuenta: no tienen gráficos de lectura. Diseñar sólo muestra una minilínea
+  de 100×22 dentro de cada opción, como parte del botón.
+- Acerca de, «Cómo se arma una señal»: un gráfico por paso, cada uno en su paso (paso 1: pasarela y los tres jeans en
+  un solo gráfico de cuatro líneas; paso 3: los cuatro números, en un solo gráfico). El paso 2 muestra los tres jeans en
+  tres fichas de números, no en gráficos.
+- El brief, «¿Lo viste venir?»: un solo gráfico, junto a su pregunta.
+- Preguntar, respuesta a una pregunta: la pieza de datos va dentro de la respuesta, un gráfico.
+- Fuera del menú (sólo con link directo): El modelo, Marcas, Retornos y Adiviná. Cada gráfico está junto a su sección.
+
+**Además, si se quiere llevar el formato de Mis ciclos al resto** (no lo pidió Iván con estas palabras): los gráficos de
+línea tienen formatos distintos. La ficha y Explorar van de 2010 a 2030 con el cono; Preguntar va de 2010 a 2024 en la
+escala de lo que muestra, no en 0–100; Acerca de va de 2010 a 2025; Mis ciclos, de 2010 a 2024 en 0–100.

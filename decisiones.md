@@ -4970,3 +4970,11 @@ ski…»).
   título.
 - Se midió en 1280, 1366, 1400, 1440, 1536 y 1920 de ancho: nada cortado.
 - El recorrido, el making of y las capturas de la vuelta V se regeneraron después del arreglo.
+
+**30/11 · Groq.**
+- La noche del 29/11, contra la versión publicada, la demo dio 6 y 7 de 8: fallaba la pregunta de Preguntar. Groq
+  respondía 429 incluso a una pregunta suelta, después de unas 20 corridas seguidas de `probar_demo.js` (cada una usa
+  unos 12.000 tokens). No era un cambio de la vuelta V.
+- El 30/11, la misma pregunta respondió en 3 segundos (6.453 tokens) y la demo dio 8 de 8 contra
+  https://ciclo-udesa.netlify.app/.
+- El guion ahora dice que la demo se corre una sola vez antes de la presentación.

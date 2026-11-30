@@ -26,6 +26,8 @@ aplicación online y los puntos 2, 3 y 4. Presentar link a los repositorios»).
 - **Una foto de un look** en el escritorio, para soltarla en Preguntar. Si no hay, el look de ejemplo «Denim».
 - **Correr la demo automática:** `node codigo/probar_demo.js https://ciclo-udesa.netlify.app/`. Tiene que dar
   **8 de 8**. Después, esperar un minuto antes de entrar: el plan gratis de Groq deja 8.000 tokens por minuto.
+  **Correrla una sola vez:** cada corrida usa unos 12.000 tokens. El 29/11, después de unas 20 corridas seguidas, Groq
+  rechazó las preguntas (429) hasta el día siguiente, y Preguntar se quedó en «Groq pide esperar…».
 - **El plan B sin red**, preparado el lunes (ver «Plan B» abajo): `node codigo/bajar_fotos_offline.js` con internet.
   **No publicar en Netlify con la carpeta `app/fotos_offline/` adentro.**
 

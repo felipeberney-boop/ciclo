@@ -4991,3 +4991,18 @@ Pedido: «que paso con teflify, no podes arrglarlo?». El aviso decía que no se
   dan 404 en https://ciclo-udesa.netlify.app/.
 - GitHub Pages no tenía el problema: publica lo que está en git.
 - El readme, el script de fotos, el guion y CLAUDE.md ahora dicen que se publica con este script.
+
+## 2026-11-30 · Las fotos sin red, bajadas y probadas
+
+Pedido: «corré bajar_fotos_offline.js vos».
+
+- Bajaron las 1.138 fotos, sin fallas: 72 MB en `app/fotos_offline/`. Estimé 44 MB porque medí una sola foto (57 KB),
+  y el promedio real es de unos 64 KB.
+- **Prueba sin red** (Vogue bloqueado, `?offline=1`): en home, Mis ciclos, Diseñar, Explorar, Preguntar y El brief,
+  todas las fotos visibles salen de la carpeta y ninguna queda rota.
+  - En el home, la primera foto se pide igual a Vogue antes de que el script la cambie. Sin red ese pedido falla y la
+    imagen se reemplaza sola.
+- **La pared de Acerca de ya no se muestra:** `acercaPared()` no se llama desde el rediseño de Acerca de. Las 430
+  miniaturas de la pared que bajó el script sobran (unos 3 MB). No se tocó.
+- `git status` no muestra la carpeta: está en `.gitignore`.
+- Netlify se publicó con `codigo/publicar_netlify.sh`: allá las fotos dan 404.

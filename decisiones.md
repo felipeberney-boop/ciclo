@@ -5006,3 +5006,46 @@ Pedido: «corré bajar_fotos_offline.js vos».
   miniaturas de la pared que bajó el script sobran (unos 3 MB). No se tocó.
 - `git status` no muestra la carpeta: está en `.gitignore`.
 - Netlify se publicó con `codigo/publicar_netlify.sh`: allá las fotos dan 404.
+
+## 2026-11-30 · Vuelta W, punto 1: Mis ciclos sin columna, un solo formato de gráfico
+
+Devolución de Iván (30/11, por mail; copiada en `entregas/entrega_4/devolucion.md`): «algunos elementos tienen dos
+gráficos separados, mientras que otros combinan múltiples líneas en un solo gráfico. Sería conveniente unificar este
+criterio» y «no considero ideal que todos los gráficos se encuentren agrupados». En Mis ciclos chocaban las dos cosas:
+la columna lateral juntaba tres gráficos de formatos distintos (Gana y Pierde de 2016 a 2024 con los nombres al final
+de cada línea; «Uno contra otro» de 2010 a 2024 con los nombres como selectores arriba), lejos de las tarjetas que
+explicaban.
+
+- **Se va la columna lateral** (`.mclado`, su alto calculado y su sticky; `mcDueloPintar`, `mcGrafica`, `mcPanel`,
+  `moviPanel` en Mis ciclos, el carrusel del celular `.mcpest`). Mis tendencias ocupa todo el ancho: cuatro tarjetas
+  por fila en la compu.
+- **La barra del proyecto** («PROYECTO Verano 27 · Mujer · Para una marca · Fast fashion · Editar», `.mcproy`) queda
+  pegada debajo del menú mientras se baja. Es lo único sticky de la pantalla. Sin proyecto, el aviso no se pega.
+- **Cada gráfico, arriba de su grupo** (`mcTend()` deja un lugar `.mcwslot` debajo de cada título de grupo):
+  - Entrar → «Gana terreno»: las 5 que más suben de las 65.
+  - Esperar → «Uno contra otro»: por defecto, la primera tarjeta de Esperar contra la primera de Entrar de su misma
+    categoría (si no hay, la primera de Entrar). Para fast fashion, mujer: Tweed contra Gamuza. Los dos nombres son
+    selectores con buscador sobre los 65; lo que se elige se mantiene al ir a una ficha y volver.
+  - Salir → «Pierde terreno»: las 5 que más bajan.
+- **El criterio (lo que pide Iván): un solo formato para los tres** (`mcWBloque`, `mcWSVG`):
+  - un solo gráfico de líneas por grupo, nunca dos gráficos para la misma pregunta;
+  - eje 2010–2024, 0–100 de GREL, con la franja 2022→2024 marcada;
+  - el mismo alto (260 px en la compu, 220 en el celular) y el mismo ancho (8 de 12 columnas), con la leyenda en las 4
+    restantes (en el celular, abajo, en dos columnas);
+  - los mismos colores en el mismo orden (`--s1`, `--s2`, `--s4`, `--s3`, `--s5`) y la misma letra;
+  - arriba, el título en etiqueta mayúscula y una línea de conclusión calculada (`mcConclusion`, `mcDueloConc`). Nada
+    más.
+- **Lo que ya funcionaba, igual:** pasar por una línea o por un nombre la resalta y apaga las otras; un click abre la
+  ficha; pasar por una tarjeta resalta su línea si está en el gráfico de su grupo (`mcWDeTarjeta`; en el celular el
+  primer toque resalta sólo en ese caso). Las líneas que no están entre las cinco ya no se agregan al gráfico.
+- **Una sola línea de fuente**, debajo de «Gana terreno», con su (i) de tres renglones. Se verificó contra
+  `codigo/pegar_lotes_trends.py`: cada año, la búsqueda del atributo sobre la mediana de 16 búsquedas de moda de
+  referencia, y 100 en su mejor año entre 2010 y 2024; `terreno()` es 2024 menos 2022 en esos puntos. El texto pedido
+  es exacto y quedó tal cual.
+  - **Corregido:** la tarjeta de fuente `t` (la que aparece al pasar por «+50») decía «frente a 35 búsquedas de moda» y
+    «2016–2024». Las 35 son las del K-means, no las de GREL. Ahora dice 16 búsquedas de referencia y 2010–2024.
+- **Probado:** demo 8 de 8; hover de tarjeta, de línea y de nombre; click en línea y en nombre abren la ficha; el
+  buscador de «Uno contra otro»; el (i); fast/premium/nicho, mujer/hombre/todos, «por mi cuenta» (el grupo se llama
+  Explorar y lleva igual «Uno contra otro») y sin proyecto; 393, 800, 1280, 1440 y 1920 de ancho, sin errores.
+- Capturas de antes y después en `diseno/rediseno_2026-11-24/W/` (1440×900, 1920×1080 y 393×852: arriba, Esperar,
+  Salir, la página entera, hover, el (i) y el buscador).

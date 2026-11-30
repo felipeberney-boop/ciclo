@@ -4942,3 +4942,23 @@ Hice el inventario en el navegador: cada párrafo visible de 25 caracteres o má
   - «A las tres seguidas, una pieza de archivo.» en «¿Lo viste venir?».
 
 Capturas: `diseno/rediseno_2026-11-24/V/despues_{explorar,preguntar,brief,brief_veredicto}_1440.png`.
+
+## 2026-11-29 · Vuelta V, cierre: preguntas, guion y una advertencia sobre «Uno contra otro»
+
+- **`preguntas_probables.md`.** «¿Qué es un punto?» y «¿Por qué ganan 29 y entran 24?» ya estaban (1 y 2). Ahora dicen
+  dónde se ve cada cosa: la línea de fuente y su (i); la 2 ya no está en pantalla y se contesta de palabra.
+  - La 6 («¿Por qué tantos picos en 2010?») pasa a «¿Qué quiere decir que se crucen?», porque la línea de tiempo salió.
+  - La 10 («tu ventana») apunta a la ficha.
+- **`guion_demo.md`:** el paso de Mis ciclos y la fila de la tabla ya no nombran «Cómo se lee», la línea de tiempo ni la
+  línea chica.
+- **Las demás piezas:**
+  - el making of: el texto de la lámina de la devolución y la captura de Mis ciclos;
+  - el recorrido de 33 capturas, regenerado;
+  - la fila de Mis ciclos del racional y su PDF.
+- **Advertencia, para decidir:** cada curva de «Uno contra otro» está sobre su propio 100. «Jeans baggy pasó a Jeans
+  skinny en 2021» quiere decir que baggy quedó más cerca de su propio máximo que skinny del suyo, no que se busque más.
+  - El (i) de la fuente lo dice («no compara un atributo con otro»), pero el gráfico invita a comparar.
+  - Pasaba igual con `tvDuelo` el 10/11.
+  - La respuesta 6 de `preguntas_probables.md` y el guion lo dicen de palabra.
+  - Si se quisiera comparar volúmenes, habría que bajar los dos términos juntos en un mismo pedido a Google Trends. No
+    está hecho.

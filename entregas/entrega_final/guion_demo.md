@@ -48,7 +48,7 @@ Bajar una vez: «Cómo funciona» y la tabla de fuentes, con su período y cada 
 | Exceso de información sin recorrido claro | Cada pantalla tiene una misión: el home cuenta qué es, **Mis ciclos** es tu proyecto, **Explorar** es el mundo, la **ficha** es un atributo |
 | El home tiene que narrar de dónde sale la información, qué período cubre y qué se obtiene | Home sin preguntas: una foto de pasarela, «Qué diseñar. Y cuándo.», cómo funciona y la tabla de fuentes con su período |
 | Las tres preguntas sin contexto no arman expectativas | «Crear tu proyecto» en una sola pantalla, al final del home, con una línea que dice qué cambia cada respuesta. «Sólo estoy mirando» entra sin proyecto |
-| «Un gráfico por vez, con un texto con su conclusión. ¿Qué unidad tiene el eje vertical?» | Mis ciclos: Gana / Pierde terreno con su conclusión calculada, «Cómo se lee» abierto (qué es un punto) y «Cuándo picó cada uno» como línea de tiempo con los años en el eje |
+| «Un gráfico por vez, con un texto con su conclusión. ¿Qué unidad tiene el eje vertical?» | Mis ciclos: Gana / Pierde terreno y «Uno contra otro», cada uno con una conclusión de una línea calculada, y una sola línea de fuente que dice qué es un punto, con su (i) |
 | Ordenar las tarjetas por entrar / esperar / salir | Mis tendencias agrupa por señal, con dos filas por grupo y «Ver los n» |
 | ¿Qué algoritmo usan para predecir? | La ficha dice «CICLO no predice»: qué es la etapa (K-means), qué es lo punteado (el cono de la historia) y qué es 100 |
 | Todo filtrado por el proyecto; lo que no se pueda, decirlo | Reddit sí se filtra por público. Google y Vogue no traen género, y la ficha lo dice |
@@ -68,16 +68,16 @@ Nombre «Verano 27», un email, Mujer → Para una marca → Fast fashion → «
 > plazo tenés y qué te conviene. Se guarda en este navegador, sin servidor.»
 
 **2 · Mis ciclos** (1:45). Arriba a la izquierda, el proyecto: «Verano 27 · Mujer · Para una marca · Fast fashion».
-- Gana / Pierde terreno: leer la conclusión. > «Lo que más gana es Jeans baggy: en dos años pasó de la mitad de su
-  máximo a su máximo.»
-- **«Cómo se lee»** (es lo primero que van a preguntar): > «Cada línea es cuánto pesó el atributo entre las búsquedas
-  de moda en Google, año a año. 100 es su año más fuerte entre 2010 y 2024. +50 quiere decir que en 2022 estaba en 50 y
-  en 2024 llegó a 100. No compara un atributo con otro.»
-- **«Cuándo picó cada uno»**, abajo de la columna: > «Cada punto es un atributo de mi proyecto, en el año de su pico,
-  separado por señal. De mis 24 para entrar, 5 picaron en 2023 o 2024. La franja de la derecha es mi ventana: fast
-  fashion decide para 2026.» Pasar el mouse por una tarjeta: su punto se agranda.
-- La línea chica: > «Gana / Pierde mira sólo Google; la señal suma la etapa del K-means y el tipo de marca. Por eso 29
-  ganan y 24 entran.»
+- Gana / Pierde terreno: leer la conclusión. > «Jeans baggy duplicó su peso en dos años.» Pasar el mouse por una
+  tarjeta: su línea se resalta.
+- **La línea de fuente, al pie de la columna** (es lo primero que van a preguntar): > «Google Trends, todo el mundo,
+  2010 a 2024. 100 es el año en que más pesó la búsqueda de ese atributo; un punto es el 1 % de ese máximo, no una
+  cantidad de búsquedas.» Tocar el (i): el peso es frente a las otras búsquedas de moda, 2025 queda afuera y no compara
+  atributos entre sí.
+- **«Uno contra otro»**: > «Jeans baggy pasó a Jeans skinny en 2021. Cada curva está sobre su propio máximo: dice
+  quién está en su momento, no quién se busca más.» Tocar un nombre, buscar otro atributo (por ejemplo
+  «satén») y mostrar que la conclusión cambia.
+- Si preguntan por qué ganan 29 y entran 24, está en `preguntas_probables.md` (la 2).
 
 **3 · La ficha de un atributo** (1:00). Tocar «Ver la ficha →» en Jeans baggy.
 > «Pasarela, búsqueda y el Reddit de mi público. Abajo, "Cómo se lee · CICLO no predice": la etapa sale de un K-means

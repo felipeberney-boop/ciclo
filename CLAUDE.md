@@ -271,3 +271,16 @@ Requires `npm install playwright` / `pip install pillow`.
   - el making of está en `app/presentacion/`, con capturas de `codigo/capturar_making_of.js` (los `*_16-11` son los
     «antes» de la devolución).
 
+## Vuelta V (29/11): lo mínimo necesario
+
+- **Mis ciclos.** La columna es Gana / Pierde (alto base 210 px, `mcG.Hh0`), «Uno contra otro» en `#mcfoco` y la
+  fuente en `#mclee`.
+  - «Uno contra otro» usa `mcPar`, `mcDuelo*` y `mcDueloPintar`; en el celular va en `#mcpv`.
+  - La fuente sale de `mcFuente()`: un `<details>` cuyo (i) abre un globo.
+  - La conclusión de cada gráfico, de `mcConclusion`.
+  - Salieron `mcTiempo*` y `mcComoSeLee`.
+- **Al pintar la columna**, primero se achica «Uno contra otro» (mínimo 150 px), después Gana / Pierde (mínimo 150), y
+  por último `.mcalto`.
+- **Regla de texto** (devolución): en pantalla sólo título, dato, conclusión de una línea y fuente. Acerca de queda como
+  está. La lista de lo que salió está en `decisiones.md` (vuelta V, punto 3).
+

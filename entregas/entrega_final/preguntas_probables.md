@@ -3,12 +3,12 @@
 Cada respuesta tiene dos líneas y sale de lo que hace el código, no de lo que nos gustaría que hiciera. Entre
 paréntesis, dónde mostrarlo en la app.
 
-**1 · ¿Qué es un punto? ¿Qué quiere decir +50?** (Mis ciclos → «Cómo se lee»)
+**1 · ¿Qué es un punto? ¿Qué quiere decir +50?** (Mis ciclos → la línea de fuente al pie de la columna y su (i))
 Cada línea es cuánto pesó el atributo entre las búsquedas de moda en Google, cada año sobre la mediana de 16 búsquedas
 de referencia, con 100 en su año más fuerte entre 2010 y 2024. Un punto es el 1 % de ese máximo: +50 es que pasó de 50
 a 100 entre 2022 y 2024. No compara atributos entre sí.
 
-**2 · ¿Por qué ganan 29 pero entran 24?** (Mis ciclos → la línea debajo de «Cómo se lee»)
+**2 · ¿Por qué ganan 29 pero entran 24?** (no está en la pantalla desde la vuelta V: se contesta de palabra)
 Gana / Pierde mira sólo el signo de Google 2022→2024. La señal, en los 13 atributos que están en el K-means, sale de la
 etapa cruzada con tu tipo de marca; en el resto, de Google con un margen de ±3 puntos. Reddit se muestra pero no decide.
 
@@ -24,11 +24,11 @@ en DATOS. CLIP lee las fotos en el navegador. Ninguno calcula señales ni etapas
 Google Trends y Vogue Runway no separan por género: la búsqueda de «baggy jeans» es una sola. Sólo Reddit se filtra,
 porque hay un foro de mujeres y otro de hombres. La pantalla lo dice: no simulamos un filtro que los datos no tienen.
 
-**6 · ¿Por qué tantos atributos picaron en 2010?** (Mis ciclos → «Cuándo picó cada uno», el eje dice «≤2010»)
-Porque la serie corregida empieza en 2010: un pico ahí quiere decir «2010 o antes». Por eso el eje dice ≤2010 y la
-conclusión usa la mediana, que no se deja arrastrar por ese borde.
+**6 · En «Uno contra otro», ¿qué quiere decir que se crucen?** (Mis ciclos → «Uno contra otro»)
+El último año en que una curva pasa a la otra (2010–2024). Cada curva está sobre su propio 100: en 2021 los jeans baggy
+quedaron más cerca de su máximo que los skinny del suyo. Dice quién está en su momento, no quién se busca más.
 
-**7 · ¿Por qué 2025 queda afuera?** (Mis ciclos → el pie de «Cuándo picó cada uno»)
+**7 · ¿Por qué 2025 queda afuera?** (Mis ciclos → el (i) de la fuente)
 Google cambió cómo mide: en 2026, 69 de 70 series suben a la vez, con una mediana de +99 %. No es moda, es la
 medición. Todo se corta en 2024, el último año comparable, y la pantalla lo dice.
 
@@ -40,6 +40,6 @@ fashion todavía entra («es el último tren») y el lujo espera, porque llegar�
 Agrupa los 17 atributos que tienen pasarela y búsqueda por cómo se mueven, sin decirle qué es cada etapa. La silhouette
 no elige cuatro (k=4 0,30; k=5 0,31): con menos no se distinguen etapas y con más aparecen grupos de uno. Está declarado.
 
-**10 · ¿Qué es «tu ventana»?** (Mis ciclos → la franja de «Cuándo picó cada uno»)
+**10 · ¿Qué es «tu ventana»?** (la ficha → «Tu ventana», y la línea vertical del gráfico)
 Es hasta cuándo sirve tu decisión según tu categoría (`PERFIL`): fast fashion, 2026; contemporary, 2027; high fashion,
-2028; un diseñador emergente, 2030. Ahí no hay puntos: es el tiempo para el que decidís, no un dato.
+2028; un diseñador emergente, 2030. El ± es el error medido de la búsqueda a esa distancia.

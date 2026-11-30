@@ -628,6 +628,14 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v1.95 · 29/11/2026 · Vuelta V: lo mínimo necesario
+
+Mis ciclos queda con lo que pidió la devolución: título, dato, una conclusión de una línea por gráfico y de dónde sale el
+dato. Gana y Pierde terreno son más grandes y vuelve «Uno contra otro», con dos atributos cualquiera elegidos con un
+buscador y el año en que se cruzan. Sale todo lo de la vuelta U («Cómo se lee», la línea de tiempo) y queda una sola
+línea de fuente con su (i). En el home, las fuentes que comprueban pasan de párrafo a fichas. En Explorar, Preguntar,
+Diseñar y El brief sale el texto que no era título, dato, conclusión ni fuente.
+
 ## v1.94 · 29/11/2026 · Vuelta U: Mis ciclos como pidió la devolución, y la presentación del martes
 
 Mis ciclos cumple la sección D de la devolución. Cada gráfico tiene su conclusión escrita en una frase y calculada, y

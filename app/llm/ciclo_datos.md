@@ -1,7 +1,7 @@
 # CICLO · datos para el asistente
 
 CICLO es una app para quien diseña ropa. Ubica **atributos** de moda —un color, una estampa, un corte o un material, nunca «una tendencia» entera ni una prenda— en una de cinco etapas de su ciclo de vida, cruzando lo que propone la pasarela con lo que la gente busca. Trabaja sobre todo con ropa; del calzado sólo mide zapatillas y mocasines en la búsqueda, y zapatillas y botas texanas en la pasarela.
-Este documento se genera solo a partir de la app (codigo/armar_datos_llm.js). Última versión: 2026-11-18.
+Este documento se genera solo a partir de la app (codigo/armar_datos_llm.js). Última versión: 2026-11-30.
 
 ## Cómo leer los números
 - Pasarela | fuente: Vogue Runway, 1,28 millones de looks, 2010–2023 | medido | nivel: dónde está 2022–23 contra su propio máximo (100 % = en su pico) | momento: 2021–23 contra 2018–20
@@ -27,6 +27,7 @@ Este documento se genera solo a partir de la app (codigo/armar_datos_llm.js). Ú
 - Diseñador emergente | perfil: nicho | marca de autor · colección propia | lead time: 3 meses | ventana: la prenda tiene que leerse actual 5 años | decide hasta: 2030 | error medido a esa distancia: ±25 puntos
 
 ## Qué conviene según etapa y perfil
+Vale para los 13 atributos del K-means y, desde el 30/11, también para los que no tienen pasarela: su etapa sale sólo de la búsqueda (cae: Saturada; sube y está en 85 o más de su mejor año: Pico; sube y ya había picado y bajado: En retorno; sube debajo de 40: Emergente; si no, En ascenso). Si casi no se mueve (±3), no tiene etapa y es Esperar para cualquier marca.
 Si diseñás por tu cuenta (sin producción ni stock), «Esperar» pasa a ser «Explorar»: podés empezar a diseñarlo ya y decidir la serie cuando la señal se confirme.
 - Fast fashion · Emergente | perfil: fast | acción: Entrar | por qué: Es el momento: tenés seis semanas de lead time y el high street todavía no lo tiene.
 - Fast fashion · En ascenso | perfil: fast | acción: Entrar | por qué: Todavía hay margen. Si salís en dos ciclos llegás antes que la competencia directa.
@@ -67,9 +68,9 @@ Si diseñás por tu cuenta (sin producción ni stock), «Esperar» pasa a ser «
 - Cargo | id: cargo | etapa: Pico | búsqueda: 88 % de su pico, momento +64 % | afuera 2022→2024: -8
 - Y2K | id: y2k | etapa: En ascenso | búsqueda: 95 % de su pico, momento +81 %
 - Blazer oversize | id: blazer | etapa: Pico | búsqueda: 84 % de su pico, momento +15 %
-- Corset | id: corset | etapa: sin etapa (no entra al K-means: Vogue no lo etiqueta) | afuera 2022→2024: -17
-- Rayas | id: rayas | etapa: sin etapa (no entra al K-means: Vogue no lo etiqueta) | afuera 2022→2024: +12
-- Gamuza | id: gamuza | etapa: sin etapa (no entra al K-means: Vogue no lo etiqueta) | afuera 2022→2024: +29
+- Corset | id: corset | etapa: Saturada, por la búsqueda (no entra al K-means: Vogue no lo etiqueta) | afuera 2022→2024: -17
+- Rayas | id: rayas | etapa: En ascenso, por la búsqueda (no entra al K-means: Vogue no lo etiqueta) | afuera 2022→2024: +12
+- Gamuza | id: gamuza | etapa: En ascenso, por la búsqueda (no entra al K-means: Vogue no lo etiqueta) | afuera 2022→2024: +29
 
 ## Qué sube y qué cae
 Búsqueda mundial, puntos ganados o perdidos de 2022 a 2024 frente a las otras búsquedas de moda (medido). Ya ordenado: el primero es el que más sube; el último, el que más cae.

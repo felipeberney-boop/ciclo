@@ -2822,6 +2822,11 @@ html body .app #v-radar #mcgrafs .mcw + .mcw:not(#w1):not(#w2):not(#w3):not(#w4)
 html body .app #v-radar #mcgrafs .mcwcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:0 0 4px!important}
 html body .app #v-radar #mcgrafs .mcwfu:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:4px 0 0}
 html body .app #v-radar .mcprin:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin-top:28px!important}
+
+/* ===== vuelta Y (30/11): los gráficos del proyecto, con el color de su señal ===== */
+html body .app #v-radar .mcwt.s-entrar:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--act-entrar)!important}
+html body .app #v-radar .mcwt.s-salir:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--act-salir)!important}
+html body .app #v-radar .mcwvacio .mcwc:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--tinta-2)!important}
 </style>
 
 <div class="app">
@@ -3621,13 +3626,13 @@ function mcReddit(o){if(!o.rk)return [];
     const a=s.i[2022-2004],b=s.i[2024-2004];return a==null||b==null?null:{k,q:t!==o.rk?`${q} («${t}»)`:q,d:b-a};}).filter(Boolean);}
 function mcFiltroTxt(n){return (mcCat==='todos'&&!mcQ.trim())?`los ${n} atributos`:`los ${n} atributos de este filtro`;}
 function mcFicha(o,s){
-  const fo=FOTO_ATR[o.id],d=terreno(o.id),et=mcEnKM(o)?etapaDe(o.n):null,rd=mcReddit(o);
+  const fo=FOTO_ATR[o.id],d=terreno(o.id),et=mcEnKM(o)?etapaDe(o.n):etapaBusqueda(o.id),rd=mcReddit(o);
   const b=document.createElement('button');b.type='button';b.className='mcf';b.setAttribute('aria-label',`${o.n}: ${s.palabra}. Ver su ciclo`);
   b.innerHTML=`<div class="mcfoto">${fo?`<img loading="lazy" decoding="async"${fotoPos(o.id)} src="${vogueFoto(fo.f,640)}" alt=""><span class="pcred">${fotoCred(fo)}</span>`:`<span class="mcsin">Sin foto de pasarela</span>`}</div>
     <div class="mccu"><div class="mctop"><h3>${o.n}</h3><span class="eti">${o.tipo}</span></div>
     <span class="sen ${s.cls}">${s.icono} ${s.palabra}</span>
     ${d!=null?`<div class="mcbar"${src('t')} aria-label="Búsqueda 2022→2024: ${mcPts(d)} puntos"><span class="mcbarl">Búsqueda 22→24</span><span class="mceje" aria-hidden="true"><i class="${d>=0?'mas':'menos'}" style="${d>=0?'left':'right'}:50%;width:${(Math.min(50,Math.abs(d))/50*50).toFixed(1)}%"></i></span><b>${mcPts(d)}</b></div>`:''}
-    <dl class="mcdat">${et&&et.n?`<dt>Etapa</dt><dd${src('k')}>${et.n}</dd>`:''}
+    <dl class="mcdat">${et&&et.n?`<dt>Etapa</dt><dd${src(et.busqueda?'t':'k')}>${et.n}${et.busqueda?' (búsqueda)':''}</dd>`:''}
       ${d!=null?'':'<dt>Búsqueda 2022→2024</dt><dd>sin dato</dd>'}
       ${rd.length?rd.map(r=>`<dt>Reddit, ${r.q}</dt><dd${src(r.k)}>${mcPts(r.d)} puntos</dd>`).join(''):`<dt>Reddit, ${publico==='todos'?'los dos foros':publico==='mujer'?'mujeres':'hombres'}</dt><dd class="mcno">no aparece</dd>`}</dl>
     <span class="mcver" aria-hidden="true">Ver la ficha →</span></div>`;
@@ -3660,6 +3665,12 @@ function mcTend(L){
    0–100, el mismo alto (mcWAlto), el mismo ancho (8 columnas, la leyenda en las 4 de la derecha), los mismos colores
    (MCW_COL) y la misma letra. Arriba, el título en etiqueta y una línea de conclusión; nada más. */
 const MCW_Y0=2010,MCW_Y1=2024,MCW_COL=['--s1','--s2','--s4','--s3','--s5'];
+/* vuelta Y: en «Para entrar» y «Para salir» las cinco líneas son tonos del color de su señal (más oscuro y más claro),
+   para que se vea que el gráfico y el grupo de tarjetas de abajo son lo mismo */
+function mcWCols(k){if(k==='v')return MCW_COL.map(c=>`var(${c})`);
+  const hex=(getComputedStyle(document.documentElement).getPropertyValue(k==='g'?'--act-entrar':'--act-salir').trim()||(k==='g'?'#2C6A3D':'#A5372A')).replace('#','');
+  const c=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)),mez=t=>'#'+c.map(v=>Math.round(t<0?v*(1+t):v+(255-v)*t).toString(16).padStart(2,'0')).join('');
+  return [0,-.4,.38,-.65,.6].map(mez);}
 let mcW=null,mcPar=null,mcParMio=false;
 const mcRecN=id=>(REC.find(o=>o.id===id)||{n:id}).n;
 const mcWAlto0=()=>innerWidth<600?220:260,mcWAlto=()=>mcWH;
@@ -3677,24 +3688,26 @@ function mcDueloConc(a,b){const A=GREL[a],B=GREL[b];let cy=null,arr=null;
    referencia, y 100 en su año más fuerte entre 2010 y 2024; terreno() = 2024 menos 2022, en esos puntos */
 function mcFuente(){return `<details class="mcfu mcwfu"><summary><span>Google Trends, todo el mundo, 2010–2024. Cada línea se compara con su mejor año, que vale 100: 50 = la mitad de lo que pesaba ese año. +50 = pasó de 50 en 2022 a 100 en 2024.</span> <span class="ifu" aria-label="Más sobre la fuente">i</span></summary>
   <div class="mcfud"><p>El peso es frente a las otras búsquedas de moda: no es una cantidad de búsquedas (Google no las da).</p><p>2025 queda afuera por el salto de medición de Google.</p><p>No compara un atributo con otro: cada uno tiene su propio 100.</p></div></details>`;}
-function mcWSVG(ids,W,H){const Lm=34,R=12,T=12,B=24,X=y=>Lm+(y-MCW_Y0)/(MCW_Y1-MCW_Y0)*(W-Lm-R),Y=q=>T+(1-Math.max(0,Math.min(100,q))/100)*(H-T-B);
+function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=34,R=12,T=12,B=24,X=y=>Lm+(y-MCW_Y0)/(MCW_Y1-MCW_Y0)*(W-Lm-R),Y=q=>T+(1-Math.max(0,Math.min(100,q))/100)*(H-T-B);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Búsqueda mundial ${MCW_Y0}–${MCW_Y1}: ${ids.map(mcRecN).join(', ')}">`;
   s+=`<rect x="${X(2022)}" y="${T}" width="${X(2024)-X(2022)}" height="${H-T-B}" fill="var(--bloque)" rx="4"/>`;
   [0,50,100].forEach(q=>s+=`<line x1="${Lm}" x2="${W-R}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--linea)" stroke-dasharray="${q?'3 4':'0'}"/><text x="${Lm-8}" y="${Y(q)+4}" text-anchor="end" fill="var(--tinta-2)">${q}</text>`);
   (W<420?[2010,2017,2024]:[2010,2014,2018,2022,2024]).forEach(y=>s+=`<text x="${X(y)}" y="${H-5}" text-anchor="${y===MCW_Y1?'end':y===MCW_Y0?'start':'middle'}" fill="var(--tinta-2)">${y}</text>`);
   ids.forEach((id,i)=>{const v=GREL[id],p=[];for(let y=MCW_Y0;y<=MCW_Y1;y++)if(v[y-2004]!=null)p.push([y,v[y-2004]]);if(!p.length)return;
-    const u=p[p.length-1],pts=p.map(([y,q])=>X(y).toFixed(1)+','+Y(q).toFixed(1)).join(' '),col=`var(${MCW_COL[i]})`;
+    const u=p[p.length-1],pts=p.map(([y,q])=>X(y).toFixed(1)+','+Y(q).toFixed(1)).join(' '),col=CL[i];
     s+=`<g class="mcwl" data-r="${id}" role="button" tabindex="0" aria-label="${mcRecN(id)}: ver su ficha"><polyline fill="none" stroke="transparent" stroke-width="14" points="${pts}"/><polyline class="mcwlv" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/><circle cx="${X(u[0])}" cy="${Y(u[1])}" r="4" fill="${col}"/></g>`;});
   return s+'</svg>';}
 /* la leyenda: un nombre por línea, con su color y sus puntos 2022→2024. En «Uno contra otro» los nombres son selectores */
-function mcWLeyenda(k,ids){return `<ul class="mcwley">${ids.map((id,i)=>{const d=terreno(id),v=d==null?'':`<b${src('t')}>${mcPts(d)}</b>`;
-    return k==='v'?`<li><button type="button" class="mcwi mcwsel" data-r="${id}" data-i="${i}" style="--c:var(${MCW_COL[i]})" aria-haspopup="listbox" aria-label="Cambiar ${mcRecN(id)}"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)} <span aria-hidden="true">⌄</span></span>${v}</button></li>`
-      :`<li><button type="button" class="mcwi" data-r="${id}" style="--c:var(${MCW_COL[i]})" aria-label="${mcRecN(id)}: ver su ficha"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)}</span>${v}</button></li>`;}).join('')}</ul>
+function mcWLeyenda(k,ids){const CL=mcWCols(k);return `<ul class="mcwley">${ids.map((id,i)=>{const d=terreno(id),v=d==null?'':`<b${src('t')}>${mcPts(d)}</b>`;
+    return k==='v'?`<li><button type="button" class="mcwi mcwsel" data-r="${id}" data-i="${i}" style="--c:${CL[i]}" aria-haspopup="listbox" aria-label="Cambiar ${mcRecN(id)}"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)} <span aria-hidden="true">⌄</span></span>${v}</button></li>`
+      :`<li><button type="button" class="mcwi" data-r="${id}" style="--c:${CL[i]}" aria-label="${mcRecN(id)}: ver su ficha"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)}</span>${v}</button></li>`;}).join('')}</ul>
   ${k==='v'?'<div class="mcwlista" hidden><input type="search" placeholder="Buscar entre los 65" aria-label="Buscar un atributo"><ul role="listbox"></ul></div>':''}`;}
 function mcWIds(k){return k==='g'?mcW.ga.slice(0,5).map(x=>x.o.id):k==='p'?mcW.pi.slice(0,5).map(x=>x.o.id):mcPar||[];}
-function mcWBloque(k,fuente){const ids=mcWIds(k);if(!ids.length)return '';
-  const t={g:'Gana terreno',v:'Uno contra otro',p:'Pierde terreno'}[k],c=k==='v'?mcDueloConc(ids[0],ids[1]):mcConclusion(k);
-  return `<figure class="mcw" data-k="${k}"><figcaption class="mcwcab"><p class="mcwt">${t}</p><p class="mcwc">${c}</p></figcaption>
+function mcWBloque(k,fuente){const ids=mcWIds(k);
+  const t={g:'▲ Para entrar',v:'Uno contra otro',p:'▼ Para salir'}[k],N=k==='g'?mcW.nE:mcW.nS,qu=k==='g'?'para entrar':'para salir';
+  if(!ids.length)return k==='v'?'':`<figure class="mcw mcwvacio" data-k="${k}"><figcaption class="mcwcab"><p class="mcwt ${k==='g'?'s-entrar':'s-salir'}">${t}</p><p class="mcwc">En este proyecto no hay nada ${qu}.</p></figcaption></figure>`;
+  const c=k==='v'?mcDueloConc(ids[0],ids[1]):ids.length<5?`${ids.length===N?(N===1?'La única':`Las ${N}`):`Las ${ids.length}`} de tus ${N} ${qu}`:`Las 5 que más ${k==='g'?'crecen':'caen'} de tus ${N} ${qu}`;
+  return `<figure class="mcw" data-k="${k}"><figcaption class="mcwcab"><p class="mcwt ${k==='g'?'s-entrar':k==='p'?'s-salir':''}">${t}</p><p class="mcwc">${c}</p></figcaption>
     <div class="mcwcuerpo"><div class="mcwgraf"></div><div class="mcwlado">${mcWLeyenda(k,ids)}</div></div>${fuente?mcFuente():''}</figure>`;}
 /* llena los tres lugares que deja mcTend() arriba de cada grupo; la fuente va debajo del primero */
 /* vuelta X (30/11): vuelve la propuesta original de Cristian. Gana arriba y Pierde abajo, compactos, entre el proyecto y
@@ -3711,7 +3724,7 @@ function mcWAjustar(){if(innerWidth<600)return;const t=$('#mcsec2'),v=$('#v-rada
   const s=sobra();if(s>0){const H=Math.max(150,mcWH-Math.ceil(s/2));if(H!==mcWH){mcWH=H;mcWDibujar();}}}
 /* el SVG se dibuja con el ancho real de su columna; al cambiar el ancho de la ventana se redibuja sólo el SVG */
 function mcWDibujar(forzar){const H=mcWAlto();$$('#v-radar .mcw').forEach(f=>{const g=f.querySelector('.mcwgraf'),W=Math.max(260,Math.round(g.clientWidth||600));
-    if(!forzar&&+g.dataset.w===W&&+g.dataset.h===H)return;g.dataset.w=W;g.dataset.h=H;g.innerHTML=mcWSVG(mcWIds(f.dataset.k),W,H);
+    if(!forzar&&+g.dataset.w===W&&+g.dataset.h===H)return;g.dataset.w=W;g.dataset.h=H;g.innerHTML=mcWSVG(mcWIds(f.dataset.k),W,H,f.dataset.k);
     g.querySelectorAll('.mcwl').forEach(l=>{const ir=()=>mcAbrir(l.dataset.r);l.addEventListener('click',ir);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir();}});
       l.addEventListener('mouseenter',()=>mcWFoco(l.dataset.r,f));l.addEventListener('mouseleave',()=>mcWFoco(null));l.addEventListener('focus',()=>mcWFoco(l.dataset.r,f));l.addEventListener('blur',()=>mcWFoco(null));});});}
 /* resaltar: la línea y su nombre se marcan, las otras líneas del mismo gráfico se apagan; la tarjeta también */
@@ -3743,9 +3756,11 @@ document.addEventListener('mouseover',e=>{if(mcTactil)return;const c=e.target.cl
 document.addEventListener('mouseout',e=>{if(mcTactil)return;const c=e.target.closest('#mctend .mcf');if(!c)return;const r=e.relatedTarget&&e.relatedTarget.closest?e.relatedTarget.closest('#mctend .mcf'):null;if(r!==c)mcFoco(null);});
 /* los datos de los tres gráficos: Gana / Pierde sobre los 65; el par por defecto de «Uno contra otro» = la primera tarjeta
    de Esperar contra la primera de Entrar de su misma categoría (si no hay, la primera de Entrar) */
+/* vuelta Y: los dos gráficos salen del proyecto. «Para entrar» = de las tarjetas Entrar de este proyecto, las que más
+   crecieron 2022→2024; «Para salir» = de las Salir, las que más cayeron. Cambian con el tipo de marca */
 function mcWDatos(L,por){
-  const con=L.map(o=>({o,d:terreno(o.id)})).filter(x=>x.d!=null);
-  mcW={con,ga:con.filter(x=>x.d>0.5).sort((a,b)=>b.d-a.d),pi:con.filter(x=>x.d<-0.5).sort((a,b)=>a.d-b.d)};
+  const con=L.map(o=>({o,d:terreno(o.id)})).filter(x=>x.d!=null),de=k=>(por[k]||[]).filter(x=>x.d!=null).map(x=>({o:x.o,d:x.d}));
+  mcW={con,ga:de('entrar').sort((a,b)=>b.d-a.d),pi:de('salir').sort((a,b)=>a.d-b.d),nE:(por.entrar||[]).length,nS:(por.salir||[]).length};
   if(!mcParMio){const e=(por.esperar||[]).filter(x=>GREL[x.o.id]),n=(por.entrar||[]).filter(x=>GREL[x.o.id]);
     mcPar=e.length&&n.length?[e[0].o.id,(n.find(x=>x.o.tipo===e[0].o.tipo)||n[0]).o.id]:null;}}
 /* la barra fina del proyecto, pegada debajo del menú: lo único sticky de Mis ciclos */
@@ -3758,13 +3773,13 @@ function mcBarraTop(){const b=$('#v-radar .mcproy'),m=$('.mast');if(b&&m)b.style
    predecir?»). Tres líneas fijas, a la vista: qué es la etapa, qué es lo punteado y qué es 100 */
 function comoSeLee(o){const enKM=mcEnKM(o);
   return `<div class="cslee"><p class="eti">Cómo se lee · CICLO no predice</p><div class="csgrid">
-    <div><b>La etapa</b><p>${enKM?'Un K-means agrupa los 17 atributos con pasarela y búsqueda. Dice dónde está, no adónde va.':'No entra al K-means (le falta pasarela o búsqueda): la señal sale de la búsqueda 2022→2024.'}</p></div>
+    <div><b>La etapa</b><p>${enKM?'Un K-means agrupa los 17 atributos con pasarela y búsqueda. Dice dónde está, no adónde va.':'No tiene pasarela, así que no entra al K-means: la etapa sale sólo de su búsqueda, y tu tipo de marca decide con la misma regla. Dice dónde está, no adónde va.'}</p></div>
     <div><b>Lo punteado</b><p>${recCapas(o)<3?'Con menos de tres capas no hay punteado. ':''}No es un pronóstico: es cuánto se movió la búsqueda en 224 casos parecidos.</p></div>
     <div><b>El 100</b><p>El año en que más apareció o se buscó en esa fuente. No compara un atributo con otro.</p></div>
   </div></div>`;}
 function abrirFichaProyecto(id){
   const o=REC.find(x=>x.id===id);if(!o)return;
-  const p=pyActivo(),s=mcSeñal(o),et=mcEnKM(o)?etapaDe(o.n):null,d=terreno(o.id),rd=mcReddit(o),P=PERFIL[cliente]||PERFIL.premium;
+  const p=pyActivo(),s=mcSeñal(o),et=mcEnKM(o)?etapaDe(o.n):etapaBusqueda(o.id),d=terreno(o.id),rd=mcReddit(o),P=PERFIL[cliente]||PERFIL.premium;
   const tid=Object.keys(DMAP).find(k=>DMAP[k]===id)||(T.some(t=>t.id===id)?id:null),t=tid?T.find(x=>x.id===tid):null;
   detSel=tid;const v=$('#v-detalle');recContexto='proyecto';
   const quien=mirando?'Sin proyecto: las señales son para una marca contemporary de ejemplo.':`Para ${p?'«'+pyEsc(p.nombre)+'» · ':''}${pyResumen({publico,vinculo,cliente})}`;
@@ -3774,7 +3789,7 @@ function abrirFichaProyecto(id){
     <div class="fpdec">
       <div class="fpsen"><span class="sen ${s.cls}">${s.icono} ${s.estado==='sin-dato'?'Sin señal':s.palabra}</span><p>${s.corto||s.porque}</p>${t?dzEnFicha(t):''}</div>
       <dl class="fpdat">
-        <div><dt>Etapa</dt><dd${et&&et.n?src('k'):''}>${et&&et.n?et.n:'Sin etapa: no entra al K-means'}</dd></div>
+        <div><dt>Etapa</dt><dd${et&&et.n?src(et.busqueda?'t':'k'):''}>${et&&et.n?et.n+(et.busqueda?', por la búsqueda':''):'Sin etapa: casi quieta en la búsqueda'}</dd></div>
         <div><dt>Búsqueda 2022→2024</dt><dd${d!=null?src('t'):''}>${d!=null?mcPts(d)+' puntos':'sin dato'}</dd></div>
         <div><dt>Reddit de tu público</dt><dd>${rd.length?rd.map(r=>`<span${src(r.k)}>${r.q}: ${mcPts(r.d)} puntos</span>`).join('<br>'):`sin el término en ${foro}`}</dd></div>
         <div><dt>Tu ventana</dt><dd${src('c')}>hasta ${P.hasta} · ±${Math.round(P.banda)} puntos</dd></div>
@@ -3796,10 +3811,10 @@ function abrirFichaProyecto(id){
 let fichaId=null;
 /* Explorar: los datos del atributo, sin señal ni ventana (no sabe para quién diseñás) */
 function pintarExplorarDatos(o){
-  const et=mcEnKM(o)?etapaDe(o.n):null,d=terreno(o.id),p=pyActivo();
+  const et=mcEnKM(o)?etapaDe(o.n):etapaBusqueda(o.id),d=terreno(o.id),p=pyActivo();
   const ter=d==null?'sin dato':d>5?`ganó terreno (${mcPts(d)})`:d<-5?`perdió terreno (${mcPts(d)})`:`estable (${mcPts(d)})`;
   $('#rdecide').innerHTML=`<dl class="fpdat expl">
-      <div><dt>Etapa</dt><dd${et&&et.n?src('k'):''}>${et&&et.n?et.n:'Sin etapa: no entra al K-means'}</dd></div>
+      <div><dt>Etapa</dt><dd${et&&et.n?src(et.busqueda?'t':'k'):''}>${et&&et.n?et.n+(et.busqueda?', por la búsqueda':''):'Sin etapa: casi quieta en la búsqueda'}</dd></div>
       <div><dt>Búsqueda mundial 2022→2024</dt><dd${d!=null?src('t'):''}>${ter}</dd></div></dl>
     <p class="fpnota">${p?`<a href="#radar" data-fp="${o.id}">Ver ${o.n.toLowerCase()} para «${pyEsc(p.nombre)}» →</a>`:`<a href="#crear" data-crear>Creá tu proyecto</a> para ver tu señal.`}</p>`;
   $('#rdecide [data-fp]')?.addEventListener('click',e=>{e.preventDefault();abrirFichaProyecto(e.currentTarget.dataset.fp);});
@@ -3929,6 +3944,20 @@ function señalPalabra(p,porque){const e=SEN_ACC[p];return e?señalDe(e,p,porque
 /* at: {grupo: atributo del K-means, rec: id con búsqueda (Recorridos), d: cambio ya calculado, cuota, unidad, fuente, interpretado}
    perfil: {cliente, vinculo}. Con etapa del K-means decide la regla de CICLO para tu perfil; si sólo hay serie, decide
    la tendencia; si no hay serie, sin-dato. */
+/* vuelta Y (30/11): la etapa por la búsqueda, para los 52 atributos que no entran al K-means (no tienen pasarela). Antes
+   decidían sólo por si subían o bajaban, igual para cualquier marca: el tipo de marca no cambiaba nada en 52 de 65. Ahora
+   se les da una etapa con su propia serie (GREL, sobre su mejor año 2010–2024) y decide la misma regla CONSEJO que en el
+   K-means:
+   - casi quieta (±3 de 2022 a 2024): sin etapa, Esperar, como antes;
+   - cae: Saturada;
+   - sube y en 2023–24 está en 85 o más de su mejor año: Pico;
+   - sube y ya tuvo un año de 85 o más en 2010–2017 que bajó a 50 o menos en 2015–2022: En retorno;
+   - sube y está debajo de 40: Emergente; si no, En ascenso. */
+const ETB_N=['Emergente','En ascenso','Pico','Saturada','En retorno'];
+function etapaBusqueda(id){const v=GREL[id],d=terreno(id);if(!v||d==null||Math.abs(d)<=3)return null;const niv=(v[2023-2004]+v[2024-2004])/200;let et;
+  if(d<-3)et=3;else if(niv>=.85)et=2;
+  else{const pre=Math.max(...v.slice(2010-2004,2018-2004).filter(x=>x!=null)),bajo=Math.min(...v.slice(2015-2004,2023-2004).filter(x=>x!=null));et=pre>=85&&bajo<=50?4:niv<.4?0:1;}
+  return {et,n:ETB_N[et],busqueda:true};}
 function señal(at,perfil){
   at=at||{};perfil=perfil||{cliente,vinculo};
   const et=at.grupo?etapaDe(at.grupo):null,d=at.d!=null?at.d:at.rec?terreno(at.rec):null;
@@ -3939,6 +3968,9 @@ function señal(at,perfil){
     let [a,por]=CONSEJO[perfil.cliente][et.et];if(perfil.vinculo==='propia'&&a==='Esperar'){a='Explorar';por=EXPLORAR;}
     return señalDe(SEN_ACC[a],a,`Etapa ${et.n.toLowerCase()} (K-means)${num?` · ${num}, ${fuente}`:''}. ${por}`,Object.assign(extra,{corto:por}));
   }
+  const eb=d!=null&&at.rec&&!at.interpretado&&at.umbral==null?etapaBusqueda(at.rec):null;
+  if(eb){let [a,por]=CONSEJO[perfil.cliente][eb.et];if(perfil.vinculo==='propia'&&a==='Esperar'){a='Explorar';por=EXPLORAR;}
+    return señalDe(SEN_ACC[a],a,`Etapa ${eb.n.toLowerCase()}, por la búsqueda (no tiene pasarela: no entra al K-means)${num?` · ${num}, ${fuente}`:''}. ${por}`,Object.assign(extra,{corto:por,etapa:eb.n,etapaB:true}));}
   if(d!=null){const e=d>umbral?'entrar':d<-umbral?'salir':'esperar';
     if(at.interpretado)return señalDe(e,SEN_TEND[e],`${num}, ${fuente}. Lo leyó CLIP: describe, no recomienda.`,Object.assign(extra,{cls:'tend t-'+e}));
     const a=e==='entrar'?'Entrar':e==='salir'?'Salir':perfil.vinculo==='propia'?'Explorar':'Esperar';

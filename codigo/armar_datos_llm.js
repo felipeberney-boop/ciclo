@@ -72,6 +72,11 @@ const pct = v => v == null ? 'sin dato' : Math.round(v * 100) + ' %';
 const sig = (v, u = '') => v == null ? 'sin dato' : (v > 0 ? '+' : '') + String(Math.round(v)) + u;
 const sigp = v => v == null ? 'sin dato' : (v > 0 ? '+' : '') + Math.round(v * 100) + ' %';
 const ANIO_BASE = 2024, Y0 = 2004;
+// vuelta Y (30/11): la misma etapa por la búsqueda que etapaBusqueda() en la app, para los atributos sin K-means
+const etapaB = id => { const v = GREL[id], d = terreno(id); if (!v || d == null || Math.abs(d) <= 3) return null; const niv = (v[2023 - Y0] + v[2024 - Y0]) / 200;
+  if (d < -3) return 'Saturada'; if (niv >= .85) return 'Pico';
+  const pre = Math.max(...v.slice(2010 - Y0, 2018 - Y0).filter(x => x != null)), bajo = Math.min(...v.slice(2015 - Y0, 2023 - Y0).filter(x => x != null));
+  return pre >= 85 && bajo <= 50 ? 'En retorno' : niv < .4 ? 'Emergente' : 'En ascenso'; };
 const terreno = id => { const v = GREL[id]; return v && v[2024 - Y0] != null && v[2022 - Y0] != null ? v[2024 - Y0] - v[2022 - Y0] : null; };
 function picoBusq(o) { // pico de volumen sin 2025, como en la app
   if (!o || !o.g) return null; let mi = -1, my = null;
@@ -116,6 +121,7 @@ for (const [k, p] of Object.entries(PERFIL))
   linea(`${p.n}`, `perfil: ${k}`, p.d, `lead time: ${p.prod}`, `ventana: la prenda tiene que leerse actual ${p.vent} año${p.vent > 1 ? 's' : ''}`,
     `decide hasta: ${p.hasta}`, `error medido a esa distancia: ±${Math.round(p.banda)} puntos`);
 L.push('\n## Qué conviene según etapa y perfil');
+L.push('Vale para los 13 atributos del K-means y, desde el 30/11, también para los que no tienen pasarela: su etapa sale sólo de la búsqueda (cae: Saturada; sube y está en 85 o más de su mejor año: Pico; sube y ya había picado y bajado: En retorno; sube debajo de 40: Emergente; si no, En ascenso). Si casi no se mueve (±3), no tiene etapa y es Esperar para cualquier marca.');
 L.push('Si diseñás por tu cuenta (sin producción ni stock), «Esperar» pasa a ser «Explorar»: podés empezar a diseñarlo ya y decidir la serie cuando la señal se confirme.');
 const ETN = ['Emergente', 'En ascenso', 'Pico', 'Saturada', 'En retorno'];
 for (const [k, fila] of Object.entries(CONSEJO))
@@ -128,7 +134,7 @@ for (const r of KM.rows) {
   linea(r.n, `id: ${KM_ID[r.n]}`, `etapa: ${ETAPA[r.n]}`, `búsqueda: ${pct(r.bn)} de su pico, momento ${sigp(r.bm)}`, d != null ? `afuera 2022→2024: ${sig(d)}` : null);
 }
 for (const o of REC.filter(o => !KM.rows.some(r => recDe(r.n) === o)))
-  linea(o.n, `id: ${o.id}`, 'etapa: sin etapa (no entra al K-means: Vogue no lo etiqueta)', `afuera 2022→2024: ${sig(terreno(o.id))}`);
+  linea(o.n, `id: ${o.id}`, etapaB(o.id) ? `etapa: ${etapaB(o.id)}, por la búsqueda (no entra al K-means: Vogue no lo etiqueta)` : 'etapa: sin etapa (casi quieta en la búsqueda: Esperar para cualquier marca)', `afuera 2022→2024: ${sig(terreno(o.id))}`);
 
 // ---------- qué sube y qué cae, ya ordenado (va siempre: el modelo no tiene que ordenar) ----------
 {

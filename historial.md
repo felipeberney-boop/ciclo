@@ -628,6 +628,12 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.2 · 30/11/2026 · Vuelta AC: fotos limpias y Preguntar que no se traba
+
+Las fotos ya no tienen el crédito escrito encima: queda en el título de la imagen. Preguntar tiene ejemplos que CICLO sí
+puede contestar, y si Groq no responde en 12 segundos, no tiene cupo o no hay red, contestan por escrito las reglas de
+CICLO, sin errores a la vista. Lo que CICLO no tiene lo dice y propone algo parecido.
+
 ## v2.1 · 30/11/2026 · Vuelta AB: hoy y récord
 
 Los porcentajes se dicen con palabras: «Hoy 86 % · récord en 2016» en vez de «58 % → 86 %», con el récord marcado en la

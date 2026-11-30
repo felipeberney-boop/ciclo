@@ -5328,3 +5328,46 @@ movió en Google entre 2022 y 2024»).
 
 Probado: demo 8 de 8 después de cada punto; «Mis tendencias» asoma en 1440×900 (píxel 863); sin errores. Capturas en
 `diseno/rediseno_2026-11-24/AB/`.
+
+## 2026-11-30 · Vuelta AC: fotos sin créditos encima y Preguntar a prueba de demo
+
+**1 · Créditos.** Ningún crédito escrito encima de una foto: salen `.pcred` (Diseñar, Mis tendencias, Explorar, El brief,
+«¿Lo viste venir?», el gancho de El brief, la ficha), `.bfcred` (el encargo de El brief) y, en Preguntar, el pie de los
+looks parecidos y de las fotos de la respuesta, con los degradés que estaban sólo para leerlos. `creditosAFoto()` pasa
+cada crédito al `title` (aparece al dejar el mouse) y al `alt` de su imagen; Acerca de → «De dónde es cada dato» dice que
+las fotos son de Vogue Runway y cómo ver la casa y la temporada. Diseñar no cambió en nada más.
+
+**2 · Preguntar.**
+- **Ejemplos nuevos** (salió «¿Cómo está Zara?», que no está en el Lyst Index): «¿Cómo está Prada?» (marca), «¿Cómo vienen
+  los jeans baggy?» (atributo), «¿Qué está en su récord ahora?» (comparación entre las 65), «¿Qué conviene dejar para
+  <tu sector>?» (proyecto), «¿Qué material le va a un jean baggy?» (la de la demo) y los tres looks de ejemplo (la foto).
+- **Las reglas contestan por escrito** (`ltReglas`): marca de Lyst, atributo (hoy y récord, señal, Reddit), comparación
+  de dos, récord, qué dejar o usar en tu proyecto, material para un corte (no hay cruce directo: lo dice y da los
+  materiales con señal Entrar para tu sector, con «Armarlo en Diseñar →») y lo que CICLO no tiene («No tengo datos de Zara
+  en el ranking de marcas. Sí tengo a Massimo Dutti y COS, del mismo grupo de precio: ¿te muestro alguna?», con los dos
+  como botones). «qué material le hago a un baggy» se entiende como «material para jeans baggy» (`ltAtrs` reconoce
+  «baggy», «jean baggy», «jeans baggy»). Lo que CICLO no tiene lo contestan sólo las reglas, sin gastar tokens.
+- **Nunca se traba:** la llamada a Groq tiene 12 s como máximo; si no llega, si da 429 o 503, o si no hay red, la burbuja
+  muestra la respuesta de reglas, sin mensaje técnico (antes, con 429 esperaba hasta 65 s dos veces con una cuenta
+  regresiva: eso era «se trabó»). Mientras espera dice «Pensando…» y el botón de mandar y las sugerencias no responden.
+  Con una foto, si Groq no contesta, la devolución de reglas.
+- **Probado** con `codigo/probar_preguntar.js` (nuevo): toca cada ejemplo y la foto, con y sin Groq, y falla si alguno
+  tarda más de 15 s o queda vacío.
+
+| Ejemplo | Sin Groq (reglas) | Con Groq (Netlify, 30/11 17:05) |
+|---|---|---|
+| ¿Cómo está Prada? | ✓ 0,0 s: «Prada está #6 con la fórmula nueva…» | ✓ 1,3 s, 5.572 tokens: «Prada está #5 al cierre del tramo 1 (Q4-25) y #6 en el tramo 2 (Q2-26).» |
+| ¿Cómo vienen los jeans baggy? | ✓ 0,0 s | ✓ 1,0 s, contestaron las reglas (Groq: 429, cupo del día agotado) |
+| ¿Qué está en su récord ahora? | ✓ 0,0 s | ✓ 0,5 s, reglas (429) |
+| ¿Qué conviene dejar para fast fashion? | ✓ 0,0 s | ✓ 0,5 s, reglas (429) |
+| ¿Qué material le va a un jean baggy? | ✓ 0,0 s | ✓ 0,8 s, reglas (429) |
+| La foto (Denim) | ✓ 0,1 s, CLIP + devolución de reglas | ✓ 1,4 s, CLIP + reglas (429) |
+
+  Con Groq sólo se pudo probar una pregunta escrita por el modelo: después el cupo diario se agotó. Las otras quedaron
+  probadas por el camino de respaldo, que es justo lo que pasa si mañana no hay cupo.
+
+**3 · El cupo de Groq.** El mensaje del 429 (30/11, 17:10): «tokens per day (TPD): Limit 200000, Used 199251». Es una
+ventana móvil de 24 h. La mayoría se gastó hoy en pruebas: `probar_demo.js` corrido desde `localhost` usaba la clave de
+Netlify (la función acepta ese origen) y se corrió unas 20 veces. Desde ahora la demo y los scripts de capturas bloquean
+`/api/preguntar` salvo `CON_GROQ=1`, y la función pasa los encabezados de cupo (`x-ratelimit-*`). Para las 9 del 01/12:
+pegar una clave nueva en Preguntar («usar mi clave»); sin eso, contestan las reglas. Está en el guion, «Antes de entrar».

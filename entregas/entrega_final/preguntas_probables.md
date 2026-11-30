@@ -120,3 +120,8 @@ En la pantalla, la (i) de cada dato muestra tres renglones. Si preguntan más, e
 | H&M · compras | H&M Personalized Fashion Recommendations (Kaggle): 31,8 M transacciones de 2018 a 2020; usamos las 30,6 M de adultos. El dataset no dice de qué país son las compras. | Compras por atributo y por mes, leídas del tipo y la descripción de cada artículo. | Qué compra el mercado masivo. Es contexto: no entra al modelo. |
 | Lyst · informes anuales | Los informes anuales de Lyst (Year in Fashion y similares), 19 señales cargadas a mano, cada una con su link. | El porcentaje que publica Lyst, tal cual, con el año y la fuente. | Un jurado externo que no vio nuestras cuentas. No entra al modelo. |
 | CLIP · lectura de imagen | CLIP ViT-B/32 (OpenAI), un modelo que relaciona fotos y textos, corriendo en tu navegador con 14.000 looks de Vogue de 2010 a 2023. | Compara la foto con textos de los 17 atributos y con los looks; los umbrales se calibraron contra las etiquetas de Vogue. | Qué atributos ve en una foto y looks parecidos. Es interpretación, no medición. |
+
+**¿Y si la IA no contesta?** (Preguntar)
+Contestan las reglas de CICLO, por escrito y con los mismos datos: si Groq tarda más de 12 segundos, no tiene cupo o no
+hay internet. El pie de la respuesta dice quién contestó. Lo que no tenemos (una marca fuera de Lyst, algo sin serie) lo
+decimos en una línea y proponemos algo parecido.

@@ -628,6 +628,14 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v1.94 · 29/11/2026 · Vuelta U: Mis ciclos como pidió la devolución, y la presentación del martes
+
+Mis ciclos cumple la sección D de la devolución. Cada gráfico tiene su conclusión escrita en una frase y calculada, y
+«Cómo se lee» queda abierto: qué es un punto, verificado contra cómo se arma la serie. «Cuándo picó cada uno» vuelve
+como línea de tiempo de verdad, con los años en el eje, los atributos de tu proyecto por señal y la ventana de tu
+sector. «Tu ventana» sale de la columna; el cono sigue en la ficha. Para la presentación del 01/12: un guion de 15
+minutos, las diez preguntas probables con su respuesta y el making of al día con la app de hoy.
+
 ## v1.93 · 29/11/2026 · Vuelta T: «Tu ventana» y un plan B sin red
 
 En la columna de Mis ciclos, «En foco» y «Tu proyecto en 65» dejan su lugar a «Tu ventana». Toma la búsqueda de la tarjeta

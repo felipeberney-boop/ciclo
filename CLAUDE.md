@@ -258,3 +258,16 @@ Requires `npm install playwright` / `pip install pillow`.
 - **NO publicar `app/fotos_offline/` en Netlify:** el deploy con `--dir app` la subiría. Antes de deployar, borrarla
   o moverla.
 
+## Vuelta U (29/11): Mis ciclos según la devolución D, y la presentación final
+
+- **Mis ciclos, la columna.** `mcConclusion` pone la frase sobre cada gráfico y `mcComoSeLee` llena `#mclee`, afuera de
+  `#mcgraf`, porque en el celular el carrusel es sticky. «Cuándo picó cada uno» (`mcTiempoDatos`, `mcTiempoSVG`,
+  `mcTiempoPintar`, `mcTiempoFoco`) se dibuja en `#mcfoco` en la compu y en `#mcpv` (la tercera pestaña) en el celular.
+- **Si la columna no entra:** Gana / Pierde bajan hasta 100 px y pasan a cuatro líneas. Si aun así no entra, la columna
+  pasa a `.mcalto`: alto automático y sticky con `top` negativo. Nunca hay scroll interno ni se esconde un bloque.
+- **Ya no existen** `mcEnFoco`, `mcAjustarLado`, `mcEspiar` ni `mcVentana*`.
+- **Presentación final:**
+  - el guion está en `entregas/entrega_final/guion_demo.md` y las preguntas probables en `preguntas_probables.md`;
+  - el making of está en `app/presentacion/`, con capturas de `codigo/capturar_making_of.js` (los `*_16-11` son los
+    «antes» de la devolución).
+

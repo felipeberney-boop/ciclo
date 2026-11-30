@@ -4823,3 +4823,32 @@ estando en la ficha).»
 Capturas en `diseno/rediseno_2026-11-24/U/`. Hay antes y después, en fast fashion y diseñador emergente, en 1280×800,
 1440×900 y 1920×1080 (con la página arriba, abajo y con hover) y en 393 (con la pestaña «En el tiempo»).
 `comparacion_fast_vs_autor.png` las pone una al lado de la otra. `probar_demo.js` da 8 de 8 en la compu y en el celular.
+
+## 2026-11-29 · Vuelta U, parte 2: la presentación del martes
+
+Pedido: «La presentación (app/presentacion/) y el guion (entregas/entrega_4/guion_demo.md) son del 16/11… describen las
+tres preguntas de entrada, "Cambiar perfil" y la clave de Groq pegada a mano, y nada de eso existe más.»
+
+- **`entregas/entrega_final/guion_demo.md`**: los 15 minutos con tiempos por bloque.
+  - Incluye «Antes de entrar» y la tabla «nos dijeron → lo que hicimos», sacada de `devolucion.md` y de las vueltas K a U.
+  - Sigue la demo pedida: home → Crear tu proyecto → Mis ciclos → la ficha → Explorar con «Cambiar» → Preguntar → El
+    brief. Después, los criterios 2, 3 y 4, el cierre y el plan B sin red.
+  - Antes de escribirlo verifiqué lo que afirma:
+    - la función `/api/preguntar` respondió `{"ok":true,"clave":true}`;
+    - el modelo es `openai/gpt-oss-120b` (con `gpt-oss-20b` de reserva);
+    - cada mensaje de Preguntar dice quién contestó;
+    - la tabla de fuentes del home dice cada cuánto se actualizaría.
+- **`app/presentacion/` (el making of), al día:**
+  - Capturas nuevas de la app de hoy con `codigo/capturar_making_of.js`: home, Crear tu proyecto, Mis ciclos, las
+    tarjetas, Diseñar (corte y material) y El brief.
+  - Las del 16/11 (la entrada de tres preguntas y Tendencias) quedan con fecha, como «antes».
+  - Hay una lámina nueva, «La devolución del 24/11», con citas textuales de `devolucion.md`.
+  - Ya no aparecen la clave pegada, «Más → El brief» ni las tres preguntas como presente.
+  - El logo de la barra va en Bodoni, la única Bodoni, como en la app.
+- **`entregas/entrega_final/preguntas_probables.md`**: diez preguntas con su respuesta en dos líneas. Al verificarlas
+  contra el código corregí tres cosas que iba a escribir de memoria:
+  - la silhouette vigente es 0,30 y no 0,32;
+  - en el pico, fast fashion entra y el lujo espera;
+  - el año de la ventana es por categoría, no por el plazo de producción: el diseñador emergente produce en 3 meses y
+    decide para 2030.
+- **El recorrido** (`entregas/entrega_4/recorrido/`, 33 capturas) se regeneró con la Mis ciclos nueva.

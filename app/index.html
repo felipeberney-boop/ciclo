@@ -4144,7 +4144,7 @@ function etapaBusqueda(id){const v=GREL[id],d=terreno(id);if(!v||d==null||Math.a
 function señal(at,perfil){
   at=at||{};perfil=perfil||{cliente,vinculo};
   const et=at.grupo?etapaDe(at.grupo):null,d=at.d!=null?at.d:at.rec?terreno(at.rec):null;
-  const unidad=at.unidad||'puntos',fuente=at.fuente||(at.rec?'búsqueda mundial 2022→2024, frente a las otras búsquedas de moda':''),umbral=at.umbral!=null?at.umbral:3;
+  const unidad=at.unidad||'puntos',fuente=at.fuente||(at.rec?'en Google, todo el mundo':''),umbral=at.umbral!=null?at.umbral:3;
   const num=d!=null?(at.rec&&at.d==null&&at.unidad==null&&mcFlecha(at.rec)?`${mcHoyTxt(mcHoyG(at.rec),true)}`:`${d>0?'+':''}${Math.abs(d)<10?d.toFixed(1).replace('.',','):Math.round(d)} ${unidad}`):'';
   const extra={d,cuota:at.cuota!=null?at.cuota:null,num,fuente,interpretado:!!at.interpretado,etapa:et&&et.n};
   if(et&&et.et!=null){
@@ -4157,7 +4157,7 @@ function señal(at,perfil){
   if(d!=null){const e=d>umbral?'entrar':d<-umbral?'salir':'esperar';
     if(at.interpretado)return señalDe(e,SEN_TEND[e],`${num}, ${fuente}. Lo leyó CLIP: describe, no recomienda.`,Object.assign(extra,{cls:'tend t-'+e}));
     const a=e==='entrar'?'Entrar':e==='salir'?'Salir':perfil.vinculo==='propia'?'Explorar':'Esperar';
-    return señalDe(e,a,`Sin etapa en el K-means: decide si gana o pierde terreno afuera (${SEN_TEND[e].toLowerCase()}). ${num}, ${fuente}.`,Object.assign(extra,{corto:`${SEN_TEND[e]} afuera: ${num} en la búsqueda, 2022→2024.`}));}
+    return señalDe(e,a,`${e==='entrar'?'Subió':e==='salir'?'Bajó':'Casi no se movió'} en Google entre 2022 y 2024: ${num}.`,Object.assign(extra,{corto:`${SEN_TEND[e]} en Google: ${num}.`}));}
   return señalDe('sin-dato',SIN_DATO,'No tenemos serie medida para esto: se puede explorar, pero CICLO no lo recomienda.',extra);
 }
 /* la tendencia, para lo que describe y no decide (El ciclo, «qué gana y qué pierde terreno»): tinta, nunca semáforo */

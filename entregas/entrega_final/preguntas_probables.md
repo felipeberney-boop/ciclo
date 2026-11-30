@@ -7,10 +7,9 @@ paréntesis, dónde mostrarlo en la app.
 El año en que más se buscó esa tendencia, entre 2010 y 2024. Todo se mide contra ese año: 50 % es la mitad de lo que se
 buscaba entonces.
 
-**1b · ¿Por qué una tendencia está en 86 % y no en 100 %?** (Mis ciclos → la línea de arriba: «Ej.: Gamuza, hoy 86 %: un poco menos que en 2016»)
-Porque 100 % es su récord, y su récord fue otro año. Gamuza picó en 2016; hoy (2024) se busca un poco menos que ese año:
-el 86 %. En la tabla se ve en dos columnas, HOY 86 % y RÉCORD 2016; en la línea, el punto vacío es el récord y el lleno,
-hoy.
+**1b · ¿Por qué una tendencia está en 86 % y no en 100 %?** (Mis ciclos → la tablita: ÚLTIMO DATO 86 %, RÉCORD 2016)
+Porque 100 % es su récord, y su récord fue otro año. Gamuza picó en 2016; en 2024, el último año medido, se buscaba un
+poco menos que ese año: el 86 %. En la línea, el punto vacío es el récord y el lleno, el último dato.
 
 **1c · ¿Por qué no hay cantidades de búsquedas?** (la (i) de arriba)
 Porque Google no las da: sólo dice cuánto se buscó algo comparado con otros momentos. Por eso hablamos en porcentaje de su
@@ -23,11 +22,11 @@ tendencia sube más que ellas, sube de verdad.
 **1e · ¿Por qué termina en 2024?** (la (i) de arriba)
 Porque en 2025 Google cambió la forma de medir: casi todas las palabras saltan a la vez (en 2026, 69 de 70 suben). No es
 moda, es la medición. 2024 es el último año que se puede comparar. Reddit sí llega a 2025: no tuvo ese salto, y por eso su
-«hoy» es 2025.
+«último dato» es 2025.
 
 **2 · ¿Por qué los gráficos cambian con el proyecto?** (Mis ciclos → el bloque «Tu proyecto»)
 Google no separa por público ni por tipo de marca: las curvas son las mismas para todos. Al lado de cada nombre sí
-cambia lo que depende de vos: el Reddit de tu público («hoy 70 %», mujeres u hombres), el catálogo de Zara si sos fast fashion, y
+cambia lo que depende de vos: el Reddit de tu público («Reddit 70 %», mujeres u hombres), el catálogo de Zara si sos fast fashion, y
 debajo del proyecto las marcas de tu sector con su puesto en Lyst. Lo que cambia es cuáles te
 convienen: «Para entrar» sale de tus tarjetas Entrar, y eso depende de la etapa de cada atributo cruzada con tu tipo de
 marca. Con fast fashion entran 15 y con high fashion 8: lo que está en su pico (Mocasines) entra para fast fashion y
@@ -126,3 +125,8 @@ En la pantalla, la (i) de cada dato muestra tres renglones. Si preguntan más, e
 Contestan las reglas de CICLO, por escrito y con los mismos datos: si Groq tarda más de 12 segundos, no tiene cupo o no
 hay internet. El pie de la respuesta dice quién contestó. Lo que no tenemos (una marca fuera de Lyst, algo sin serie) lo
 decimos en una línea y proponemos algo parecido.
+
+**¿Por qué los datos llegan a 2024 si estamos en 2026?** (Mis ciclos → «de 2010 a 2024»)
+Porque en 2025 Google cambió la forma de medir y casi todo salta a la vez: 2024 es el último año que se puede comparar.
+Por eso la app nunca dice «hoy»: dice «último dato» o el año. Reddit llega a 2025, la pasarela a 2025 y Lyst a mitad de
+2026, y cada una dice hasta cuándo. Con los datos de 2025 corregidos, CICLO se actualizaría solo.

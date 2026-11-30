@@ -363,3 +363,10 @@ Requires `npm install playwright` / `pip install pillow`.
   `.mcwrk` puesto, nombre, `.mcwh` hoy, `.mcwr` año del récord; `.mcwxd` Reddit/Zara sólo si existe). Sin conclusiones
   en frase. Colores por puesto `MCW_RANK` (azul, naranja, verde, rosa, violeta); la 1 más gruesa; `.mcwnum` es el número
   al final de cada línea. `mcEjemplo()` arma el ejemplo de la línea de arriba. El bloque no debe pasar de 52 palabras.
+
+## Vuelta AE (30/11): «hoy» no es hoy
+
+- Estamos en 2026 y los datos terminan antes (Google 2024, Reddit y pasarela 2025, Lyst Q2-26). Ningún texto que venga
+  de un dato dice «hoy», «ahora», «actual» ni «en este momento»: «último dato» o el año. `mcHoyTxt` dice «último dato
+  86 % · récord 2016» (corto) o «Último dato (2024): 86 % · récord en 2016». La tablita dice ÚLTIMO DATO · RÉCORD.
+- El asistente usa `prompts/prompt_asistente_v10.md` (copiado en `AS_INSTR`), con esa regla.

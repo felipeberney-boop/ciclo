@@ -99,6 +99,7 @@ CICLO es una app para quien diseña ropa. Ubica **atributos** de moda —un colo
 Este documento se genera solo a partir de la app (codigo/armar_datos_llm.js). Última versión: ${new Date().toISOString().slice(0, 10)}.
 
 ## Cómo leer los números
+- Estamos en 2026: el último año medido de cada fuente NO es hoy. Google llega a 2024, Reddit a 2025, la pasarela a 2025 y Lyst a Q2-26. Decí el año o «último dato», nunca «hoy» ni «ahora».
 - Pasarela | fuente: Vogue Runway, 1,28 millones de looks, 2010–2023 | medido | nivel: dónde está 2022–23 contra su propio máximo (100 % = en su pico) | momento: 2021–23 contra 2018–20
 - Búsqueda | fuente: Google Trends mundo, dividido por el promedio de 35 términos de moda de cada año | medido | va hasta 2024: en 2025 Google cambió cómo mide y casi todo salta a la vez, 2026 se excluye | nivel: 2023–24 contra su máximo | momento: 2023–24 contra 2020–21
 - Peso afuera 2022→2024 | fuente: Google Trends mundo, cada año dividido por la mediana de 16 búsquedas de moda | medido | cuántos puntos gana o pierde frente a las otras búsquedas; corrige el salto de 2025

@@ -5393,3 +5393,45 @@ mitad que ese año».
   llegar se acortó el ejemplo (el pedido decía «Gamuza hoy está en 86 %: se busca un poco menos que en 2016, su récord»),
   los encabezados van una sola vez, el subtítulo no repite «para entrar» (ya lo dice el título) y Reddit dice «Reddit
   70 %» cuando el proyecto tiene un solo público (el chip ya dice «Mujer»; sin género sigue «Reddit mujeres / hombres»).
+
+## 2026-11-30 · Vuelta AE: «hoy» no es hoy
+
+Lo había marcado Cristian: estamos en 2026 y los datos de búsqueda terminan en 2024 (Reddit en 2025, la pasarela en 2025,
+Lyst en Q2-26). Nada que venga de los datos dice «hoy», «ahora», «actual» ni «en este momento»: dice «último dato» o el
+año de su fuente.
+- **Mis ciclos:** sale el ejemplo de Gamuza; la línea de arriba queda «Cuánto se buscó cada tendencia en Google, en todo
+  el mundo, de 2010 a 2024. 100 % = su año récord.». La tablita dice ÚLTIMO DATO y RÉCORD (la columna se ensanchó para
+  que entre en un renglón). El punto lleno se llama «Último dato, 2024».
+- **En toda la app** se revisaron los textos visibles y los que arma el JS (283 apariciones de las palabras, la mayoría
+  nombres de variables o claves internas). Quedaron los «ahora» que no hablan de datos: «Tu look, hasta ahora», «abierto
+  ahora», «0 tokens hasta ahora» y los consejos de acción («Producir ahora es competir por precio», «podés empezar a
+  diseñarlo ahora»).
+- **Groq:** `prompts/prompt_asistente_v10.md` (v9 + la regla: estamos en 2026, lo último medido no es el presente, nunca
+  «hoy» para un dato), copiado en `AS_INSTR`; el ejemplo «¿Qué material está de moda ahora?» contesta «Hasta 2024, A era
+  la que más subía.». `app/llm/ciclo_datos.md` también lo dice arriba.
+
+| Dónde | Decía | Quedó |
+|---|---|---|
+| Mis ciclos, línea de arriba | «Ej.: Gamuza, hoy 86 %: un poco menos que en 2016.» | sale (queda sólo «… 100 % = su año récord.») |
+| Mis ciclos, encabezado de la tablita | HOY | ÚLTIMO DATO |
+| Mis ciclos, cada fila (lector de pantalla) | «Jeans baggy: hoy 100 %, récord 2024» | «último dato (2024) 100 %, récord 2024» |
+| Mis ciclos, el punto lleno del gráfico | sin título (se leía como «hoy») | «Último dato, 2024: 86 %» |
+| Tarjetas, ficha, Explorar y el porqué de la señal | «hoy 86 % · récord 2016», «Hoy 100 % · récord: hoy» | «último dato 86 % · récord 2016» (tarjetas); «Último dato (2024): 86 % · récord en 2016» (ficha y Explorar); el récord siempre con su año |
+| Preguntar, pregunta de ejemplo | «¿Qué está en su récord ahora?» | «¿Qué llegó a su récord en 2024?» |
+| Preguntar (reglas), material para un corte | «los materiales que hoy conviene usar» | «los materiales que conviene usar» |
+| Preguntar (reglas), récord | «3 de las 65 están hoy en su récord» | «3 de las 65 llegaron a su récord en 2024, el último año medido» |
+| Preguntar (reglas), un atributo | «y hoy está en 86 %», «y hoy bajó a…» | «y en 2024 estaba en 86 %», «y en 2024 bajó a…» |
+| Preguntar (reglas), Reddit | «En Reddit de mujeres, hoy 100 %» | «En Reddit de mujeres, en 2025: 100 %» |
+| Preguntar, ejemplo de conversación | «¿Qué está subiendo más ahora?» … «(+50 puntos)» | «¿Qué creció más hasta 2024?» … «(de 50 % a 100 % de su récord)» |
+| Preguntar, una marca (Lyst) | «Hoy #6 · Q2-26» | «Último dato #6 · Q2-26» |
+| Texto de Cargo (ficha y Explorar) | «Dos años de retraso, y hoy en bajada.» | «…y en 2024 en bajada.» |
+| Explorar, la frase de cada tarjeta | «picó en 2015, cayó, y hoy vuelve a subir» | «…y en 2024 volvía a subir» |
+| Explorar, la frase de cada tarjeta | «hoy está quieto, lejos de ese pico» | «en 2024 estaba quieto, lejos de ese pico» |
+| Explorar, «último pico · desde entonces» | «ahora» | «en 2024» |
+| Acerca de, el modelo | «términos que hoy casi no se buscan» | «…que en 2024 casi no se buscaban» |
+| El modelo (K-means), qué mide cada columna | «Nivel: dónde está hoy contra su propio máximo» | «…dónde estaba en el último dato (2023–24)…» |
+| Texto de Jeans rectos (Zara, feb-2024) | «hoy funciona como producto de fondo» | «en 2024 funcionaba…» |
+| Acerca de, detalle de la fuente Google | «Qué gana y qué pierde terreno hoy» | «Qué ganó y qué perdió terreno de 2022 a 2024» |
+| Acerca de, la hipótesis | «en qué etapa está cada atributo hoy» | «…estaba… en el último dato medido (2024)» |
+| Lo que se le manda a Groq (AS_INSTR, prompt v10) | sin regla sobre «hoy» | regla nueva: estamos en 2026, lo último medido no es el presente, nunca «hoy/ahora/actual» para un dato |
+| Prompt, el ejemplo | «A, la que más sube.» | «Hasta 2024, A era la que más subía.» |

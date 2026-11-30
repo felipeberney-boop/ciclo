@@ -87,7 +87,8 @@ las marcas del sector («como Zara, H&M, Shein»).
   mundo, de 2010 a 2024. 100 % es el año en que más se buscó; 50 %, la mitad.» Tocar el (i): Google no dice cuánta gente
   buscó, y lo medimos entre 16 palabras de moda para que no cuente que cada año se usa más Google.
 - **«▲ Para entrar»**: > «De mis 15 para entrar, las 5 que más crecen.» Pasar el mouse por Gamuza: sólo se resalta su
-  línea. > «Hoy está en 86 % y su récord fue en 2016: es el punto vacío de la línea. En Reddit de mujeres está en 70 %,
+  línea. > «Su último dato, 2024, es 86 %, y su récord fue en 2016: es el punto vacío de la línea. No es hoy: los datos de
+  Google llegan a 2024. En Reddit de mujeres está en 70 %,
   y en el catálogo de Zara de febrero de 2024 había 20 prendas.» **«▼ Para salir»**, lo mismo con las que caen.
 - **Si da el tiempo:** tocar «Editar», pasar a Hombre · High fashion y volver. > «Para entrar baja de 15 a 8: Mocasines,
   que está en su pico, sale para el lujo porque llegaría tarde. El Reddit pasa a ser el de hombres, desaparece Zara y

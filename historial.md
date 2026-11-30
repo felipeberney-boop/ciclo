@@ -628,6 +628,11 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.4 · 30/11/2026 · Vuelta AE: los datos son de 2024, no de hoy
+
+Nada que venga de los datos dice «hoy» ni «ahora»: la tablita de Mis ciclos dice ÚLTIMO DATO, las tarjetas «último dato
+86 % · récord 2016» y las reglas de Preguntar nombran el año. El asistente de Groq tiene la misma regla (prompt v10).
+
 ## v2.3 · 30/11/2026 · Vuelta AD: los gráficos se leen solos
 
 La leyenda de Mis ciclos pasa a ser una tablita con puesto, nombre, % de hoy y año del récord, y el orden se ve en el

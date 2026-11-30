@@ -50,7 +50,7 @@ Bajar una vez: «Cómo funciona» y la tabla de fuentes, con su período y cada 
 | Exceso de información sin recorrido claro | Cada pantalla tiene una misión: el home cuenta qué es, **Mis ciclos** es tu proyecto, **Explorar** es el mundo, la **ficha** es un atributo |
 | El home tiene que narrar de dónde sale la información, qué período cubre y qué se obtiene | Home sin preguntas: una foto de pasarela, «Qué diseñar. Y cuándo.», cómo funciona y la tabla de fuentes con su período |
 | Las tres preguntas sin contexto no arman expectativas | «Crear tu proyecto» en una sola pantalla, al final del home, con una línea que dice qué cambia cada respuesta. «Sólo estoy mirando» entra sin proyecto |
-| «Un gráfico por vez, con un texto con su conclusión. ¿Qué unidad tiene el eje vertical?» | Mis ciclos: Gana / Pierde terreno y «Uno contra otro», cada uno con una conclusión de una línea calculada, y una sola línea de fuente que dice qué es un punto, con su (i) |
+| «Un gráfico por vez, con un texto con su conclusión. ¿Qué unidad tiene el eje vertical?» | Mis ciclos: Gana terreno arriba y Pierde terreno abajo, cada uno con una conclusión de una línea calculada, y una sola línea de fuente que dice qué es un punto, con su (i) |
 | Ordenar las tarjetas por entrar / esperar / salir | Mis tendencias agrupa por señal, con dos filas por grupo y «Ver los n» |
 | ¿Qué algoritmo usan para predecir? | La ficha dice «CICLO no predice»: qué es la etapa (K-means), qué es lo punteado (el cono de la historia) y qué es 100 |
 | Todo filtrado por el proyecto; lo que no se pueda, decirlo | Reddit sí se filtra por público. Google y Vogue no traen género, y la ficha lo dice |
@@ -59,9 +59,9 @@ Bajar una vez: «Cómo funciona» y la tabla de fuentes, con su período y cada 
 | Explorar sin el filtro del proyecto | «Explorar las tendencias del mundo», con el nombre del recorrido como selector y «Cambiar» |
 | El brief centrado, sin temporadas que los datos no cubren | Veredicto centrado, encargos hasta 2024, y un segundo modo: «¿Lo viste venir?» |
 | Sacar el texto de relleno | Releída cada línea: la lista de lo que salió está en `decisiones.md` (vuelta S) |
-| Iván, 30/11: «unificar el criterio» de los gráficos y ponerlos «junto a sus secciones» | Mis ciclos sin columna: cada grupo lleva su gráfico arriba, los tres con el mismo formato (un gráfico de líneas, 2010–2024, el mismo alto y ancho, título y una conclusión). El resto de la app, a confirmar con Iván |
+| Iván, 30/11: «unificar el criterio» de los gráficos y ponerlos «junto a sus secciones» | Mis ciclos: Gana terreno arriba y Pierde terreno abajo, con el mismo formato (líneas, 2010–2024, el mismo alto y ancho, título y una conclusión). El resto de la app, a confirmar con Iván |
 
-El detalle, pedido por pedido, está en `decisiones.md`, de la vuelta K a la W.
+El detalle, pedido por pedido, está en `decisiones.md`, de la vuelta K a la X.
 
 ## 2:30 · La demo en vivo · 7:00
 
@@ -72,17 +72,14 @@ Nombre «Verano 27», un email, Mujer → Para una marca → Fast fashion → «
 
 **2 · Mis ciclos** (1:45). Arriba, pegada debajo del menú, la barra del proyecto: «Verano 27 · Mujer · Para una marca ·
 Fast fashion». Se queda a la vista mientras bajás.
-> «Cada grupo tiene su gráfico arriba, y los tres tienen el mismo formato: es lo que nos pidió Iván.»
-- **Entrar → «Gana terreno»**: leer la conclusión. > «Jeans baggy duplicó su peso en dos años.» Pasar el mouse por una
+- **«Gana terreno»** y justo abajo **«Pierde terreno»**: leer las dos conclusiones. > «Jeans baggy duplicó su peso en dos
+  años. Blusa bajó 31 puntos.» > «Los dos tienen el mismo formato: es lo que nos pidió Iván.» Pasar el mouse por una
   tarjeta: su línea se resalta.
-- **La línea de fuente, debajo de ese gráfico** (es lo primero que van a preguntar): > «Google Trends, todo el mundo,
+- **La línea de fuente, debajo de Pierde terreno** (es lo primero que van a preguntar): > «Google Trends, todo el mundo,
   2010 a 2024. Cada línea se compara con su mejor año, que vale 100: 50 es la mitad de lo que pesaba ese año. +50 es
   que pasó de 50 en 2022 a 100 en 2024.» Tocar el (i): el peso es frente a las otras búsquedas de moda, 2025 queda
   afuera y no compara atributos entre sí.
-- **Bajar a Esperar → «Uno contra otro»**: > «La primera de Esperar contra la primera de Entrar de su misma categoría:
-  Tweed contra Gamuza. Cada curva está sobre su propio máximo: dice quién está en su momento, no quién se busca más.»
-  Tocar un nombre, buscar otro atributo (por ejemplo «satén») y mostrar que la conclusión cambia.
-- **Salir → «Pierde terreno»**: el mismo gráfico, al revés. > «Blusa bajó 31 puntos en dos años.»
+- **Bajar a Mis tendencias**: las tarjetas por señal, Entrar / Esperar / Salir.
 - Si preguntan por qué ganan 29 y entran 24, está en `preguntas_probables.md` (la 2).
 
 **3 · La ficha de un atributo** (1:00). Tocar «Ver la ficha →» en Jeans baggy.
@@ -147,7 +144,7 @@ Láminas 03 a 06 del making of.
   tela de remera.
 - **04 · «Muy IA»** (27/10): la referencia de Apple, tomada como sistema y no como marca.
 - **05 · La devolución del 24/11**: el home sin preguntas y Mis ciclos con un gráfico por vez y su conclusión. Y la de
-  Iván del 30/11: un solo formato de gráfico, cada uno arriba de su grupo.
+  Iván del 30/11: un solo formato de gráfico (Gana arriba, Pierde abajo).
 - **06 · Cómo quedó**: una app, no una entrega.
 - **Lo que se decidió fuera de Figma:** los estados de lo que se toca, el celular a 393 px (cada gráfico de Mis ciclos a todo el ancho, con la leyenda abajo),
   la carga del modelo de imágenes, los errores (Groq sin respuesta, el límite del plan, una foto que CLIP no reconoce,

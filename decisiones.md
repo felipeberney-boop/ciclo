@@ -5092,3 +5092,30 @@ decidir.
 **Además, si se quiere llevar el formato de Mis ciclos al resto** (no lo pidió Iván con estas palabras): los gráficos de
 línea tienen formatos distintos. La ficha y Explorar arrancan en el primer año con dos capas y llegan a 2030 con el cono; Preguntar va de 2010 a 2024 en la
 escala de lo que muestra, no en 0–100; Acerca de va de 2010 a 2025; Mis ciclos, de 2010 a 2024 en 0–100.
+
+## 2026-11-30 · Vuelta X: Mis ciclos vuelve a la propuesta original de Cristian
+
+Pedido: «Mis ciclos, versión final y simple (lo que pidió Cristian al principio)». Se vuelve a lo que Cristian marcó
+en la devolución del 24/11: Gana terreno arriba y Pierde terreno abajo, un gráfico debajo del otro, compactos, antes de
+las tarjetas.
+
+- **De arriba hacia abajo, a todo el ancho:** «Mis ciclos» y la línea del proyecto (la barra sticky debajo del menú
+  queda); «Gana terreno»; justo abajo, «Pierde terreno»; una sola línea de fuente con su (i) (el mismo texto,
+  verificado en la vuelta W); «Mis tendencias» con Entrar / Esperar / Salir y sus tarjetas, como estaban.
+- **Salen de Mis ciclos:** los gráficos arriba de cada grupo (los grupos vuelven a ser título + tarjetas) y «Uno contra
+  otro». Su código queda (`mcWBloque('v')`, `mcDueloConc`, `mcDueloEventos`), pero no se muestra acá.
+- **El formato de la vuelta W se mantiene** en los dos gráficos: el mismo renderer (`mcWBloque`, `mcWSVG`), eje
+  2010–2024, 8 columnas con la leyenda en las otras 4, título en etiqueta y una conclusión. Poco aire entre los dos
+  (10 px).
+- **Que «Mis tendencias» asome en la primera pantalla** (`mcWAjustar`): en la compu, si el título no entra arriba del
+  borde inferior, los dos gráficos se achican juntos (de 260 px, mínimo 150). Nunca se saca nada. Medido: en 1440×900
+  los gráficos quedan en 224 px y «Mis tendencias» empieza en el píxel 852; en 1920×1080, a 260 px y en el 924; en
+  1280×800, a 174 px y en el 752.
+- **Celular:** lo mismo apilado (Gana, Pierde, fuente, Mis tendencias), cada gráfico de 220 px con la leyenda abajo,
+  sin carrusel ni pestañas.
+- **Lo que funcionaba, igual:** pasar por una línea o un nombre la resalta y un click abre la ficha. Pasar por una
+  tarjeta resalta su línea si está en cualquiera de los dos gráficos (`mcWDeTarjeta`).
+- **Probado:** demo 8 de 8 (el paso 2 ahora espera `#mcgrafs .mcw svg`), hover de tarjeta, de línea y de nombre, click
+  en línea y en nombre, el (i), sin errores. Capturas en `diseno/rediseno_2026-11-24/X/` (los «antes» son los
+  «después» de la vuelta W).
+- **La lista del punto 2 de la vuelta W sigue en espera** de la respuesta de Iván.

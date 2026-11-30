@@ -302,3 +302,12 @@ Requires `npm install playwright` / `pip install pillow`.
 - **El resto de la app, en espera** de Iván: la lista (ficha con `capaFranjas`, «La curva que importa», el recorrido al
   final de Explorar) está en `decisiones.md`, vuelta W, punto 2. No lo toques sin su respuesta.
 
+## Vuelta X (30/11): Gana arriba, Pierde abajo (la propuesta original de Cristian)
+
+- **Mis ciclos, de arriba hacia abajo:** H1, `.mcproy` (sticky), `#mcgrafs` («Gana terreno» y «Pierde terreno», con la
+  fuente debajo de Pierde) y Mis tendencias. Los grupos son sólo título + tarjetas: no hay `.mcwslot`.
+- `mcWPintar()` llena `#mcgrafs` con `mcWBloque('g')` + `mcWBloque('p',true)`. «Uno contra otro» (`mcWBloque('v')`)
+  queda en el código y no se muestra.
+- `mcWAjustar()`: en la compu, si «Mis tendencias» no asoma en la primera pantalla, los dos gráficos se achican juntos
+  (`mcWH`, de 260 a 150 px). En el celular, 220 px.
+- Una tarjeta resalta su línea si está en cualquiera de los dos gráficos (`mcWDeTarjeta(id)`).

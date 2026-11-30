@@ -2814,6 +2814,14 @@ html body .app #v-radar .mcwfu .mcfud:not(#w1):not(#w2):not(#w3):not(#w4):not(#w
 html body .app #v-radar .mcproy:has(.pysin):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){position:static;border-bottom:0} /* sin proyecto, el aviso no se pega */
 @media (min-width:1000px){html body .app #v-radar .mcprin .mcgrid:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media (max-width:599px){html body .app #v-radar .mcwley:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:grid;grid-template-columns:1fr 1fr;gap:0 8px} html body .app #v-radar .mcwi:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:14px;padding:5px 4px;gap:8px} html body .app #v-radar .mcproy .perfilrad:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:14px!important}}
+
+/* ===== vuelta X (30/11): Gana arriba, Pierde abajo, compactos, antes de Mis tendencias ===== */
+html body .app #v-radar #mcgrafs:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:14px 0 0}
+html body .app #v-radar #mcgrafs .mcw:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:0 0 10px}
+html body .app #v-radar #mcgrafs .mcw + .mcw:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin-top:0}
+html body .app #v-radar #mcgrafs .mcwcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:0 0 4px!important}
+html body .app #v-radar #mcgrafs .mcwfu:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:4px 0 0}
+html body .app #v-radar .mcprin:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin-top:28px!important}
 </style>
 
 <div class="app">
@@ -2940,6 +2948,7 @@ html body .app #v-radar .mcproy:has(.pysin):not(#w1):not(#w2):not(#w3):not(#w4):
         </div>
       </div>
       <div class="mcproy"><p class="perfilrad" id="perfilrad"></p></div>
+      <section class="mcgrafs" id="mcgrafs" aria-label="Qué gana y qué pierde terreno"></section>
       <section class="mcsec mcprin" aria-labelledby="mcsec2">
         <h2 class="mcsech" id="mcsec2">Mis tendencias</h2>
         <div id="mctend"></div>
@@ -3632,9 +3641,8 @@ function mcTend(L){
   const esp=vinculo==='propia'?'Explorar':'Esperar';
   const G=[['entrar','▲ Entrar','Conviene usarlos ahora.'],['esperar','■ '+esp,vinculo==='propia'?'Probalos sin comprometer stock.':'Todavía no, o ya no con tu plazo: vigilalos.'],['salir','▼ Salir','Para tu tipo de marca, ya pasó su momento.'],['sin-dato','○ Sin señal','No hay dato suficiente para decidir.']];
   const por={};L.forEach(o=>{const s=mcSeñal(o);(por[s.estado]=por[s.estado]||[]).push({o,s,d:terreno(o.id)});});
-  const SLOT={entrar:'g',esperar:'v',salir:'p'}; // vuelta W: el gráfico de cada grupo va arriba de sus tarjetas
   C.innerHTML=`${L.length?'':'<p class="mcvacio">Nada para mostrar.</p>'}
-    ${G.filter(([k])=>por[k]&&por[k].length).map(([k,t,q])=>`<section class="mcgr" id="mcgr-${k}" data-k="${k}"><div class="mcgrcab"><h3 class="${SEN[k].cls}">${t} <span>${por[k].length}</span></h3></div>${SLOT[k]?`<div class="mcwslot" data-k="${SLOT[k]}"></div>`:''}<div class="mcgrid" data-k="${k}"></div></section>`).join('')}`;
+    ${G.filter(([k])=>por[k]&&por[k].length).map(([k,t,q])=>`<section class="mcgr" id="mcgr-${k}" data-k="${k}"><div class="mcgrcab"><h3 class="${SEN[k].cls}">${t} <span>${por[k].length}</span></h3></div><div class="mcgrid" data-k="${k}"></div></section>`).join('')}`;
   G.forEach(([k])=>{const g=C.querySelector(`.mcgrid[data-k="${k}"]`);if(!g)return;
     por[k].sort((a,b)=>(!FOTO_ATR[a.o.id])-(!FOTO_ATR[b.o.id])||(k==='salir'?(a.d??0)-(b.d??0):(b.d??-1e9)-(a.d??-1e9))).forEach(x=>g.appendChild(mcFicha(x.o,x.s)));
     /* vuelta N: dos filas por grupo y «Ver los n»; así Esperar y Salir se ven sin bajar 65 tarjetas */
@@ -3654,7 +3662,7 @@ function mcTend(L){
 const MCW_Y0=2010,MCW_Y1=2024,MCW_COL=['--s1','--s2','--s4','--s3','--s5'];
 let mcW=null,mcPar=null,mcParMio=false;
 const mcRecN=id=>(REC.find(o=>o.id===id)||{n:id}).n;
-const mcWAlto=()=>innerWidth<600?220:260;
+const mcWAlto0=()=>innerWidth<600?220:260,mcWAlto=()=>mcWH;
 /* la conclusión de Gana / Pierde, en una línea calculada con GREL (2022 y 2024 sobre su propio máximo) */
 function mcConclusion(k){const x=(k==='g'?mcW.ga:mcW.pi)[0];if(!x)return '';const v=GREL[x.o.id],a=v[2022-2004],b=v[2024-2004],r=a>0?b/a:0,d=Math.round(Math.abs(x.d));
   return k==='g'?(r>=2.85?`${x.o.n} triplicó su peso en dos años`:r>=1.9?`${x.o.n} duplicó su peso en dos años`:`${x.o.n} subió ${d} puntos en dos años`)
@@ -3689,24 +3697,34 @@ function mcWBloque(k,fuente){const ids=mcWIds(k);if(!ids.length)return '';
   return `<figure class="mcw" data-k="${k}"><figcaption class="mcwcab"><p class="mcwt">${t}</p><p class="mcwc">${c}</p></figcaption>
     <div class="mcwcuerpo"><div class="mcwgraf"></div><div class="mcwlado">${mcWLeyenda(k,ids)}</div></div>${fuente?mcFuente():''}</figure>`;}
 /* llena los tres lugares que deja mcTend() arriba de cada grupo; la fuente va debajo del primero */
-function mcWPintar(){const L=$$('#mctend .mcwslot');if(!L.length||!mcW)return;let f=true;
-  L.forEach(sl=>{const h=mcWBloque(sl.dataset.k,f);sl.innerHTML=h;if(h)f=false;});mcWDibujar(true);mcWEventos();}
+/* vuelta X (30/11): vuelve la propuesta original de Cristian. Gana arriba y Pierde abajo, compactos, entre el proyecto y
+   Mis tendencias; la fuente, una vez, debajo de Pierde. «Uno contra otro» (mcWBloque('v')) queda en el código pero no se
+   muestra en Mis ciclos */
+let mcWH=260;
+function mcWPintar(){const C=$('#mcgrafs');if(!C||!mcW)return;mcWH=mcWAlto0();
+  C.innerHTML=mcWBloque('g',false)+mcWBloque('p',true);mcWDibujar(true);mcWEventos();mcWAjustar();}
+/* en la compu, que «Mis tendencias» asome arriba del borde de la pantalla: si no entra, los dos gráficos se achican
+   juntos hasta 150 px (nunca se saca nada) */
+function mcWAjustar(){if(innerWidth<600)return;const t=$('#mcsec2'),v=$('#v-radar');if(!t||!v||v.hidden)return;
+  const H0=mcWAlto0(),sobra=()=>t.getBoundingClientRect().top+scrollY-(innerHeight-48);
+  if(mcWH!==H0){mcWH=H0;mcWDibujar();}
+  const s=sobra();if(s>0){const H=Math.max(150,mcWH-Math.ceil(s/2));if(H!==mcWH){mcWH=H;mcWDibujar();}}}
 /* el SVG se dibuja con el ancho real de su columna; al cambiar el ancho de la ventana se redibuja sólo el SVG */
-function mcWDibujar(forzar){const H=mcWAlto();$$('#mctend .mcw').forEach(f=>{const g=f.querySelector('.mcwgraf'),W=Math.max(260,Math.round(g.clientWidth||600));
+function mcWDibujar(forzar){const H=mcWAlto();$$('#v-radar .mcw').forEach(f=>{const g=f.querySelector('.mcwgraf'),W=Math.max(260,Math.round(g.clientWidth||600));
     if(!forzar&&+g.dataset.w===W&&+g.dataset.h===H)return;g.dataset.w=W;g.dataset.h=H;g.innerHTML=mcWSVG(mcWIds(f.dataset.k),W,H);
     g.querySelectorAll('.mcwl').forEach(l=>{const ir=()=>mcAbrir(l.dataset.r);l.addEventListener('click',ir);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir();}});
       l.addEventListener('mouseenter',()=>mcWFoco(l.dataset.r,f));l.addEventListener('mouseleave',()=>mcWFoco(null));l.addEventListener('focus',()=>mcWFoco(l.dataset.r,f));l.addEventListener('blur',()=>mcWFoco(null));});});}
 /* resaltar: la línea y su nombre se marcan, las otras líneas del mismo gráfico se apagan; la tarjeta también */
-function mcWFoco(id,fig){$$('#mctend .mcw.mcon').forEach(f=>f.classList.remove('mcon'));$$('#mctend .mcw .foco').forEach(x=>x.classList.remove('foco'));
+function mcWFoco(id,fig){$$('#v-radar .mcw.mcon').forEach(f=>f.classList.remove('mcon'));$$('#v-radar .mcw .foco').forEach(x=>x.classList.remove('foco'));
   $$('#mctend .mcf.foco').forEach(c=>c.classList.remove('foco'));if(!id)return;
-  const fs=fig?[fig]:$$('#mctend .mcw');fs.forEach(f=>{const l=f.querySelector(`.mcwl[data-r="${id}"]`);if(!l)return;f.classList.add('mcon');l.classList.add('foco');f.querySelector(`.mcwi[data-r="${id}"]`)?.classList.add('foco');});
+  const fs=fig?[fig]:$$('#v-radar .mcw');fs.forEach(f=>{const l=f.querySelector(`.mcwl[data-r="${id}"]`);if(!l)return;f.classList.add('mcon');l.classList.add('foco');f.querySelector(`.mcwi[data-r="${id}"]`)?.classList.add('foco');});
   if(fig)$$(`#mctend .mcf[data-r="${id}"]`).forEach(c=>c.classList.add('foco'));}
 /* pasar por una tarjeta resalta su línea si está en el gráfico de su grupo */
-function mcWDeTarjeta(id,c){const gr=c&&c.closest('.mcgr'),f=gr&&gr.querySelector('.mcw');return f&&f.querySelector(`.mcwl[data-r="${id}"]`)?f:null;}
+function mcWDeTarjeta(id){const l=$(`#v-radar .mcw .mcwl[data-r="${id}"]`);return l?l.closest('.mcw'):null;}
 function mcFoco(id){if(!id){mcWFoco(null);return;}const c=$(`#mctend .mcf[data-r="${id}"]`),f=mcWDeTarjeta(id,c);mcWFoco(null);
   if(f)mcWFoco(id,f);if(c)c.classList.add('foco');}
 function mcWEventos(){
-  $$('#mctend .mcw').forEach(f=>{f.querySelectorAll('.mcwi').forEach(b=>{b.addEventListener('mouseenter',()=>mcWFoco(b.dataset.r,f));b.addEventListener('mouseleave',()=>mcWFoco(null));
+  $$('#v-radar .mcw').forEach(f=>{f.querySelectorAll('.mcwi').forEach(b=>{b.addEventListener('mouseenter',()=>mcWFoco(b.dataset.r,f));b.addEventListener('mouseleave',()=>mcWFoco(null));
       b.addEventListener('focus',()=>mcWFoco(b.dataset.r,f));b.addEventListener('blur',()=>mcWFoco(null));if(!b.classList.contains('mcwsel'))b.onclick=()=>mcAbrir(b.dataset.r);});
     if(f.dataset.k==='v')mcDueloEventos(f);});}
 /* «Uno contra otro»: los dos nombres abren un buscador sobre los 65; elegir uno redibuja sólo este bloque */
@@ -3718,7 +3736,7 @@ function mcDueloEventos(f){const L=f.querySelector('.mcwlista'),inp=L.querySelec
   f.querySelectorAll('.mcwsel').forEach(b=>b.onclick=e=>{e.stopPropagation();const ab=!L.hidden&&k===+b.dataset.i;k=+b.dataset.i;if(ab){L.hidden=true;return;}
     L.style.top=(b.offsetTop+b.offsetHeight+4)+'px';L.hidden=false;inp.value='';llenar();inp.focus();});
   inp.oninput=llenar;inp.onkeydown=e=>{if(e.key==='Escape'){L.hidden=true;f.querySelector(`.mcwsel[data-i="${k}"]`)?.focus();}};}
-document.addEventListener('click',e=>{$$('#mctend .mcwlista').forEach(L=>{if(!L.hidden&&!e.target.closest('.mcwlista')&&!e.target.closest('.mcwsel'))L.hidden=true;});});
+document.addEventListener('click',e=>{$$('#v-radar .mcwlista').forEach(L=>{if(!L.hidden&&!e.target.closest('.mcwlista')&&!e.target.closest('.mcwsel'))L.hidden=true;});});
 document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('#mctend .mcf');if(c)mcFoco(c.dataset.r);});
 const mcTactil=matchMedia('(hover:none)').matches;
 document.addEventListener('mouseover',e=>{if(mcTactil)return;const c=e.target.closest('#mctend .mcf');const r=e.relatedTarget&&e.relatedTarget.closest?e.relatedTarget.closest('#mctend .mcf'):null;if(c&&c!==r)mcFoco(c.dataset.r);});
@@ -3790,7 +3808,7 @@ function pintarExplorarDatos(o){
    y Mis tendencias (las tarjetas por señal). El buscador y las categorías pasaron a Explorar ciclos: acá van los 65. */
 let mcRz=false;
 function pintarRadar(){
-  if(!mcRz){mcRz=true;let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vista==='radar'){mcWDibujar();mcBarraTop();}},150);});}
+  if(!mcRz){mcRz=true;let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vista==='radar'){mcWDibujar();mcWAjustar();mcBarraTop();}},150);});}
   mcQ='';mcCat='todos';
   const L=mcLista();
   mcTend(L);mcBarraTop();

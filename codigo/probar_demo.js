@@ -42,9 +42,9 @@ const OUT = path.join(os.tmpdir(), 'ciclo_demo');
     await p.waitForSelector('#v-radar:not([hidden]) #mctend .mcf', { timeout: 8000 });
     // 24/11 vuelta K: dos secciones a la vista, la gráfica arriba y «Mis tendencias» abajo; sin selector
     const n = await p.$$eval('#mctend .mcf', a => a.length), gr = await p.$$eval('#mctend .mcgrcab h3', h => h.map(x => x.textContent.trim()).join(' · '));
-    // 30/11 vuelta W: cada grupo lleva su gráfico arriba (Gana terreno · Uno contra otro · Pierde terreno), mismo formato
-    await p.waitForSelector('#mctend .mcw svg');
-    const c = (await p.$$eval('#mctend .mcw', f => f.map(x => x.querySelector('.mcwt').textContent + ': ' + x.querySelector('.mcwc').textContent).join(' · '))).trim();
+    // 30/11 vuelta X: Gana terreno arriba y Pierde terreno abajo, antes de Mis tendencias
+    await p.waitForSelector('#mcgrafs .mcw svg');
+    const c = (await p.$$eval('#mcgrafs .mcw', f => f.map(x => x.querySelector('.mcwt').textContent + ': ' + x.querySelector('.mcwc').textContent).join(' · '))).trim();
     return `${n} tarjetas (${gr}) · ${c.slice(0, 160)}…`;
   });
   await paso('La ficha de Jeans baggy', async () => {

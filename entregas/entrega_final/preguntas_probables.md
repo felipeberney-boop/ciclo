@@ -24,10 +24,10 @@ en DATOS. CLIP lee las fotos en el navegador. Ninguno calcula señales ni etapas
 Google Trends y Vogue Runway no separan por género: la búsqueda de «baggy jeans» es una sola. Sólo Reddit se filtra,
 porque hay un foro de mujeres y otro de hombres. La pantalla lo dice: no simulamos un filtro que los datos no tienen.
 
-**6 · En «Uno contra otro», ¿qué quiere decir que se crucen?** (Mis ciclos → «Uno contra otro»)
+**6 · Si dos curvas se cruzan, ¿qué quiere decir?** (Mis ciclos → Gana o Pierde terreno; «Uno contra otro» ya no se muestra)
 El último año en que una curva pasa a la otra (2010–2024). Cada curva está sobre su propio 100: si Gamuza pasó a Tweed
 en 2015, desde entonces la gamuza está más cerca de su máximo que el tweed del suyo. Dice quién está en su momento, no
-quién se busca más. Por defecto: la primera de Esperar contra la primera de Entrar de su misma categoría.
+quién se busca más.
 
 **7 · ¿Por qué 2025 queda afuera?** (Mis ciclos → el (i) de la fuente)
 Google cambió cómo mide: en 2026, 69 de 70 series suben a la vez, con una mediana de +99 %. No es moda, es la
@@ -45,7 +45,7 @@ no elige cuatro (k=4 0,30; k=5 0,31): con menos no se distinguen etapas y con m�
 Es hasta cuándo sirve tu decisión según tu categoría (`PERFIL`): fast fashion, 2026; contemporary, 2027; high fashion,
 2028; un diseñador emergente, 2030. El ± es el error medido de la búsqueda a esa distancia.
 
-**11 · ¿Por qué un solo formato de gráfico?** (Mis ciclos → los tres gráficos, uno arriba de cada grupo)
-Lo pidió Iván el 30/11: había gráficos separados y gráficos de varias líneas, todos juntos en una columna. Ahora cada
-grupo lleva uno arriba (Gana terreno, Uno contra otro, Pierde terreno), con el mismo eje 2010–2024, alto, ancho, colores
-y letra, así se leen igual y se comparan. El resto de la app lo vemos con él: la lista está en `decisiones.md`.
+**11 · ¿Por qué un solo formato de gráfico?** (Mis ciclos → Gana terreno y Pierde terreno)
+Lo pidió Iván el 30/11: había gráficos separados y gráficos de varias líneas, todos juntos en una columna. Ahora son dos,
+Gana arriba y Pierde abajo, como propuso Cristian, con el mismo eje 2010–2024, alto, ancho, colores y letra, así se
+leen igual y se comparan. El resto de la app lo vemos con él: la lista está en `decisiones.md`.

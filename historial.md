@@ -628,6 +628,13 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v1.97 · 30/11/2026 · Vuelta X: Gana arriba, Pierde abajo
+
+Mis ciclos vuelve a la propuesta original de Cristian: debajo del proyecto, «Gana terreno» y justo abajo «Pierde
+terreno», compactos y con el formato de la vuelta W; una sola línea de fuente, y enseguida Mis tendencias. Salen los
+gráficos arriba de cada grupo y «Uno contra otro». En 1440×900 se ven el título, el proyecto, los dos gráficos y el
+título «Mis tendencias»: si no entran, los gráficos se achican hasta 150 px.
+
 ## v1.96 · 30/11/2026 · Vuelta W: un solo formato de gráfico, junto a su grupo
 
 Responde a la devolución de Iván del 30/11. En Mis ciclos se va la columna lateral: la barra del proyecto queda pegada

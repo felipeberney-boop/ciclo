@@ -74,9 +74,9 @@ Nombre «Verano 27», un email, Mujer → Para una marca → Fast fashion → «
 las marcas del sector («como Zara, H&M, Shein»).
 - **La línea de arriba** (es lo primero que van a preguntar): > «Cuánto se buscó cada tendencia en Google, en todo el
   mundo, de 2010 a 2024. 100 % es su año récord.» Tocar el (i): no son cantidades, Google no las da.
-- **«▲ Para entrar»**: > «De mis 15 para entrar, las 5 que más crecen.» Pasar el mouse por Gamuza: > «2022: 58 % de su
-  año récord, que fue 2016. 2024: 86 %.» Debajo del nombre: > «Reddit de mujeres +7, y en el catálogo de Zara de
-  febrero de 2024, 20 prendas de gamuza.» **«▼ Para salir»**, lo mismo con las que caen.
+- **«▲ Para entrar»**: > «De mis 15 para entrar, las 5 que más crecen.» Pasar el mouse por Gamuza: sólo se resalta su
+  línea. > «En 2022 estaba en el 58 % de su año récord; en 2024, en el 86 %. Debajo: en Reddit de mujeres, de 57 % a
+  63 %, y en el catálogo de Zara de febrero de 2024, 20 prendas.» **«▼ Para salir»**, lo mismo con las que caen.
 - **Si da el tiempo:** tocar «Editar», pasar a Hombre · High fashion y volver. > «Para entrar baja de 15 a 8: Mocasines,
   que está en su pico, sale para el lujo porque llegaría tarde. El Reddit pasa a ser el de hombres, desaparece Zara y
   aparecen Loewe, Miu Miu y Bottega Veneta con su puesto en Lyst.»
@@ -115,7 +115,8 @@ Abrir **Acerca de → 3 · De dónde es cada dato** (y, si hace falta, la lámin
 - **Prestado:** cuando un atributo no tiene serie propia y toma la de un pariente. Se marca «prestado» y dice de cuál.
 - **Inferido por el LLM:** sólo la redacción de Preguntar. El modelo no calcula: recibe los números ya hechos y tiene
   prohibido decir uno que no esté en DATOS. Cada mensaje dice quién contestó: el modelo (con sus tokens), CLIP o las reglas de CICLO.
-- **Dónde se ve en la pantalla:** pasar el mouse por cualquier número muestra de dónde sale (fuente, período, cuánto).
+- **Dónde se ve en la pantalla:** la (i) al lado de cada dato abre su fuente en tres renglones (fuente · país · años,
+  qué es, un límite). Pasar el mouse no abre nada: nunca hay dos carteles a la vez.
 - **Límites, dichos en la pantalla:** Google y Vogue no separan por género (sólo Reddit); 2025 queda afuera por el salto
   de medición de Google; un pico en 2010 puede ser de antes; el K-means cubre los atributos con pasarela y búsqueda (13
   de los 65 de Mis ciclos), el resto decide por la búsqueda; CICLO no pronostica.

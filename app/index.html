@@ -4099,7 +4099,7 @@ function mcZara(id){if(cliente!=='fast'||!MC_ZARA_LAB[id])return null;const tid=
   const n=t&&+((t.med.match(/\d+/)||[0])[0]);return n?{n,lab:MC_ZARA_LAB[id]}:null;}
 function mcExtras(id){const o=REC.find(x=>x.id===id);if(!o)return [];const L=mcReddit(o).map(r=>({t:`Reddit ${mcForo(r)} ${mcPctAB(r.a,r.b)}`,
     f:`En Reddit de ${r.k==='h'?'hombres':'mujeres'}, ${r.d>0.5?'subió':r.d<-0.5?'bajó':'quedó igual'}${Math.abs(r.d)>=0.5?' '+Math.abs(Math.round(r.d))+' puntos':''} de 2022 a 2024 (sobre su propio récord).`,k:r.k}));
-  const z=mcZara(id);if(z)L.push({t:`Zara: ${z.n} ${/amplias|rectas|ajustadas/.test(z.lab)?z.lab:'prendas'}`,f:`En el catálogo de Zara de febrero de 2024, ${z.n} de 228 prendas son ${z.lab.replace('prendas ','')}.`,k:'z'});return L;}
+  const z=mcZara(id);if(z)L.push({t:`Zara: ${z.n} ${/amplias|rectas|ajustadas/.test(z.lab)?z.lab.replace('prendas ',''):'prendas'}`,f:`En el catálogo de Zara de febrero de 2024, ${z.n} de 228 prendas son ${z.lab.replace('prendas ','')}.`,k:'z'});return L;}
 function mcSector(){const P=PERFIL[cliente];if(!P||cliente==='nicho')return '';const m=(P.d.split(' · ')[1]||'').split(',').map(x=>x.trim()).filter(Boolean);if(!m.length)return '';
   const q=LYST.q[LYST.q.length-1];let primero=true;
   const ms=m.map(x=>{const v=cliente!=='fast'&&LYST.r[x]?LYST.r[x][LYST.r[x].length-1]:null;if(v==null)return x;const t=`${x} (n.º ${v}${primero?` en Lyst, ${q}`:''})`;primero=false;return t;});

@@ -628,6 +628,13 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.0 · 30/11/2026 · Vuelta AA: un solo cartel por vez
+
+Pasar el mouse ya no abre cajas de texto: en Mis ciclos sólo resalta la línea, y en los gráficos de la ficha y de Explorar
+dice dos renglones. La fuente de cada dato se abre con su (i), en tres renglones; el detalle largo pasó a Acerca de, al
+racional y a las preguntas probables. Reddit se lee igual que Google, en % de su año récord. Las tarjetas muestran tres
+datos como máximo y cada grupo de Mis tendencias empieza con una línea del color de su señal.
+
 ## v1.99 · 30/11/2026 · Vuelta Z: en % de su récord y con datos del proyecto
 
 Mis ciclos se lee en porcentaje de su año récord («58 % → 86 %», «2022: 58 % de su año récord (2016)»), cada línea con su

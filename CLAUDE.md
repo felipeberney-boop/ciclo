@@ -335,3 +335,16 @@ Requires `npm install playwright` / `pip install pillow`.
 - **Explorar:** `recPre2010(o)` decide «ver desde 2004» (hoy ningún atributo) y el eje arranca en 2010; `recDibujable(o)`
   filtra selector, panel, «Probá también» y tarjetas; `exUnico`: si la búsqueda deja una tarjeta, el recorrido pasa a ella.
 - La tabla de todas las fuentes está al final de `entregas/entrega_final/preguntas_probables.md`.
+
+## Vuelta AA (30/11): un solo cartel por vez
+
+- **Regla:** nunca más de un cartel abierto; ningún texto que aparezca sólo por hover con más de dos renglones. No
+  agregues `title=` largos ni tooltips al pasar el mouse.
+- **Fuentes:** el cuadro `#tip` se abre sólo con click/toque en una (i) (`ifu(k,n)` arma `<span class="ifu ifusrc"
+  data-src=…>`; también abre un `[data-src]` que contiene una `.ifu`). Se cierra con click afuera, Esc o scroll;
+  `cerrarCarteles()` cierra los `details.qm`/`details.mcfu` abiertos. El texto sale de `FUENTE_CORTO` (fuente · país ·
+  años / qué es / límite); `FUENTE_INFO` (largo) sólo se muestra en Acerca de (`pintarFuentesLargas`, `#met3larga`).
+- **Mis ciclos:** hover en línea o nombre sólo resalta (`mcWFoco`); `.mcwxd` es un renglón (Reddit en % con `mcPctAB` y
+  `mcForo`, Zara). Las tarjetas usan `mcFilas()` (`.mcd3`, tres filas como máximo). Los grupos tienen la línea de su
+  señal arriba (`.mcgrcab` border-top).
+- **Gráfico de capas:** al pasar, dos renglones («Búsqueda · 2018 / 64 % de su año récord»); lejos de una curva, nada.

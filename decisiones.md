@@ -5233,3 +5233,54 @@ calculadas: qué mide, país, período, quién lo produce, cómo se cruza, lími
 
 Probado: demo 8 de 8 después de cada punto; mujer · fast, hombre · high, sin género · contemporary y mujer · emergente;
 393; sin errores. Capturas en `diseno/rediseno_2026-11-24/Z/`.
+
+## 2026-11-30 · Vuelta AA: menos texto y un solo cartel por vez
+
+Pedido: en Mis ciclos, al pasar por «Gamuza» se abrían tres cajas sobre lo mismo (el texto chico de la leyenda, un cartel
+blanco con la frase y el cuadro negro de la fuente de Reddit). Regla para toda la app: nunca más de un cartel abierto, y
+ningún texto que aparezca sólo por pasar el mouse con más de dos renglones.
+
+**1 · Los gráficos.** Pasar por una línea o un nombre sólo resalta esa línea y apaga las otras: sale la frase (`.mcwexp`) y
+el `title` nativo del nombre. Click → la ficha. Debajo de cada nombre, un renglón chico con los datos del proyecto en el
+mismo formato que Google: «Reddit mujeres 33 % → 76 % · Zara: 38 amplias» (si no entra, se corta con «…»; no pasa en los
+proyectos probados). Las líneas de «Para salir» se ven enteras cuando nada está resaltado (opacidad 1 fija; sólo se
+apagan al resaltar una).
+- **Reddit en % de su año récord en toda la app** (leyenda, tarjetas, ficha). Se verificó antes: `RDS` (50 términos) y
+  `RDH` (41) están en 0–100 de su máximo y todos tienen un 100. Diferencia con Google: el récord de Reddit puede ser 2025
+  (Reddit no tuvo el salto de medición), así que su 100 % es el récord de 2012–2025.
+
+**2 · Los cuadros de fuente.** Se abren sólo con click o toque en una (i); nunca al pasar el mouse por un número o un
+texto (se sacaron los `mouseover` de `data-src` y el toque-primero del celular). Se cierran con click afuera, Esc o al
+bajar. Abrir uno cierra cualquier «?» o (i) desplegable, y al revés (`cerrarCarteles`).
+- Cada fuente en tres renglones (`FUENTE_CORTO`): fuente · país · años / qué es / un límite. El ejemplo del pedido para
+  Zara decía «España · 2018–2022»: ese es el catálogo sintético, que no se muestra; el que se usa es zara.com, febrero de
+  2024, y así quedó.
+- El detalle largo (`FUENTE_INFO`: de dónde viene, cómo lo procesamos, qué sacamos) no se borró: está en Acerca de →
+  «De dónde es cada dato», en el racional (sección 3) y en `preguntas_probables.md`.
+- Hay (i) al lado de cada dato de la ficha y de Explorar, y en cada fila de las tarjetas (en la compu aparecen al pasar
+  por la tarjeta; en el celular, siempre). Los números con fuente que no tienen (i) (Acerca de, Preguntar, El brief) ya
+  no abren nada: ahí la fuente está escrita en el texto.
+- El gráfico de capas (ficha y Explorar), al pasar cerca de una curva, dice dos renglones: «Búsqueda · 2018 / 64 % de su
+  año récord» (o «casos parecidos: … (no es un pronóstico)» en lo punteado). Antes abría la ficha entera de la fuente y,
+  lejos de una curva, una lista de todas las capas.
+
+**3 · Los grupos.** Cada título de grupo lleva arriba una línea de 2 px en el color de su señal y 60 px de aire antes. El
+título no cambió de tamaño.
+
+**4 · Las tarjetas.** Tres datos como máximo, uno por renglón: «Búsqueda: 50 % → 100 %», «Reddit mujeres: 33 % → 76 %»
+(sólo si existe; sin género, los dos foros en el mismo renglón) y «Etapa: En ascenso» (sólo si existe). Salen el término
+entre paréntesis y el «no aparece». La fuente, con la (i) de cada fila.
+
+**5 · Probado como usuaria** (script que pasa el mouse por todo lo que reacciona y cuenta cajas a la vez):
+
+| Pantalla | Qué había | Cómo quedó |
+|---|---|---|
+| Mis ciclos | Hasta tres cajas a la vez sobre un nombre: el renglón de la leyenda, la frase blanca y el cuadro negro de la fuente (8 renglones, 98 palabras), más el `title` nativo del nombre (5 renglones, 44 palabras). En las tarjetas, el cuadro negro al pasar por cada dato | Una sola cosa: el resaltado de la línea. Ninguna caja al pasar. La fuente, con la (i) |
+| La ficha | Cuadro negro de 8 renglones al pasar por cada dato, más un `title` de 2 renglones. En el gráfico, la ficha de la fuente con el valor: hasta 10 renglones | Ninguna caja al pasar por los datos (una (i) al lado de cada uno). En el gráfico, 2 renglones |
+| Explorar | Igual que la ficha: cuadro negro de 8 renglones (157 palabras) en el gráfico y en los números de las tarjetas | En el gráfico, 2 renglones; en las tarjetas, nada al pasar |
+| Diseñar | Una caja como máximo (el `title` del logo) | Igual |
+| Preguntar | Una caja como máximo: el `title` de los tokens, 2 renglones | Igual |
+| El brief | Una caja como máximo | Igual |
+
+En todas las pantallas, después: como máximo una caja a la vez, y nada de más de dos renglones al pasar el mouse.
+Capturas en `diseno/rediseno_2026-11-24/AA/`.

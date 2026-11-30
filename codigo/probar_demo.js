@@ -42,9 +42,10 @@ const OUT = path.join(os.tmpdir(), 'ciclo_demo');
     await p.waitForSelector('#v-radar:not([hidden]) #mctend .mcf', { timeout: 8000 });
     // 24/11 vuelta K: dos secciones a la vista, la gráfica arriba y «Mis tendencias» abajo; sin selector
     const n = await p.$$eval('#mctend .mcf', a => a.length), gr = await p.$$eval('#mctend .mcgrcab h3', h => h.map(x => x.textContent.trim()).join(' · '));
-    await p.waitForSelector('#mcgraf .movp svg');
-    const c = (await p.textContent('#mcgraf .movp .tt')).trim();
-    return `${n} tarjetas (${gr}) · ${c.slice(0, 70)}…`;
+    // 30/11 vuelta W: cada grupo lleva su gráfico arriba (Gana terreno · Uno contra otro · Pierde terreno), mismo formato
+    await p.waitForSelector('#mctend .mcw svg');
+    const c = (await p.$$eval('#mctend .mcw', f => f.map(x => x.querySelector('.mcwt').textContent + ': ' + x.querySelector('.mcwc').textContent).join(' · '))).trim();
+    return `${n} tarjetas (${gr}) · ${c.slice(0, 160)}…`;
   });
   await paso('La ficha de Jeans baggy', async () => {
     await p.click('#mctend .mcf:has-text("Jeans baggy")'); await p.waitForSelector('#v-detalle:not([hidden]) svg');

@@ -2882,6 +2882,14 @@ html body .app .ifu.ifusrc:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6)
 html body .app .ifu.ifusrc:hover:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--accion);border-color:var(--accion)}
 html body .app [data-src]:has(> .ifu):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){cursor:pointer}
 #tip.src:not(#w1):not(#w2):not(#w3){max-width:min(420px,calc(100vw - 16px))!important;gap:4px!important}
+
+/* ===== vuelta AA, punto 3: que se note el cambio de grupo (una línea de 2 px en el color de la señal y más aire) ===== */
+html body .app #v-radar #mctend .mcgr:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin-top:60px!important}
+html body .app #v-radar #mctend .mcgr:first-child:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin-top:24px!important}
+html body .app #v-radar #mctend .mcgr .mcgrcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){border-top:2px solid var(--linea);padding-top:14px!important}
+html body .app #v-radar #mctend .mcgr[data-k=entrar] .mcgrcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){border-top-color:var(--act-entrar)}
+html body .app #v-radar #mctend .mcgr[data-k=esperar] .mcgrcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){border-top-color:var(--act-esperar)}
+html body .app #v-radar #mctend .mcgr[data-k=salir] .mcgrcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){border-top-color:var(--act-salir)}
 </style>
 
 <div class="app">

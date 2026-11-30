@@ -120,6 +120,31 @@ body.vernotas .notas{display:block}
 .lam[data-id="entrada"] h2,.lam[data-id="misciclos"] h2,.lam[data-id="calculado"] h2,.lam[data-id="ia"] h2{font-size:72px;margin-bottom:34px}
 .cierre{display:flex;flex-direction:column;justify-content:center;height:100%;gap:40px}
 .cierre h2{font-size:150px;margin:0}
+
+/* ===== vuelta AI: seis láminas; el chat animado ===== */
+.chat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:70px;align-items:start;margin-top:10px}
+.chatv{border:1.5px solid var(--linea);border-radius:28px;padding:46px 50px;min-height:560px;background:#fff}
+.cyo{margin:0 0 40px auto;width:max-content;max-width:80%;background:var(--accion);color:#fff;font-size:40px;padding:18px 30px;border-radius:30px;min-height:1.4em}
+.ccur{display:inline-block;width:3px;height:1em;background:#fff;margin-left:4px;vertical-align:-.12em;animation:parp 1s steps(1) infinite}
+@keyframes parp{50%{opacity:0}}
+.cres{opacity:0;transition:opacity .4s}.cres.on{opacity:1}
+.cconc{font-size:48px;font-weight:600;line-height:1.25;margin:0 0 20px;letter-spacing:-.015em}
+.cresp{font-size:32px;line-height:1.4;color:#424245;margin:0 0 30px}
+.cpie{font-size:22px;color:var(--tinta-2);margin:0;border-top:1px solid var(--linea);padding-top:18px}
+.cdatos{display:flex;flex-direction:column;gap:20px;padding-top:20px}
+.cdk{font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2);margin:0 0 6px}
+.ctag{font-size:36px;padding:16px 28px;border-radius:999px;border:2px solid var(--linea);color:#b0b0b5;transition:all .4s;width:max-content}
+.ctag.on{border-color:var(--tinta);color:var(--tinta);background:var(--bloque);font-weight:600}
+.cplay{all:unset;cursor:pointer;margin-top:30px;font-size:34px;color:var(--accion);width:64px;height:64px;border:2px solid var(--accion);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ent{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:50px;align-items:start}
+.ent figure{margin:0}.ent figcaption,.entpie{font-size:24px;color:var(--tinta-2);margin:12px 0 0}
+.ent4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.entl{margin-top:36px;max-width:1500px}
+.quien2{font-size:24px;color:var(--tinta-2);margin:0}
+.dosl{font-size:52px;font-weight:600;letter-spacing:-.02em;margin:0 0 36px}
+.lam[data-id="dos"] figcaption{font-size:30px;color:var(--tinta);margin:16px 0 0}.lam[data-id="dos"] figcaption b{font-weight:600}
+.lam[data-id="dos"] .quien2{margin-top:26px}
+.lam[data-id="chat"] h2{font-size:72px;margin-bottom:34px}
 </style>
 </head>
 <body>
@@ -132,7 +157,7 @@ body.vernotas .notas{display:block}
     <p class="quienes">Felipe Berney · Abril Dobler</p>
     <p class="curso">Sistemas generativos e IA para Diseño · UdeSA · 2026</p>
   </div>
-  <aside class="nota">El racional, en siete láminas: de dónde salen los datos, qué calculamos y qué interpreta una IA, la IA con un ejemplo real, y lo que cambiamos desde la Entrega 4. Recién vieron la app en vivo; todo lo que digo se ve ahí.</aside>
+  <aside class="nota">El racional, en seis láminas: de dónde salen los datos, el chat con un ejemplo real, y los dos cambios que pidió Cristian en la devolución del 24/11. Recién vieron la app en vivo; todo lo que digo se ve ahí.</aside>
 </section>
 
 <section class="lam" data-id="datos" data-sec="Datos">
@@ -148,43 +173,39 @@ body.vernotas .notas{display:block}
   <aside class="nota">Es el mismo cuadro de Acerca de → «Los datos». Dos fuentes entran al modelo, por atributo y año: Vogue Runway (qué parte de los looks de desfile tiene el atributo; desde 2022 lo lee CLIP porque Vogue dejó de etiquetar) y Google Trends en todo el mundo (cuánto se buscó, frente a su propio máximo; cortado en 2024 por el salto de medición). La clave es el nombre del atributo: jeans amplios es «denim» en Vogue y «baggy jeans» en Google y en Reddit. Comprueban después, sin entrar al modelo: Reddit (foros de mujeres y de hombres, en inglés y sin país), Google Shopping y Amazon. H&amp;M es contexto. Lyst se cruza por marca, no por atributo, y Zara es una foto de un mes (febrero de 2024, 228 prendas reales). Licencias, fechas de descarga y diccionario de variables: racional, sección 3, y datasets/.</aside>
 </section>
 
-<section class="lam" data-id="calculado" data-sec="Calculado e interpretado">
-  <h2>Calculado e interpretado</h2>
-  <div class="ci">
-    <div class="cifila"><div class="cit"><p class="cik">Esto lo calculamos</p><p class="cid">Con su fuente (i).</p></div><img class="img" src="capturas/h_calculado.webp" alt="La ficha de Jeans baggy: etapa, búsqueda en Google, Reddit y tu ventana, cada uno con su (i)"></div>
-    <div class="cifila"><div class="cit"><p class="cik">Esto lo interpretó una IA</p><p class="cid">Con la marca «interpretado».</p></div><img class="img" src="capturas/h_interpretado.webp" alt="Preguntar: lo que leyó CLIP en una foto, con la marca «interpretado · CLIP»"></div>
+<section class="lam" data-id="chat" data-sec="Preguntale a CICLO">
+  <h2>Preguntale lo que quieras</h2>
+  <div class="chat">
+    <div class="chatv" id="chatv">
+      <p class="cyo" id="cyo"><span id="cyot"></span><i class="ccur"></i></p>
+      <div class="cres" id="cres"><p class="cconc" id="cconc"></p><p class="cpie" id="cpie">gpt-oss-120b · Groq · 5.750 tokens</p></div>
+    </div>
+    <div class="cdatos"><p class="cdk">Qué datos usó</p>
+      <span class="ctag" data-t="lyst">Lyst Index</span><span class="ctag" data-t="google">Google Trends</span><span class="ctag" data-t="vogue">Vogue Runway</span>
+      <button type="button" class="cplay" id="cplay" aria-label="Ver de nuevo">▶</button></div>
   </div>
-  <aside class="nota">Un ejemplo de pantalla: la ficha de Jeans baggy. Lo calculado, sobre los datos y verificable: la etapa (un K-means sobre pasarela y búsqueda, en el navegador), la búsqueda en Google (86 % o 100 % de su máximo, con el año del último dato), el Reddit de tu público y tu ventana (el error medido de la búsqueda a la distancia en que decide tu tipo de marca). Cada uno tiene una (i) que abre su fuente en tres renglones. Lo interpretado por una IA: lo que CLIP lee en una foto (los chips, con su probabilidad, y la marca «interpretado · CLIP», con borde punteado), la pasarela de 2022 a 2025 (Vogue dejó de etiquetar; va punteada en el gráfico) y lo que escribe el modelo en Preguntar, que dice al pie quién contestó y cuántos tokens usó. La procedencia nunca es un color: es texto, ícono o línea punteada.</aside>
+  <aside class="nota">Pregunta real hecha en Preguntar el 30/11 a las 19:30, en ciclo-udesa.netlify.app, y su respuesta real, guardada (la lámina no llama a Groq): «¿Cómo está Prada?» → «Prada está #7 en Q1-26 y #6 en Q2-26 del Lyst Index.» Respondió gpt-oss-120b en Groq, con la clave de CICLO, 5.750 tokens. Qué datos usó: sólo la ficha de Prada en el Lyst Index; Google Trends y Vogue Runway no hacían falta, y por eso quedan apagadas. Qué le mandamos: las instrucciones (prompts/prompt_asistente_v10.md) y sólo las fichas de DATOS que nombra la pregunta, métricas ya calculadas, nunca una fila. Qué le pedimos: conclusión en una frase, el dato que la respalda y el detalle. Qué no puede: decir un número que no esté en DATOS, pronosticar, decir «hoy» de un dato. Si Groq no contesta en 12 s o no tiene cupo, contestan las reglas de CICLO, por escrito. Criterio 2, si preguntan (calculado e interpretado): lo calculado (la etapa del K-means, la búsqueda en Google, el Reddit del público, la ventana) lleva su (i) con la fuente; lo que interpreta una IA lleva su marca: los chips de CLIP dicen «interpretado · CLIP» con borde punteado, la pasarela de 2022 a 2025 va punteada y lo que escribe el modelo dice al pie quién contestó y cuántos tokens usó.</aside>
 </section>
 
-<section class="lam" data-id="ia" data-sec="La IA, con un ejemplo real">
-  <h2>Una pregunta real</h2>
-  <div class="dos ancha iareal">
-    <div class="filas"><b>Le mandamos</b><span>Métricas de Lyst, nunca filas.</span><b>Le pedimos</b><span>Conclusión y dato.</span><b>No puede</b><span>Inventar números ni pronosticar.</span></div>
-    <img class="img" src="capturas/h_prada.webp" alt="Preguntar: «¿Cómo está Prada?» y la respuesta de gpt-oss-120b en Groq, con la pieza del Lyst Index">
+<section class="lam" data-id="entrada" data-sec="La entrada">
+  <p class="eti">Entrada</p>
+  <div class="ent">
+    <figure class="entantes"><img class="img" src="capturas/entrada_16-11.webp" alt="La entrada de la Entrega 4: tres preguntas"></figure>
+    <div class="entahora"><div class="ent4"><img class="img" src="capturas/i_entrada_1.webp" alt="Qué es CICLO"><img class="img" src="capturas/i_entrada_2.webp" alt="Cómo funciona"><img class="img" src="capturas/i_entrada_3.webp" alt="De dónde salen los datos"><img class="img" src="capturas/i_entrada_4.webp" alt="Crear tu proyecto"></div></div>
   </div>
-  <aside class="nota">Pregunta real hecha en Preguntar el 30/11 a las 19:30, en ciclo-udesa.netlify.app: «¿Cómo está Prada?». Respondió gpt-oss-120b en Groq, con la clave de CICLO, 5.750 tokens: «Prada está #7 en Q1-26 y #6 en Q2-26 del Lyst Index.», con el respaldo en el tramo 2 (desde Q1-26, cuando Lyst cambió la fórmula). Qué le mandamos: las instrucciones (prompts/prompt_asistente_v10.md) y sólo las fichas de DATOS que nombra la pregunta (acá, la de Prada en el Lyst Index), métricas ya calculadas, nunca una fila. Qué le pedimos: JSON con conclusión en una frase, el dato que la respalda y el detalle. Qué no puede: decir un número que no esté en DATOS, pronosticar, decir «hoy» de un dato o comparar los dos tramos de Lyst. Si Groq no contesta en 12 segundos o no tiene cupo, contestan las reglas de CICLO. La pieza de abajo (el puesto y la línea) la dibuja la app con los datos, no el modelo.</aside>
+  <p class="txt entl">Antes entrabas a tres preguntas sin saber qué era CICLO. Ahora lo leés antes de crear tu proyecto.</p>
+  <p class="quien2">Lo pidió Cristian, 24/11.</p>
+  <aside class="nota">Devolución del 24/11 (entregas/entrega_4/devolucion.md): «las tres preguntas sin contexto no arman expectativas» y «el home tiene que narrar de dónde sale la información, qué período cubre y qué se obtiene». Antes, la app abría en tres preguntas a pantalla completa. Ahora la entrada cuenta, en orden: qué es CICLO, cómo funciona (tres pasos: medimos, agrupamos, te decimos), de dónde salen los datos (dos fuentes deciden, con país y años; las demás comprueban) y, al final, crear tu proyecto en una sola pantalla, con una línea que dice qué cambia cada respuesta. «Sólo estoy mirando» entra sin proyecto.</aside>
 </section>
 
-<section class="lam" data-id="entrada" data-sec="Antes / ahora · la entrada">
-  <h2>La entrada</h2>
-  <div class="aa">
-    <figure><img class="img" src="capturas/entrada_16-11.webp" alt="La entrada de la Entrega 4: tres preguntas a pantalla completa"><figcaption>Antes · Entrega 4</figcaption></figure>
-    <figure><img class="img" src="capturas/home_hoy.webp" alt="El home de hoy"><figcaption>Ahora</figcaption></figure>
-    <figure><img class="img" src="capturas/crear_hoy.webp" alt="Crear tu proyecto"><figcaption>&nbsp;</figcaption></figure>
-  </div>
-  <div class="np"><p><span>Tres preguntas sin contexto</span><i>→</i><b>Un home que explica</b></p><p><span>¿De dónde son los datos?</span><i>→</i><b>País y años</b></p></div>
-  <aside class="nota">Devolución del 24/11 (entregas/entrega_4/devolucion.md): «las tres preguntas sin contexto no arman expectativas» y «el home tiene que narrar de dónde sale la información, qué período cubre y qué se obtiene». Antes (Entrega 4, 17/11), la app abría en tres preguntas a pantalla completa sobre fotos de pasarela. Ahora abre en un home con una foto de pasarela por idea: qué es, cómo funciona, de dónde salen los datos (con país y período) y qué obtenés; «Crear tu proyecto» va al final, en una sola pantalla, con una línea que dice qué cambia cada respuesta. «Sólo estoy mirando» entra sin proyecto a Explorar.</aside>
-</section>
-
-<section class="lam" data-id="misciclos" data-sec="Antes / ahora · Mis ciclos">
-  <h2>Mis ciclos</h2>
+<section class="lam" data-id="dos" data-sec="Mis ciclos y Explorar ciclos">
+  <p class="txt dosl">Antes era una sola pantalla. Lo separamos en dos.</p>
   <div class="aa dos2">
-    <figure><img class="img" src="capturas/tendencias_16-11.webp" alt="Tendencias en la Entrega 4"><figcaption>Antes · Tendencias, Entrega 4</figcaption></figure>
-    <figure><img class="img" src="capturas/h_misciclos.webp" alt="Mis ciclos hoy"><figcaption>Ahora · Mis ciclos</figcaption></figure>
+    <figure><img class="img" src="capturas/i_misciclos.webp" alt="Mis ciclos"><figcaption><b>Mis ciclos</b> · Tu proyecto: lo que te conviene.</figcaption></figure>
+    <figure><img class="img" src="capturas/i_explorar.webp" alt="Explorar ciclos"><figcaption><b>Explorar ciclos</b> · Todo, para cualquiera.</figcaption></figure>
   </div>
-  <div class="np"><p><span>Un gráfico, una conclusión</span><i>→</i><b>Dos gráficos de tu proyecto</b></p><p><span>Unificar los gráficos</span><i>→</i><b>Un solo formato</b></p></div>
-  <aside class="nota">Devolución del 24/11 (Cristian): «demasiados niveles de información. Un gráfico por vez, con un texto con su conclusión. ¿Qué unidad tiene el eje vertical?»; y la de Iván del 30/11: «unificar el criterio» de los gráficos y ponerlos junto a su sección. Antes, Tendencias rotaba cinco gráficos animados. Ahora, Mis ciclos es tu proyecto: «Para entrar» y «Para salir» salen de tus tarjetas, en el mismo formato, en % de su propio máximo, con una tablita «último dato · máx. 100 %» y las tarjetas por señal debajo. Criterio 4, si preguntan (de Figma a código): los bocetos están en Figma con fecha (25/08 y 05/10); la app no se construyó leyendo el Figma, se escribió en código con Claude Code; el MCP de Figma se usó para subir capturas y, el 03/11, para reconstruir el sistema en Figma desde el código. Se decidió en código: los estados de lo que se toca, el celular a 393 px, la carga del modelo de imágenes, los errores (Groq sin respuesta o sin cupo, una foto que CLIP no reconoce, un atributo sin serie), el modo sin red y el proyecto guardado en el navegador. La diferencia más grande con el Figma: fondo blanco, fotos de pasarela a sangre y la letra del sistema.</aside>
+  <p class="quien2">Lo pidió Cristian, 24/11.</p>
+  <aside class="nota">Devolución del 24/11: «Mis ciclos y Explorar tienen que mostrar información distinta». Antes, Tendencias mezclaba lo de tu perfil con todo lo demás. Ahora Mis ciclos es tu proyecto: dos gráficos, «Para entrar» y «Para salir», sacados de tus tarjetas, con una barrita por tendencia (hasta el último dato; la barra entera es su año de más búsquedas) y las tarjetas por señal. Explorar ciclos es todo, para cualquiera: las 65 tendencias con foto, sin señal ni ventana, y el recorrido de cada una con pasarela, búsqueda y Reddit. Criterio 4, si preguntan (de Figma a código): los bocetos están en Figma con fecha (25/08 y 05/10); la app no se construyó leyendo el Figma, se escribió en código con Claude Code; el MCP de Figma se usó para subir capturas y, el 03/11, para reconstruir el sistema en Figma desde el código. En código se decidió lo que el Figma no tenía: los estados, el celular a 393 px, la carga del modelo de imágenes, los errores, el modo sin red y el proyecto guardado en el navegador.</aside>
 </section>
 
 <section class="lam" data-id="links" data-sec="Links">
@@ -198,10 +219,10 @@ body.vernotas .notas{display:block}
 <script>
 const L=[...document.querySelectorAll('.lam')],$=s=>document.querySelector(s);let cur=0;
 function escala(){const e=$('#escena'),w=e.clientWidth,h=e.clientHeight,k=Math.min(w/1920,h/1080);L.forEach(l=>l.style.transform=`scale(${k})`);}
-function ir(n,sinHash){cur=Math.max(0,Math.min(L.length-1,n));L.forEach((l,i)=>l.classList.toggle('on',i===cur));
+var ir=function(n,sinHash){cur=Math.max(0,Math.min(L.length-1,n));L.forEach((l,i)=>l.classList.toggle('on',i===cur));
   $('#num').textContent=`${cur+1} / ${L.length}`;$('#sec').textContent=L[cur].dataset.sec||'';$('#notasn').textContent=`${cur+1} · ${L[cur].dataset.sec||''}`;
   const n2=L[cur].querySelector('.nota');$('#notastxt').textContent=n2?n2.textContent.trim():'';
-  if(!sinHash)history.replaceState(null,'','#'+(cur+1));}
+  if(!sinHash)history.replaceState(null,'','#'+(cur+1));};
 document.querySelectorAll('.nota').forEach(n=>n.hidden=true);
 addEventListener('resize',escala);
 document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -213,6 +234,21 @@ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return
 document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('lleno',!!document.fullscreenElement);setTimeout(escala,50);});
 $('#escena').addEventListener('click',e=>{if(e.target.closest('a,button'))return;ir(e.clientX>innerWidth*.35?cur+1:cur-1);});
 $('#ant').onclick=()=>ir(cur-1);$('#sig').onclick=()=>ir(cur+1);
+
+/* vuelta AI: el chat de la lámina 3, con la respuesta real guardada (30/11, 19:30); no llama a Groq */
+const CHAT={q:'¿Cómo está Prada?',c:'Prada está #7 en Q1-26 y #6 en Q2-26 del Lyst Index.',r:'#7 en Q1-26 y #6 en Q2-26, Lyst Index, tramo 2 (desde Q1-26, cuando Lyst cambió la fórmula).',usa:['lyst']};
+let chatT=[];
+function chatCorrer(){chatT.forEach(clearTimeout);chatT=[];const $=s=>document.querySelector(s);
+  $('#cyot').textContent='';$('#cconc').textContent='';$('#cres').classList.remove('on');document.querySelectorAll('.ctag').forEach(t=>t.classList.remove('on'));
+  let t=400;[...CHAT.q].forEach((ch,k)=>{chatT.push(setTimeout(()=>{$('#cyot').textContent+=ch;},t+=70));});
+  t+=700;chatT.push(setTimeout(()=>$('#cres').classList.add('on'),t));
+  const pal=CHAT.c.split(' ');pal.forEach(w=>chatT.push(setTimeout(()=>{$('#cconc').textContent+=($('#cconc').textContent?' ':'')+w;},t+=90)));
+  t+=300;CHAT.usa.forEach(u=>chatT.push(setTimeout(()=>document.querySelector(`.ctag[data-t="${u}"]`).classList.add('on'),t)));
+  
+  chatT.push(setTimeout(()=>{if(L[cur]&&L[cur].dataset.id==='chat')chatCorrer();},t+6000));}
+document.getElementById('cplay').onclick=e=>{e.stopPropagation();chatCorrer();};
+const irOrig=ir;ir=function(n,s){irOrig(n,s);if(L[cur].dataset.id==='chat')chatCorrer();else{chatT.forEach(clearTimeout);chatT=[];}};
+
 const h=parseInt(location.hash.slice(1),10);escala();ir(isNaN(h)?0:h-1,true);
 </script>
 </body>

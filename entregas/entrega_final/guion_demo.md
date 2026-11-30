@@ -48,7 +48,7 @@ En el home, sin tocar nada.
 
 Bajar una vez: «Cómo funciona» y la tabla de fuentes, con su período y cada cuánto se actualizaría.
 
-## Si preguntan · qué cambió desde la devolución del 24/11 (ahora, láminas 5 y 6)
+## Si preguntan · qué cambió desde la devolución del 24/11 (ahora, láminas 4 y 5)
 
 > «Nos pusieron 6 sobre 10. Lo que nos dijeron, y lo que hicimos.»
 
@@ -125,17 +125,16 @@ Para volver a la app: **Esc** y «← Volver a CICLO».
 
 | # | Lámina | Tiempo | Qué decir |
 |---|---|---|---|
-| 1 | Portada | 0:15 | «Por qué CICLO es como es, en siete láminas.» |
-| 2 | De dónde salen los datos | 1:00 | Vogue Runway y Google Trends entran al modelo, cruzados por atributo y año; Reddit, Shopping, Amazon y H&M comprueban; Lyst y Zara, con otra clave. |
-| 3 | Calculado e interpretado | 1:00 | En la ficha de Jeans baggy, lo calculado tiene su (i); lo que leyó CLIP lleva la marca «interpretado». |
-| 4 | Una pregunta real | 1:15 | «¿Cómo está Prada?», respondida por gpt-oss-120b en Groq: le mandamos métricas, nunca filas; le pedimos conclusión y dato; no puede inventar ni pronosticar. |
-| 5 | La entrada, antes y ahora | 1:00 | De tres preguntas sin contexto a un home que explica, con país y años de cada fuente. |
-| 6 | Mis ciclos, antes y ahora | 1:00 | De cinco gráficos que rotaban a dos gráficos de tu proyecto, con un solo formato. Si preguntan por Figma, está en las notas. |
-| 7 | Gracias | 0:30 | Los links de la app y del repositorio. |
+| 1 | Portada | 0:15 | «Por qué CICLO es como es, en seis láminas.» |
+| 2 | De dónde salen los datos | 1:15 | Vogue Runway y Google Trends entran al modelo, cruzados por atributo y año; Reddit, Shopping, Amazon y H&M comprueban; Lyst y Zara, con otra clave. |
+| 3 | Preguntale lo que quieras | 1:30 | Se escribe sola «¿Cómo está Prada?» y aparece la respuesta real de gpt-oss-120b en Groq (30/11). Sólo usó el Lyst Index: Google y Vogue quedan apagadas. Le mandamos métricas, nunca filas; si Groq falla, contestan las reglas. (▶ la repite.) |
+| 4 | Entrada | 1:15 | Antes, tres preguntas sin saber qué era CICLO; ahora la entrada cuenta qué es, cómo funciona y de dónde salen los datos, y al final creás tu proyecto. Lo pidió Cristian el 24/11. |
+| 5 | Mis ciclos y Explorar ciclos | 1:15 | Antes era una sola pantalla: Mis ciclos es tu proyecto, Explorar ciclos es todo, para cualquiera. Lo pidió Cristian el 24/11. |
+| 6 | Gracias | 0:30 | Los links de la app y del repositorio. |
 
-Total: 6:00.
+Total: 6:00. Lo calculado e interpretado (criterio 2) está en las notas de la 3; Figma a código (criterio 4), en las de la 5.
 
-## Si preguntan · criterio 2, lo calculado y lo inferido (lámina 3)
+## Si preguntan · criterio 2, lo calculado y lo inferido (notas de la lámina 3)
 
 Abrir **Acerca de → 3 · De dónde es cada dato** (y, si hace falta, la lámina 01 del making of).
 - **Calculado (medido):** la búsqueda (GREL: Google Trends, todo el mundo, cada año sobre la mediana de 16 búsquedas
@@ -151,7 +150,7 @@ Abrir **Acerca de → 3 · De dónde es cada dato** (y, si hace falta, la lámin
   de medición de Google; un pico en 2010 puede ser de antes; el K-means cubre los atributos con pasarela y búsqueda (13
   de los 65 de Mis ciclos), el resto decide por la búsqueda; CICLO no pronostica.
 
-## Si preguntan · criterio 3, el system prompt (lámina 4)
+## Si preguntan · criterio 3, el system prompt (lámina 3)
 
 Lámina 02 del making of («El system prompt», con ↓ para el antes y el después).
 - **Qué pregunta responde:** las dudas de quien está diseñando una prenda («¿qué material le va a un jean baggy?»).
@@ -168,7 +167,7 @@ Lámina 02 del making of («El system prompt», con ↓ para el antes y el despu
 - **Límites:** no inventa cifras, años ni marcas; si no hay dato, empieza por lo que sí hay y lo que falta va al final;
   si le piden futuro, dice que CICLO no pronostica. Si Groq no responde, la respuesta la arman reglas, y lo dice.
 
-## Si preguntan · criterio 4, de Figma a código (notas de la lámina 6)
+## Si preguntan · criterio 4, de Figma a código (notas de la lámina 5)
 
 Láminas 03 a 06 del making of.
 - **03 · El prototipo original** (5/10, Figma): la etapa como posición, las vistas, la paleta. La app no se construyó

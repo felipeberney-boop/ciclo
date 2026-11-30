@@ -3,14 +3,16 @@
 Cada respuesta tiene dos líneas y sale de lo que hace el código, no de lo que nos gustaría que hiciera. Entre
 paréntesis, dónde mostrarlo en la app.
 
-**1 · ¿Qué es un punto? ¿Qué quiere decir +50?** (Mis ciclos → la línea de fuente debajo de «Gana terreno» y su (i))
-Cada línea es cuánto pesó el atributo entre las búsquedas de moda en Google, cada año sobre la mediana de 16 búsquedas
-de referencia, con 100 en su año más fuerte entre 2010 y 2024. Un punto es el 1 % de ese máximo: +50 es que pasó de 50
-a 100 entre 2022 y 2024. No compara atributos entre sí.
+**1 · ¿Qué es un punto? ¿Qué quiere decir «50 → 100»?** (Mis ciclos → «Cuánto se buscó cada tendencia en Google» y su (i))
+No son cantidades de búsquedas: Google no las da. Es cuánto pesa esa palabra frente a otras 16 búsquedas de moda que
+tomamos de referencia, cada año, y se lleva a 100 en su mejor año. «50 → 100» es que en 2022 se buscaba la mitad que en
+su año más buscado y en 2024 llegó a su máximo. Cada tendencia se compara sólo con su propia historia, no con otra.
 
-**2 · ¿Por qué ganan 29 pero entran 24?** (no está en la pantalla desde la vuelta V: se contesta de palabra)
-Gana / Pierde mira sólo el signo de Google 2022→2024. La señal, en los 13 atributos que están en el K-means, sale de la
-etapa cruzada con tu tipo de marca; en el resto, de Google con un margen de ±3 puntos. Reddit se muestra pero no decide.
+**2 · ¿Por qué los gráficos cambian con el proyecto?** (Mis ciclos → el bloque «Tu proyecto»)
+Google no separa por público ni por tipo de marca: las curvas son las mismas para todos. Lo que cambia es cuáles te
+convienen: «Para entrar» sale de tus tarjetas Entrar, y eso depende de la etapa de cada atributo cruzada con tu tipo de
+marca. Con fast fashion entran 15 y con high fashion 8: lo que está en su pico (Mocasines) entra para fast fashion y
+espera para el lujo. Lo que cae es Salir para casi todos, así que «Para salir» cambia poco.
 
 **3 · ¿Predice o no?** (la ficha → «Cómo se lee · CICLO no predice»)
 No. Dice en qué momento está cada atributo (la etapa, del K-means) y qué conviene según tu tipo de marca, con una regla
@@ -34,7 +36,9 @@ Google cambió cómo mide: en 2026, 69 de 70 series suben a la vez, con una medi
 medición. Todo se corta en 2024, el último año comparable, y la pantalla lo dice.
 
 **8 · ¿Cómo se decide Entrar, Esperar o Salir?** (Acerca de → 1 · Cómo se arma una señal)
-Con una regla fija (`CONSEJO`), no con un modelo: la etapa del atributo cruzada con tu tipo de marca. En el pico, fast
+Con una regla fija (`CONSEJO`), no con un modelo: la etapa del atributo cruzada con tu tipo de marca. La etapa sale del
+K-means en los 13 que tienen pasarela y búsqueda; en los otros 52, sólo de su búsqueda (desde el 30/11), y lo que casi
+no se mueve espera. En el pico, fast
 fashion todavía entra («es el último tren») y el lujo espera, porque llegaría tarde. Por tu cuenta, «Esperar» es «Explorar».
 
 **9 · ¿Por qué un K-means y por qué cuatro grupos?** (Acerca de → 4 · El modelo)

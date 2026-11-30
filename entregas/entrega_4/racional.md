@@ -160,8 +160,10 @@ las que salen del cálculo:
   elige k = 4: da 0,28, 0,30, 0,30 y 0,31 para k de 2 a 5. Nos quedamos con 4 porque con menos grupos las etapas no se
   separan, y la pantalla del modelo lo dice (20/10).
 - **La señal.** Si el atributo tiene etapa del K-means, decide la regla de CICLO para la categoría (`CONSEJO`): con un
-  atributo en pico, fast fashion entra y una marca de autor sale. Si no tiene etapa pero tiene serie, decide si gana o
-  pierde terreno (más de 3 puntos). Si no tiene nada, queda sin dato: es neutro, porque «no tengo datos» no es lo
+  atributo en pico, fast fashion entra y una marca de autor sale. Desde el 30/11, si no tiene pasarela (52 de 65), su
+  etapa sale sólo de la búsqueda (cae: saturada; sube cerca de su mejor año: pico; sube después de haber picado y
+  bajado: en retorno; sube desde abajo: emergente; si no, en ascenso) y decide la misma regla; si casi no se mueve (±3),
+  espera. Antes decidía sólo si ganaba o perdía terreno, y el tipo de marca no cambiaba nada en esos 52. Si no tiene nada, queda sin dato: es neutro, porque «no tengo datos» no es lo
   mismo que «está cayendo». Si diseñás por tu cuenta, donde la regla dice Esperar dice Explorar.
 - **El cono.** Desde el último dato bueno, cada curva sigue la mediana de lo que pasó en la historia a esa distancia,
   con una banda donde cayó el 60 % y el 90 % de los casos. No es un pronóstico: en las pruebas empata con repetir el
@@ -221,7 +223,7 @@ decisión de diseño.
 1. El home: «Qué diseñar. Y cuándo.», cómo funciona, las dos fuentes y qué señal obtenés, una idea
    por pantalla.
 2. «Creá tu proyecto»: nombre, email y las tres preguntas en una sola pantalla.
-3. Mis ciclos, la herramienta de tu proyecto: «Gana terreno» y debajo «Pierde terreno», con el mismo formato, y
+3. Mis ciclos, la herramienta de tu proyecto: «Para entrar» y debajo «Para salir», sacados de tus tarjetas, y
    Mis tendencias, los 65 atributos agrupados por señal, dos filas por grupo, cada uno con su mini barra de búsqueda.
 4. La ficha de un atributo: primero la señal y su porqué, después «Diseñar con…».
 5. Diseñar.
@@ -287,7 +289,7 @@ los mismos datos sin señal.
 | La entrada (hasta el 24/11) | Una banda de fotos de pasarela que corre sola a pantalla completa, con la pregunta encima y sus opciones (17/11). Las fotos responden a lo que se contesta: looks de mujer, de hombre o sin género, y después casas de la escala elegida | Cada respuesta cambia la lectura (lo que cambia está en Acerca de). La ropa primero, como i-D y Vogue Runway; el gráfico que estuvo antes en ese lugar repetía el de Tendencias cuatro pantallas seguidas |
 | Tendencias (hasta el 24/11; hoy, Mis ciclos) | Un gráfico que rota entre cinco lecturas animadas de la búsqueda: qué sube y qué baja, qué está en su máximo, cuándo picó cada uno, lo que vuelve y uno contra otro (hasta el 10/11, un bloque oscuro de texto que la devolución marcó como obstructivo); debajo del título, una fila de looks que se mueve, y las tarjetas como fotos a sangre | Es lo que se mueve hoy, medido; después, cada atributo con su etapa y su señal. Sólo lo que tiene dato medido: el catálogo sintético no se muestra. La fila de looks queda sólo acá, donde la sección habla de «qué se está moviendo» |
 | El home (24/11) | «Qué diseñar. Y cuándo.», al lado de una foto de pasarela que cambia con cada idea | Lo que hace CICLO en una línea: qué diseñar y cuándo. Después, sólo cómo funciona, de dónde salen los datos, qué te da y el formulario; se sacó la sección «Una etapa para cada atributo», que no se entendía |
-| Mis ciclos (24/11; versión final el 30/11) | Arriba, pegada debajo del menú mientras se baja, la barra del proyecto («PROYECTO Verano 27 · Mujer · Para una marca · Fast fashion · Editar»). Debajo, «Gana terreno» y justo abajo «Pierde terreno»: las cinco que más suben y las cinco que más bajan, cada uno con su conclusión en una línea calculada («Jeans baggy duplicó su peso en dos años»), el mismo formato y una sola línea de fuente con un (i). Enseguida, Mis tendencias por señal | Es la herramienta de tu proyecto y la propuesta original de Cristian: gana arriba, pierde abajo, un gráfico con su conclusión y la unidad del eje. En la compu, los dos gráficos se achican lo necesario para que «Mis tendencias» asome en la primera pantalla. Se probaron un desplegable, una columna fija, «En foco», «Tu ventana» (el cono, que quedó en la ficha), una línea de tiempo con «Cómo se lee», «Uno contra otro» y un gráfico arriba de cada grupo: sumaban texto o separaban el gráfico de lo que había que decidir |
+| Mis ciclos (24/11; versión final el 30/11) | Un bloque gris, «Tu proyecto»: el nombre grande, las opciones como etiquetas, «Editar» y una línea («Google no separa por público ni por tipo de marca: lo que cambia con tu proyecto es cuáles te convienen»). Adentro, «Cuánto se buscó cada tendencia en Google, año por año» con un (i), y dos gráficos uno debajo del otro: «▲ Para entrar», las 5 que más crecen de tus tarjetas Entrar, y «▼ Para salir», las 5 que más caen de tus Salir, en el color de la señal. Cada nombre dice «50 → 100» y, al pasar el mouse, una frase («En 2022 se buscaba la mitad que en su año más buscado; en 2024 llegó a su máximo»). Debajo, Mis tendencias por señal | Es la herramienta de tu proyecto: los gráficos muestran lo que te conviene a vos, no lo mismo para todos, y el bloque gris lo marca. La propuesta original de Cristian (un gráfico arriba del otro, con su conclusión y la unidad) con el formato único que pidió Iván. Se probaron un desplegable, una columna fija, «En foco», «Tu ventana», una línea de tiempo, «Uno contra otro» y un gráfico arriba de cada grupo |
 | Explorar (24/11; selector el 29/11) | «Explorar las tendencias del mundo»: cualquier género, cualquier mercado; seis filas de tarjetas verticales y «El recorrido de [atributo]», con el nombre como selector | Mis ciclos es MI proyecto; Explorar es TODO, y los títulos lo dicen. Las fotos van verticales para que se vea el look entero; los atributos sin foto, al final. El nombre del recorrido es un selector, con «Cambiar» al lado y «Probá también» con tres o cuatro atributos cercanos, porque no se entendía que se podía cambiar |
 | La ficha | La señal grande, con una línea de por qué | Es la decisión. El gráfico la sostiene; el detalle está en el «?». Con menos de tres capas de datos, una franja por capa en vez del gráfico de capas, para que una sola línea no parezca un dato flojo |
 | Diseñar | La pregunta del paso, con la foto de pasarela de cada prenda y su silueta como etiqueta (18/11) | Un paso, una decisión; lo elegido queda en una barra abajo, cada elección con su miniatura. Un tipo sin foto propia conserva su dibujo: prestarle la foto de otro diría algo falso de esa prenda |
@@ -299,7 +301,7 @@ los mismos datos sin señal.
 **Un solo formato de gráfico (30/11).** Iván marcó que unos elementos tenían dos gráficos separados y otros varias
 líneas en uno, y que los gráficos estaban agrupados lejos de lo que explicaban. El criterio, aplicado en Mis ciclos:
 (a) si varios atributos comparten el eje, van en un solo gráfico de varias líneas, no en gráficos separados; (b) cada
-gráfico va junto a la sección que explica. Los dos de Mis ciclos (Gana terreno arriba y Pierde terreno abajo, desde la vuelta X) tienen el mismo formato: líneas, eje 2010–2024 en
+gráfico va junto a la sección que explica. Los dos de Mis ciclos («Para entrar» arriba y «Para salir» abajo) tienen el mismo formato: líneas, eje 2010–2024 en
 0–100 sobre el mejor año de cada atributo, el mismo alto y el mismo ancho (8 de 12 columnas, la leyenda en las otras 4),
 los mismos colores y la misma letra; arriba, el título en etiqueta y una conclusión de una línea. Así se leen igual y
 se pasa de uno al otro sin aprender un gráfico nuevo. El resto de la app (la ficha con franjas separadas cuando

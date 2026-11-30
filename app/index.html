@@ -2857,6 +2857,8 @@ html body .app #v-radar .mcbarf:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not
 html body .app #v-radar .mcbarf b:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){white-space:nowrap}
 html body .app #v-radar .mcwi b:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){white-space:nowrap}
 @media (max-width:599px){html body .app #v-radar .mcwexp:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){position:static;grid-column:1/-1;min-height:2.8em} html body .app #v-radar .mcbarf:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){flex-wrap:wrap}}
+
+@media (max-width:599px){html body .app #v-radar #mcgrafs .mcwley:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){grid-template-columns:1fr!important} html body .app #v-radar #mcgrafs .mcwexp:empty:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none} html body .app #v-radar #mcgrafs .mcwexp:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){min-height:0!important;margin:6px 4px 0}}
 </style>
 
 <div class="app">
@@ -3631,7 +3633,7 @@ function ficha(t){
   const body=document.createElement('div');body.className='pbody';
   // para mirar de un vistazo: el nombre y la etapa; las cifras y la serie, en la ficha (27/10)
   body.innerHTML=`<div class="ptop"><h3 class="pname serif">${t.n}</h3><span class="pkind">${t.k}</span></div>`;
-  if(ef.de)body.appendChild(pista(ef.et,ef.de));else body.insertAdjacentHTML('beforeend','<p class="psinet">Sin etapa en el modelo: la señal sale de la búsqueda</p>');
+  if(ef.de)body.appendChild(pista(ef.et,ef.de));else body.insertAdjacentHTML('beforeend','<p class="psinet">Sin pasarela: la etapa sale de la búsqueda</p>');
   // la señal, en la tarjeta: es lo que se decide (papel del 04/11). La misma que da la ficha
   const sg=señalTend(t);body.insertAdjacentHTML('beforeend',`<span class="sen psen ${sg.cls}">${sg.icono} ${sg.palabra}</span>`);
   b.appendChild(body);

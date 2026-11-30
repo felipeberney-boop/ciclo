@@ -628,6 +628,13 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v1.98 · 30/11/2026 · Vuelta Y: los gráficos del proyecto, y el texto para cualquiera
+
+«Para entrar» y «Para salir» salen de las tarjetas Entrar y Salir de tu proyecto, en el color de la señal, dentro de un
+bloque gris «Tu proyecto» con el nombre, las opciones y una línea que dice qué filtra. Para que cambien con el tipo de
+marca, los 52 atributos sin pasarela tienen ahora una etapa calculada con su búsqueda, y decide la misma regla que en el
+K-means. El texto dice «cuánto se buscó cada tendencia», «su año más buscado» y «50 → 100», con una frase por atributo.
+
 ## v1.97 · 30/11/2026 · Vuelta X: Gana arriba, Pierde abajo
 
 Mis ciclos vuelve a la propuesta original de Cristian: debajo del proyecto, «Gana terreno» y justo abajo «Pierde

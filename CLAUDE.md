@@ -311,3 +311,15 @@ Requires `npm install playwright` / `pip install pillow`.
 - `mcWAjustar()`: en la compu, si «Mis tendencias» no asoma en la primera pantalla, los dos gráficos se achican juntos
   (`mcWH`, de 260 a 150 px). En el celular, 220 px.
 - Una tarjeta resalta su línea si está en cualquiera de los dos gráficos (`mcWDeTarjeta(id)`).
+
+## Vuelta Y (30/11): los gráficos del proyecto y el texto para cualquiera
+
+- **La señal cambió:** los atributos sin K-means (52 de 65) tienen etapa por la búsqueda (`etapaBusqueda(id)`: cae →
+  Saturada; sube y nivel 2023–24 ≥ 85 → Pico; sube tras un pico ≥ 85 en 2010–17 que bajó a ≤ 50 en 2015–22 → En retorno;
+  sube y < 40 → Emergente; si no, En ascenso; ±3 → sin etapa, Esperar) y `señal()` aplica `CONSEJO` como en el K-means.
+  `armar_datos_llm.js` repite la regla (`etapaB`): si cambiás una, cambiá la otra y regenerá `ciclo_datos.md`.
+- **Mis ciclos:** `#mcbloque` (fondo gris) con `#mcbcab` (`mcCab()`: «Tu proyecto», H2, chips, Editar, la línea honesta) y
+  `#mcgrafs`: `mcFuente()` arriba («Cuánto se buscó cada tendencia…» y su (i)), «▲ Para entrar» (`mcW.ga`, de las
+  tarjetas Entrar) y «▼ Para salir» (`mcW.pi`, de las Salir), con tonos de la señal (`mcWCols`). Con proyecto propio,
+  `.mcproy.mcfija` aparece al bajar (`mcBarraVer`).
+- **Números de búsqueda:** siempre «50 → 100» (`mcFlecha`) y la frase `mcFrase` (title, `.mcwexp`); nunca «+50 puntos».

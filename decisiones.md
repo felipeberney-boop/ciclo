@@ -5119,3 +5119,64 @@ las tarjetas.
   en línea y en nombre, el (i), sin errores. Capturas en `diseno/rediseno_2026-11-24/X/` (los «antes» son los
   «después» de la vuelta W).
 - **La lista del punto 2 de la vuelta W sigue en espera** de la respuesta de Iván.
+
+## 2026-11-30 · Vuelta Y: los gráficos de Mis ciclos salen del proyecto, y el texto se entiende
+
+Pedido: «que los gráficos sean DEL PROYECTO y que el texto se entienda». La estructura de la vuelta X queda.
+
+**Punto 1 · Los gráficos salen del proyecto, y para eso cambió la señal.**
+- «▲ Para entrar»: de las tarjetas Entrar de este proyecto, las 5 que más crecieron 2022→2024. «▼ Para salir»: de las
+  Salir, las 5 que más cayeron. Con menos de 5 se muestran las que haya; con 0, una línea («En este proyecto no hay nada
+  para salir»). Títulos y líneas en el color de su señal (cinco tonos del verde o del rojo). Debajo del título, «Las 5
+  que más crecen de tus 15 para entrar», con las cuentas reales.
+- **La verificación dio idénticos.** Con Mujer · Para una marca · Fast fashion y con High fashion salían las mismas 5 y
+  5. Sólo 13 de 65 atributos están en el K-means, y sólo en esos el tipo de marca cambiaba la señal; los otros 52
+  decidían por si subían o bajaban más de 3 puntos, igual para cualquier marca. Entre fast y high cambiaban 4 (Buzo,
+  Floral, Cargo, Trench), ninguno entre los que más se mueven. Se le preguntó a Felipe y eligió cambiar el modelo de
+  señal (las otras opciones: dejarlo igual y decirlo, o priorizar en el gráfico los atributos que dependen del proyecto).
+- **El cambio (`etapaBusqueda`).** Los 52 sin pasarela reciben una etapa calculada sólo con su búsqueda (GREL) y decide
+  la misma regla `CONSEJO` que en el K-means. La etapa:
+  - casi quieta (±3 de 2022 a 2024): sin etapa, Esperar, como antes;
+  - cae: Saturada;
+  - sube y en 2023–24 está en 85 o más de su mejor año: Pico;
+  - sube y ya tuvo un año de 85 o más en 2010–2017 que bajó a 50 o menos en 2015–2022: En retorno;
+  - sube y está debajo de 40: Emergente; si no, En ascenso.
+  Quedan 21 saturadas, 7 en ascenso, 9 en retorno, 3 en pico y 12 quietas. Los umbrales (85, 50, 40) son una regla
+  declarada, no se ajustaron contra nada; la etapa por búsqueda es más pobre que la del K-means (no ve la pasarela) y
+  la ficha dice de dónde sale («En ascenso, por la búsqueda»).
+- **Qué cambia en los cuatro tipos de marca (mujer, para una marca):**
+  - Fast fashion: Entrar 15 (antes 24), Esperar 21, Salir 29. Para entrar: Jeans baggy, Gamuza, Merino, Mocasines,
+    Plisado.
+  - High fashion: Entrar 8 (antes 20), Esperar 28, Salir 29. Para entrar: Jeans baggy, Gamuza, Merino, Plisado, Rayas.
+  - Contemporary: igual que fast fashion en los gráficos (15 / 21 / 29).
+  - Diseñador emergente: Entrar 17, Esperar 12, Salir 36. Para entrar: Jeans baggy, Gamuza, Falda maxi, Lana, Popelina.
+  - **«Para salir» es igual en fast, contemporary y high fashion** (Blusa, Cut-outs, Vestido cruzado, Polera, Vestido
+    slip): en `CONSEJO`, lo saturado es Salir para todos. Cambia en la marca de autor (36, suma lo que está en pico).
+  - Las tarjetas cambian más que los gráficos: en fast fashion, Falda maxi, Lana y Popelina pasan a Esperar (en retorno:
+    «está volviendo, pero todavía no») y Mocasines entra (en pico: «el último tren»); en high fashion, Mocasines espera.
+- Los datos del asistente (`app/llm/ciclo_datos.md`, `codigo/armar_datos_llm.js`) también dicen la etapa por búsqueda.
+
+**Punto 2 · El bloque «Tu proyecto».** Fondo gris de la paleta y esquinas redondeadas, con los dos gráficos adentro.
+Arriba: «Tu proyecto» en etiqueta, el nombre en H2, las opciones como chips y «Editar». Debajo, una línea: «Google no
+separa por público ni por tipo de marca: lo que cambia con tu proyecto es cuáles te convienen.» (ahora es cierta en
+los gráficos también). Mis tendencias queda afuera. La barra fina sticky aparece recién cuando el encabezado del bloque
+sale de la pantalla, para no repetir el proyecto dos veces. Sin proyecto o con el perfil de un link, el aviso de siempre
+queda arriba y el bloque sólo tiene la línea honesta.
+
+**Punto 3 · El texto, para cualquiera.**
+- Sale «Cada línea se compara con su mejor año…» y el «+50». Arriba de los gráficos: «Cuánto se buscó cada tendencia en
+  Google, año por año (todo el mundo, 2010–2024).» con un (i).
+- **El (i), verificado contra GREL** (`codigo/pegar_lotes_trends.py`). El texto pedido decía «entre todas las búsquedas
+  de moda»: GREL divide por la mediana de 16 búsquedas de moda de referencia. Se corrigió el texto, no el cálculo:
+  «No son cantidades de búsquedas: Google no las da. Es cuánto pesa esa palabra frente a otras 16 búsquedas de moda que
+  tomamos de referencia, cada año, y se lleva a 100 en su mejor año. Por eso cada tendencia se compara sólo con su
+  propia historia, no con otra. 2025 queda afuera porque ese año Google cambió cómo mide.»
+- En el eje, al lado del 100: «su año más buscado».
+- Los nombres de las líneas dicen «50 → 100» (2022 → 2024). Al pasar el mouse, o con el primer toque en el celular,
+  aparece una frase armada con los números de cada atributo (`mcFrase`): «En 2022 se buscaba la mitad que en su año más
+  buscado; en 2024 llegó a su máximo.» Usa la mitad, un tercio, un cuarto, dos tercios o tres cuartos cuando el número
+  está a 2,5 o menos; si no, el porcentaje.
+- Las tarjetas, la ficha y Explorar dicen «Búsqueda 2022 → 2024: 50 → 100». La barrita de la tarjeta salió: medía los
+  puntos ganados, que ya no se muestran.
+- **Probado:** demo 8 de 8 después de cada punto; 1440×900 con «Mis tendencias» en el píxel 850 (gráficos de 166 px);
+  393 apilado con la leyenda en una columna; sin errores. Capturas en `diseno/rediseno_2026-11-24/Y/`.

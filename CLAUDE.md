@@ -348,3 +348,11 @@ Requires `npm install playwright` / `pip install pillow`.
   `mcForo`, Zara). Las tarjetas usan `mcFilas()` (`.mcd3`, tres filas como máximo). Los grupos tienen la línea de su
   señal arriba (`.mcgrcab` border-top).
 - **Gráfico de capas:** al pasar, dos renglones («Búsqueda · 2018 / 64 % de su año récord»); lejos de una curva, nada.
+
+## Vuelta AB (30/11): hoy y récord
+
+- **Nunca «58 % → 86 %».** Todo número de búsqueda se dice con `mcHoyTxt(mcHoyG(id))` → «Hoy 86 % · récord en 2016» (o
+  «récord: hoy»); corto en tarjetas (`mcHoyTxt(x,true)`). Reddit: `mcHoyR(r)`, con 2025 como su último año.
+- En `mcWSVG`, `.mcwrec` es el punto vacío del récord; el lleno es el último año. `mcWConc(k,id)` arma la conclusión.
+- La (i) de Mis ciclos y la tabla de Acerca de («De dónde es cada dato», 16 filas) están escritas sin «peso», «índice»,
+  «normalizado» ni «mediana»: los gráficos dividen por 16 palabras de moda de referencia (no 35: esas son del K-means).

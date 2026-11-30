@@ -628,6 +628,13 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.1 · 30/11/2026 · Vuelta AB: hoy y récord
+
+Los porcentajes se dicen con palabras: «Hoy 86 % · récord en 2016» en vez de «58 % → 86 %», con el récord marcado en la
+línea con un punto vacío y hoy con uno lleno. La línea de arriba dice qué es 100 % y 50 %, y la (i) explica para una
+persona por qué no hay cantidades y por qué se compara con las búsquedas de moda. Acerca de tiene una fila por cada
+fuente que se ve en la app.
+
 ## v2.0 · 30/11/2026 · Vuelta AA: un solo cartel por vez
 
 Pasar el mouse ya no abre cajas de texto: en Mis ciclos sólo resalta la línea, y en los gráficos de la ficha y de Explorar

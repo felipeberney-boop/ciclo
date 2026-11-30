@@ -26,7 +26,7 @@ moda, es la medición. 2024 es el último año que se puede comparar. Reddit sí
 
 **2 · ¿Por qué los gráficos cambian con el proyecto?** (Mis ciclos → el bloque «Tu proyecto»)
 Google no separa por público ni por tipo de marca: las curvas son las mismas para todos. Al lado de cada nombre sí
-cambia lo que depende de vos: el Reddit de tu público en % de su año récord (mujeres u hombres), el catálogo de Zara si sos fast fashion, y
+cambia lo que depende de vos: el Reddit de tu público («hoy 70 %», mujeres u hombres), el catálogo de Zara si sos fast fashion, y
 debajo del proyecto las marcas de tu sector con su puesto en Lyst. Lo que cambia es cuáles te
 convienen: «Para entrar» sale de tus tarjetas Entrar, y eso depende de la etapa de cada atributo cruzada con tu tipo de
 marca. Con fast fashion entran 15 y con high fashion 8: lo que está en su pico (Mocasines) entra para fast fashion y

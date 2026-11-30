@@ -5284,3 +5284,47 @@ entre paréntesis y el «no aparece». La fuente, con la (i) de cada fila.
 
 En todas las pantallas, después: como máximo una caja a la vez, y nada de más de dos renglones al pasar el mouse.
 Capturas en `diseno/rediseno_2026-11-24/AA/`.
+
+## 2026-11-30 · Vuelta AB: que se entienda el porcentaje
+
+Problema: «50 % → 100 %» se leía como «ahora → máximo», y con «58 % → 86 %» preguntaban por qué el máximo era 86.
+
+**1 · Hoy y récord, por separado.** En la leyenda, las tarjetas, la ficha, Explorar y el porqué de la señal (`mcHoy`,
+`mcHoyG`, `mcHoyR`, `mcHoyTxt`):
+- «Hoy 86 % · récord en 2016»; si el último año es el récord, «Hoy 100 % · récord: hoy». En las tarjetas, corto:
+  «Búsqueda: hoy 86 % · récord 2016».
+- «Hoy» es el último año medido: 2024 en Google; **2025 en Reddit**, que no tuvo el salto de medición (así sale el
+  ejemplo del pedido: «Reddit mujeres: hoy 100 % · récord: hoy» en Jeans baggy).
+- «en 2022: 58 %», chico, en la ficha y en Explorar. En la leyenda no: no entraba en un renglón con Reddit y Zara.
+- En la leyenda, Reddit va corto («Reddit mujeres: hoy 70 %»): con su récord y Zara el renglón se cortaba. El récord de
+  Reddit está en las tarjetas y la ficha.
+- En el gráfico, un punto vacío en el año récord de cada línea y uno lleno en 2024 (si 2024 es el récord, sólo el lleno).
+- La conclusión de cada gráfico, en el mismo idioma (`mcWConc`): «Jeans baggy es la que más creció: estaba en 50 % en
+  2022 y en 2024 llegó a su récord.» / «Blusa es la que más cayó: estaba en 98 % en 2022 y hoy está en 67 % (su récord
+  fue en 2016).» La cuenta pasó al título: «▲ Para entrar · las 5 que más crecen de tus 15».
+
+**2 · La línea de arriba**, en dos renglones: «Cuánto se buscó cada tendencia en Google, en todo el mundo, de 2010 a
+2024. / 100 % = el año en que más se buscó. 50 % = la mitad que ese año.»
+
+**3 · La (i).** Verificado antes de escribir: los gráficos dividen cada año por la mediana de **16** búsquedas de moda de
+referencia (`codigo/pegar_lotes_trends.py`, «la mediana de GREL sigue siendo la de las 16 series originales»); las 35
+son sólo las del K-means (`decisiones.md`, 20/10). El texto del pedido ya decía 16; quedó tal cual:
+
+> Google no dice cuánta gente buscó algo: sólo dice cuánto se buscó comparado con otros momentos. Por eso usamos porcentajes de su mejor año.
+> Lo medimos entre las búsquedas de moda (16 palabras de moda como referencia), para que no cuente que cada año se usa más Google.
+> Cada tendencia se compara sólo con su propia historia, no con otra. 2025 no está porque ese año Google cambió la forma de medir.
+
+**4 · De dónde viene cada dato.** Acerca de → «De dónde es cada dato» pasó de una tabla de 9 fuentes (de dónde, período,
+cuánto, cada cuánto) a una de 16: cada fuente que se ve en la app, con qué mide, de dónde, años, quién lo produce, para
+qué la usa CICLO y su límite, sin jerga. Se sumaron Reddit separado por foro, la etapa, la etapa por la búsqueda, lo
+punteado, CLIP, el modelo que escribe y los informes de Lyst. Las (i) cortas dejaron de decir «pesa». En
+`preguntas_probables.md`: qué es el 100 %, por qué 86 % y no 100 %, por qué no hay cantidades, por qué se divide por las
+búsquedas de moda y por qué termina en 2024.
+
+**5 · Releído.** Se reescribieron dos textos que había que leer dos veces: el porqué de la señal («hoy 86 % · récord
+2016, búsqueda mundial 2022→2024, frente a las otras búsquedas de moda» → «hoy 86 % · récord 2016, en Google, todo el
+mundo») y el de los atributos quietos («Sin etapa en el K-means: decide si gana o pierde terreno afuera» → «Casi no se
+movió en Google entre 2022 y 2024»).
+
+Probado: demo 8 de 8 después de cada punto; «Mis tendencias» asoma en 1440×900 (píxel 863); sin errores. Capturas en
+`diseno/rediseno_2026-11-24/AB/`.

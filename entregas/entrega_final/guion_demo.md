@@ -73,10 +73,11 @@ Nombre «Verano 27», un email, Mujer → Para una marca → Fast fashion → «
 **2 · Mis ciclos** (1:45). El bloque gris es tu proyecto: «Verano 27», Mujer · Para una marca · Fast fashion, y debajo
 las marcas del sector («como Zara, H&M, Shein»).
 - **La línea de arriba** (es lo primero que van a preguntar): > «Cuánto se buscó cada tendencia en Google, en todo el
-  mundo, de 2010 a 2024. 100 % es su año récord.» Tocar el (i): no son cantidades, Google no las da.
+  mundo, de 2010 a 2024. 100 % es el año en que más se buscó; 50 %, la mitad.» Tocar el (i): Google no dice cuánta gente
+  buscó, y lo medimos entre 16 palabras de moda para que no cuente que cada año se usa más Google.
 - **«▲ Para entrar»**: > «De mis 15 para entrar, las 5 que más crecen.» Pasar el mouse por Gamuza: sólo se resalta su
-  línea. > «En 2022 estaba en el 58 % de su año récord; en 2024, en el 86 %. Debajo: en Reddit de mujeres, de 57 % a
-  63 %, y en el catálogo de Zara de febrero de 2024, 20 prendas.» **«▼ Para salir»**, lo mismo con las que caen.
+  línea. > «Hoy está en 86 % y su récord fue en 2016: es el punto vacío de la línea. En Reddit de mujeres está en 70 %,
+  y en el catálogo de Zara de febrero de 2024 había 20 prendas.» **«▼ Para salir»**, lo mismo con las que caen.
 - **Si da el tiempo:** tocar «Editar», pasar a Hombre · High fashion y volver. > «Para entrar baja de 15 a 8: Mocasines,
   que está en su pico, sale para el lujo porque llegaría tarde. El Reddit pasa a ser el de hombres, desaparece Zara y
   aparecen Loewe, Miu Miu y Bottega Veneta con su puesto en Lyst.»

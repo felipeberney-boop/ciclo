@@ -71,7 +71,8 @@ const OUT = path.join(os.tmpdir(), 'ciclo_demo');
     const r = await p.evaluate(() => { const u = as.hist[as.hist.length - 1]; return { r: u.r && [u.r.conclusion, u.r.respaldo].join(' / '), error: u.error, sin: !!u.sinClave || !$('#askey').value, tok: u.tok, pieza: u.P && (u.P.titulo || u.P.t) }; });
     if (KEY && !r.r) throw new Error(r.error || 'sin respuesta');
     if (KEY) { await p.locator('.ltver summary').last().click(); }
-    return r.r ? `${r.r} · pieza: ${r.pieza} · ${r.tok}` : `sin clave, la burbuja dice: ${await p.locator('.ltcic').last().locator('.ltsin, .ltact').first().textContent()}`;
+    // 30/11 vuelta AC: sin Groq (o si Groq no contesta) responden por escrito las reglas de CICLO (.ltrc)
+    return r.r ? `${r.r} · pieza: ${r.pieza} · ${r.tok}` : `reglas de CICLO: ${(await p.locator('.ltcic').last().locator('.ltrc, .ltsin').first().textContent()).slice(0, 110)}`;
   });
   await paso('El brief, la pirueta: tres elecciones y el veredicto', async () => {
     if (ANCHO < 760 && await p.isVisible('#navmenu')) await p.click('#navmenu');

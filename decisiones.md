@@ -4890,3 +4890,24 @@ CONTRA OTRO"».
 Capturas en `diseno/rediseno_2026-11-24/V/`. Hay antes y después, en fast fashion y diseñador emergente, en 1280×800,
 1440×900, 1920×1080 y 393, más la lista abierta (`*_hover`) y el (i) abierto. `probar_demo.js` da 8 de 8 en la compu y
 en el celular.
+
+## 2026-11-29 · Vuelta V, punto 2: home, «Y estas fuentes lo comprueban» en fichas
+
+Pedido: «El párrafo "Comprueban, no deciden: Reddit (…)" es un bloque de texto que no se lee. Que quede con la misma forma
+que "Dos fuentes deciden", pero más chico».
+
+- El párrafo pasa a un subtítulo, «Y estas fuentes lo comprueban», y una grilla de seis fichas: nombre en negrita, para
+  qué sirve en pocas palabras y los años.
+  - Reddit · de qué se habla, mujeres y hombres · 2012–2025
+  - Google Shopping · intención de compra · 2008–2025
+  - Lyst · las marcas más buscadas · 2018–2026
+  - H&M · compras reales · 2018–2020
+  - Amazon · reseñas de compradores · 2012–2023
+  - Google Argentina · 14 términos en español · 2004–2025
+- Los años de Google Argentina salen de `datasets/fuentes_y_descargas.md`.
+- La grilla tiene tres columnas en la compu y dos en el celular.
+- La frase de cada cuánto se actualizaría queda en una línea aparte, de 13 px.
+- Salieron del home los detalles de cada fuente: «foros de moda en inglés», «sin país», «el dataset no dice el país» y
+  «reseñas de amazon.com». Siguen en Acerca de y en el racional.
+
+Capturas: `diseno/rediseno_2026-11-24/V/antes_home_datos_*` y `despues_home_datos_*` / `despues_fichas_home_datos_393`.

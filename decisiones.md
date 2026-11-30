@@ -4911,3 +4911,34 @@ que "Dos fuentes deciden", pero más chico».
   «reseñas de amazon.com». Siguen en Acerca de y en el racional.
 
 Capturas: `diseno/rediseno_2026-11-24/V/antes_home_datos_*` y `despues_home_datos_*` / `despues_fichas_home_datos_393`.
+
+## 2026-11-29 · Vuelta V, punto 3: texto de más en Diseñar, Explorar, la ficha, Preguntar y El brief
+
+Pedido: «Sacá los párrafos que no son título, dato, conclusión ni fuente. NO reescribas nada nuevo: sólo sacás o acortás…
+pasame la lista de lo que sacaste, pantalla por pantalla». Acerca de no se tocó.
+
+Hice el inventario en el navegador: cada párrafo visible de 25 caracteres o más, pantalla por pantalla.
+
+- **Explorar ciclos:** sale el bloque «Cómo se lee · CICLO no predice» (la etapa, lo punteado, el 100), porque repite el de
+  la ficha. La línea bajo el gráfico ya dice «Índice 0–100 de su propio máximo · punteado: no predice», con su (i).
+- **Preguntar:** sale «Por un atributo, una marca o un diseño tuyo. (CICLO te contesta con los datos que tiene.)».
+- **Diseñar (paso Corte):** «Se mide en jeans porque es donde Google Trends separa los cortes; vale como referencia para
+  cualquier pantalón largo.» se acorta a «Se mide en jeans porque es donde Google Trends separa los cortes.»
+- **El brief:**
+  - sale el subtítulo «Te llega un encargo. Diseñás en tres toques. CICLO te dice si tuviste ojo.». El de «¿Lo viste
+    venir?» queda, porque es la pregunta del juego;
+  - «Clavás con 7 o más. Encadená briefs y armá una racha.» se acorta a «Clavás con 7 o más.»;
+  - en el veredicto sale la frase «Mi look: 6/10 para Miu Miu, 7/10 para COS, 6/10 para Zara.», que repetía los tres
+    puntajes de arriba. «Copiar» sigue copiando esa frase.
+- **La ficha:** no saqué nada.
+  - «Cómo se lee · CICLO no predice» queda, porque es lo que pidió la devolución F («que quede claro que no predice: qué
+    es la etapa, qué es lo punteado, qué es 100»).
+  - La nota «Índice 0–100… Google y Vogue no separan por género» queda: es la fuente y lo que pidió la devolución D.
+  - El porqué de la señal es la conclusión.
+- **Quedaron a propósito:**
+  - los ejemplos de conversación de Preguntar (devolución G) y «Contestó: …», que es la fuente de cada respuesta;
+  - «Todos los públicos y mercados, sin filtro.» en Explorar (devolución E);
+  - las definiciones de cada opción de Diseñar (son el dato de la opción);
+  - «A las tres seguidas, una pieza de archivo.» en «¿Lo viste venir?».
+
+Capturas: `diseno/rediseno_2026-11-24/V/despues_{explorar,preguntar,brief,brief_veredicto}_1440.png`.

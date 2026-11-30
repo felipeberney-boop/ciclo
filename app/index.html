@@ -2754,6 +2754,8 @@ html body .app #v-inicio .hcomp span:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5
 html body .app #v-inicio .hcomp .hcompa:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:13px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 html body .app #v-inicio .hcompu:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){font-size:13px!important;margin-top:12px!important;color:var(--tinta-2)!important}
 @media (max-width:599px){html body .app #v-inicio .hcomp:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body .app #v-mover #bfsub:empty:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:none}
+html body .app #v-mover .bffrase:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:10px 0!important;display:flex!important;justify-content:center!important}
 html body .app #cuentacuerpo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:calc(8*var(--g-col) + 7*var(--g-med))}
 html body .app #v-cuenta .cusec:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){max-width:none!important}
 html body .app #v-cuenta .cuyo:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7){display:grid!important;grid-template-columns:var(--g-col) minmax(0,1fr) auto;column-gap:var(--g-med)!important}
@@ -3180,7 +3182,7 @@ La búsqueda de cada término se divide por el promedio de los 35 términos de m
 
     <!-- ================= RACIONAL ================= -->
     <section class="view" id="v-mover" hidden>
-      <div class="vhead"><div><h1>El brief</h1><p class="sub" id="bfsub">Te llega un encargo. Diseñás en tres toques. CICLO te dice si tuviste ojo.</p></div></div>
+      <div class="vhead"><div><h1>El brief</h1><p class="sub" id="bfsub"></p></div></div>
       <div class="bfmodos" id="bfmodos" role="tablist" aria-label="Juego"><button type="button" role="tab" data-modo="brief" aria-selected="true">El encargo</button><button type="button" role="tab" data-modo="viste" aria-selected="false">¿Lo viste venir?</button></div>
       <div class="mv" id="mv"></div>
     </section>
@@ -4490,7 +4492,7 @@ function pintarDisenar(){setTimeout(dzAcum,0);
     enlazar('data-ti','tipo');
   }else if(dz.paso==='corte'){
     const L=TAX.cortes.map(x=>{const s=dzSeñal(x);return {id:x.id,n:x.n,d:x.d,vis:dzSil(x.sil,x.n),s,dato:dzDatoTxt(s),attr:'data-co',on:dz.corte===x.id};}).sort(dzOrden);
-    C.innerHTML=dzPanel('¿Qué corte?','La parte de cada corte en las búsquedas de jeans de 2024 y cuánto cambió desde 2022. Si el corte tiene etapa en el K-means, decide la regla de CICLO para tu perfil.',L,'Se mide en jeans porque es donde Google Trends separa los cortes; vale como referencia para cualquier pantalón largo.')+saltear('corte');
+    C.innerHTML=dzPanel('¿Qué corte?','La parte de cada corte en las búsquedas de jeans de 2024 y cuánto cambió desde 2022. Si el corte tiene etapa en el K-means, decide la regla de CICLO para tu perfil.',L,'Se mide en jeans porque es donde Google Trends separa los cortes.')+saltear('corte');
     enlazar('data-co','corte');conSaltear('corte');
   }else if(dz.paso==='tiro'){
     const L=TAX.tiros.map(x=>{const s=dzSeñal(x);return {id:x.id,n:x.n,d:x.d,vis:dzSil(x.sil,x.n),s,attr:'data-tr',on:dz.tiro===x.id};});
@@ -4837,8 +4839,7 @@ function ltEjemplos(){
   return `<div class="ltejemplos"><p class="eti">Así contesta CICLO</p>${E.map(([q,a])=>`<div class="ltejm"><p class="ltejq">${escH(q)}</p><p class="ltejr">${a}</p><p class="ltejquien">Contestó: reglas de CICLO con datos medidos, sin modelo de lenguaje · <button type="button" class="lnk" data-q="${escH(q)}">Preguntalo</button></p></div>`).join('')}</div>`;}
 function ltVacio(){const D=asDiseno(),idx=CLIP.idx;
   const sug=[...TZ_SUG,...(D.chips.length?[`Leé mi diseño: ${D.chips.map(c=>c.v.toLowerCase()).join(' · ')}`]:[])];
-  return `<div class="ltvacio"><p class="ltintro">Por un atributo, una marca o un diseño tuyo. CICLO te contesta con los datos que tiene.</p>
-    <div class="ltsug">${sug.map(t=>`<button type="button" class="ltsugb" data-q="${escH(t)}">${escH(t)}</button>`).join('')}</div>
+  return `<div class="ltvacio"><div class="ltsug">${sug.map(t=>`<button type="button" class="ltsugb" data-q="${escH(t)}">${escH(t)}</button>`).join('')}</div>
     ${ltEjemplos()}
     <div class="ltej"><span>O probá con un look de pasarela</span><div>${LT_EJ.map(([n,k])=>`<button type="button" class="ltejb" data-i="${QEJ[k]}" data-n="${n}">${idx?`<img alt="" src="${vogueFoto(idx.f[QEJ[k]],320)}">`:''}<span>${n}</span></button>`).join('')}</div></div></div>`;}
 /* el hilo entero; si nuevo, baja hasta el último mensaje (sin mover lo de arriba) */
@@ -5792,7 +5793,7 @@ function pintarRecorridos(){
   recContexto='explorar';
   const o=REC.find(x=>x.id===recSel);
   pintarExplorarDatos(o);
-  {let c=$('#rcslee');if(!c){c=document.createElement('div');c.id='rcslee';$('#rdesde')?.insertAdjacentElement('afterend',c);}if(c)c.innerHTML=comoSeLee(o);}
+  {const c=$('#rcslee');if(c)c.remove();} // vuelta V: en Explorar no se repite «Cómo se lee»; la línea del gráfico ya dice «punteado: no predice»
   $('#rleg').innerHTML=recLeyenda(o);
   $$('#rleg .legi').forEach(b=>b.addEventListener('click',()=>{recFoco=recFoco===b.dataset.k?null:b.dataset.k;pintarRecorridos();$(`#rleg .legi[data-k="${b.dataset.k}"]`)?.focus();}));
   const rc=$('#rchart');rc.innerHTML='';
@@ -6002,7 +6003,6 @@ function preguntarVacio(){const v=$('#v-lectura .ltvacio');if(!v||v.dataset.p)re
   const pool=[...(GATE_FOTOS.pub[{mujer:'mujer',hombre:'hombre'}[publico]||'todos']||[]),...GATE_FOTOS.var],vistos=new Set(),F=[];
   pool.forEach(x=>{if(!vistos.has(x[1])){vistos.add(x[1]);F.push(x);}});
   const intro=v.querySelector('.ltintro'),sug=v.querySelector('.ltsug'),ej=v.querySelector('.ltej');
-  if(intro)intro.textContent='Por un atributo, una marca o un diseño tuyo.';
   const col=document.createElement('div');col.className='pvcol';
   col.innerHTML=`<figure class="pvfoto">${F.slice(0,8).map((f,i)=>`<img class="${i?'':'on'}" src="${vogueFoto(f[0],640)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join('')}<figcaption>${escH(F[0][1])} · ${TEMP[F[0][2]]||''} ${F[0][3]}</figcaption></figure>`;
   const der=document.createElement('div');der.className='pvder';if(intro)der.appendChild(intro);if(sug)der.appendChild(sug);
@@ -6597,7 +6597,7 @@ function pintarViste(C){if(!vv)vvNuevo();const o=REC.find(x=>x.id===vv.id),nom=o
       <p class="vvbot"><button type="button" class="mvbtn" id="vvotro">Otro look →</button></p></div></div>`;
   $('#vvotro').onclick=()=>{vvNuevo();pintarViste(C);};}
 document.addEventListener('click',e=>{const b=e.target.closest('#bfmodos [data-modo]');if(!b)return;bfModo=b.dataset.modo;
-  const sb=$('#bfsub');if(sb)sb.textContent=bfModo==='viste'?'Un look de archivo y un atributo. ¿Subió, se quedó o bajó en los tres años siguientes?':'Te llega un encargo. Diseñás en tres toques. CICLO te dice si tuviste ojo.';
+  const sb=$('#bfsub');if(sb)sb.textContent=bfModo==='viste'?'Un look de archivo y un atributo. ¿Subió, se quedó o bajó en los tres años siguientes?':'';
   $$('#bfmodos [data-modo]').forEach(x=>x.setAttribute('aria-selected',x===b));pintarBrief();});
 /* 24/11 vuelta M: abajo de Mis tendencias, el próximo brief tal cual (casa, prenda, temporada y foto): «Aceptar» abre
    El brief en ese mismo encargo */
@@ -6625,7 +6625,7 @@ function pintarBrief(){const C=$('#mv');if(!C||typeof GREL==='undefined')return;
         <div class="bffoto">${f?`<img src="${vogueFoto(f.f,640)}" alt="${f.d}, ${TEMP[f.s]||''} ${f.y}"><span class="bfcred">${B.ref?'Referencia: ':''}${f.d} · ${TEMP[f.s]||''} ${f.y} · Vogue Runway</span>`:''}</div>
         <div class="bftxt"><p class="bfde">Brief · ${temp}</p><h2>${B.casa}</h2><p class="bfpr">${B.pn}</p>
           <p class="bfcat">${P.n} · produce en ${P.prod}${B.ref?` · baja a la calle lo que mostró ${f?f.d:'el lujo'}`:''}</p>
-          ${(()=>{const R=bfRacha();return R.r>0?`<p class="bfjuego">Racha: <b>${R.r}</b> · si este no llega a 7, vuelve a cero</p>`:R.m>0?`<p class="bfjuego">Tu mejor racha: ${R.m}. Clavás con 7 o más.</p>`:`<p class="bfjuego">Clavás con 7 o más. Encadená briefs y armá una racha.</p>`;})()}
+          ${(()=>{const R=bfRacha();return R.r>0?`<p class="bfjuego">Racha: <b>${R.r}</b> · si este no llega a 7, vuelve a cero</p>`:R.m>0?`<p class="bfjuego">Tu mejor racha: ${R.m}. Clavás con 7 o más.</p>`:`<p class="bfjuego">Clavás con 7 o más.</p>`;})()}
           <button type="button" class="mvbtn" id="bfok">Aceptar el brief</button></div></div></div>`;
     $('#bfok').onclick=()=>{bf.fase=0;bf.el=[];pintarBrief();};return;}
   if(typeof bf.fase==='number'){const pasos=bfPasos(),[tit,ops]=pasos[bf.fase];
@@ -6661,7 +6661,7 @@ function bfVeredicto(C,B,temp){const el=bf.el,cnt={};el.forEach(x=>cnt[x.m.k]=(c
     <p class="bfpor bfr" style="--t:${3.2+el.length*.5+.2}s">${pts(mejor)>pts(peor)?`${mejor.n} te subió el puntaje; ${peor.n} te lo bajó.`:'Las tres elecciones pesan lo mismo para esta casa.'}</p>
     <p class="bfcomp bfr" ${T(5.2)}>El mismo look, en las tres escalas</p>
     <div class="bfcasas">${cats.map((c,i)=>`<div class="bfcasa bfr${c===B.cat?' es':''}" style="--t:${5.5+i*.45}s"><b data-n="${bfPuntaje(c,el)}">0</b><span>/10 para ${nom(c)}</span><small>${PERFIL[c].n} · produce en ${PERFIL[c].prod}</small></div>`).join('')}</div>
-    <div class="bffrase bfr" ${T(7.2)}><p>${escH(frase)}</p><button type="button" class="gvolver" id="bfcopiar">Copiar</button></div>
+    <div class="bffrase bfr" ${T(7.2)}><button type="button" class="gvolver" id="bfcopiar">Copiar</button></div>
     <details class="qm bfqm"><summary aria-label="Cómo se calcula">?</summary><div class="qmc"><p>Cada elección tiene su serie de búsqueda mundial (Google Trends, corregida). Baja si perdió más de 3 puntos entre 2022 y 2024; quieta entre −3 y +3; pico si ganó y está en su techo; sube si ganó y todavía no llegó. Las tres pesan lo mismo.</p><p>Cada casa puntúa distinto el mismo momento: el lujo lo pone de moda mientras sube (10) y pierde interés cuando el fast fashion lo copia en el pico (4); el fast fashion gana en el pico (10) y no se arriesga con lo que recién sube (3); contemporary queda en el medio. Cuando baja, pierden todos. Es una regla del juego, no un pronóstico: CICLO no dice qué va a pasar.</p></div></details>
     <div class="mvbotones bfr" style="--t:7.6s"><button type="button" class="mvbtn" id="bfotro">${clavo?`Seguir la racha →`:'Otro brief →'}</button><button type="button" class="gvolver" id="bfre">Rediseñar este</button></div></div>`;
   const red=matchMedia('(prefers-reduced-motion:reduce)').matches;

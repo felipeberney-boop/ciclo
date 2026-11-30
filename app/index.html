@@ -3611,9 +3611,9 @@ const FUENTE_INFO={
    límite. El detalle largo (FUENTE_INFO: de dónde viene, cómo lo procesamos, qué sacamos) va en Acerca de, en el racional
    y en preguntas_probables.md, no en el cuadro */
 const FUENTE_CORTO={
-  gm:['Google Trends · todo el mundo · 2010–2024','Google no da cantidad de búsquedas: da una escala de 0 a 100, donde 100 es el momento en que más se buscó esa palabra.','Cada tendencia tiene su propio 100, así que no se compara una con otra. Cortamos en 2024 porque en 2025 Google cambió la forma de medir.'],
-  t:['Google Trends · todo el mundo · 2010–2024','Google no da cantidad de búsquedas: da una escala de 0 a 100, donde 100 es el momento en que más se buscó esa palabra.','Cada tendencia tiene su propio 100, así que no se compara una con otra. Cortamos en 2024 porque en 2025 Google cambió la forma de medir.'],
-  g:['Google Trends · todo el mundo · 2004–2024','Google no da cantidad de búsquedas: da una escala de 0 a 100, donde 100 es el momento en que más se buscó esa palabra.','Cada tendencia tiene su propio 100, así que no se compara una con otra. Cortamos en 2024 porque en 2025 Google cambió la forma de medir.'],
+  gm:['Google Trends · todo el mundo · 2010–2024','86 % = en el último dato (2024) se buscó un 86 % de lo que se buscó en su mejor año.','Cada tendencia se mide contra su propio mejor año, no contra las otras. 2025 no está porque Google cambió la forma de medir.'],
+  t:['Google Trends · todo el mundo · 2010–2024','86 % = en el último dato (2024) se buscó un 86 % de lo que se buscó en su mejor año.','Cada tendencia se mide contra su propio mejor año, no contra las otras. 2025 no está porque Google cambió la forma de medir.'],
+  g:['Google Trends · todo el mundo · 2004–2024','86 % = en el último dato (2024) se buscó un 86 % de lo que se buscó en su mejor año.','Cada tendencia se mide contra su propio mejor año, no contra las otras. 2025 no está porque Google cambió la forma de medir.'],
   cx:['Cómo se lee el gráfico','Cada curva va de 0 a 100 % de su propio récord: no compara una con otra.','Lo punteado no es un pronóstico.'],
   v:['Vogue Runway · París, Milán, Nueva York, Londres · 2010–2025','Qué parte de los looks de cada año tiene ese atributo, frente a su año récord.','Desde 2022 lo lee un modelo de imágenes: Vogue dejó de etiquetar.'],
   r:['Reddit, foro de moda de mujeres · sin país · 2012–2025','Cuántos posts nombran la palabra en el título, frente a su año récord.','Es en inglés: no dice de dónde es cada usuario.'],
@@ -4184,7 +4184,7 @@ const mcHoyG=id=>mcHoy(GREL[id],2010,2024);
 const mcHoyR=r=>mcHoy(r.i,2012,2025);
 /* largo: «Hoy 86 % · récord en 2016» · corto (tarjetas): «hoy 86 % · récord 2016» */
 /* vuelta AE: «hoy» no es hoy (estamos en 2026; Google llega a 2024, Reddit a 2025). Se dice «último dato» */
-const mcHoyTxt=(x,corto)=>!x?'':corto?`${x.hoy} % de su máximo`:`${x.hoy} % de su año de más búsquedas (${x.rec}) · último dato, ${x.ult}`; // vuelta AF y AI
+const mcHoyTxt=(x,corto)=>!x?'':corto?`${x.hoy} % de su máximo`:(x.rec===x.ult?`${x.hoy} %: el último dato (${x.ult}) es su año de más búsquedas`:`${x.hoy} % de su año de más búsquedas (${x.rec}) · último dato, ${x.ult}`); // vuelta AF y AI
 /* vuelta Z: el año récord de cada atributo (su 100 % entre 2010 y 2024) */
 const mcRecord=id=>{const v=GREL[id];let my=null,mx=-1;for(let y=2010;y<=2024;y++){const q=v&&v[y-2004];if(q!=null&&q>mx){mx=q;my=y;}}return my;};
 function mcParte(v){if(v>=99.5)return null;for(const [x,t] of [[25,'un cuarto'],[33.3,'un tercio'],[50,'la mitad'],[66.7,'dos tercios'],[75,'tres cuartos']])if(Math.abs(v-x)<=2.5)return [t,t];
@@ -5389,7 +5389,7 @@ function pintarCiclos(){
   const corto=!cicloTodos&&!q;
   $('#ciclos').innerHTML=(L.length?'':'<p class="mcvacio">Nada con ese filtro. Probá otra palabra o «Todos».</p>')+L.map(c=>`<button type="button" class="ciclo ${c.sg.cls}${recSel===c.o.id?' on':''}" data-r="${c.o.id}" aria-pressed="${recSel===c.o.id}">${FOTO_ATR[c.o.id]?`<span class="cfoto"><img loading="lazy"${fotoPos(c.o.id)} src="${vogueFoto(FOTO_ATR[c.o.id].f,640)}" alt="${c.o.n.split(' /')[0]} en la pasarela"><span class="pcred">${fotoCred(FOTO_ATR[c.o.id])}</span></span>`:`<span class="cfoto sinfoto"><span>Sin foto: en la pasarela no se distingue</span></span>`}
     <span class="cn serif">${c.o.n.split(' /')[0]}</span><span class="cf">${c.f}</span>
-    <span class="cm"><span><b${src('g','el último máximo que se despega 15 puntos, 2010–2024 · 180 meses')}>${c.ultimo}${c.ultimo===2010?'*':''}</b>último pico</span><span><b${src('g','de su último pico a 2024')}>${c.anios===0?'en 2024':c.anios+' año'+(c.anios>1?'s':'')}</b>desde el pico</span><span><b${c.ciclo?src('g','los años entre sus dos últimos picos'):''}>${c.ciclo?c.ciclo+' años':'—'}</b>entre picos</span><span>${senBadge(c.sg)}</span></span><span class="mcver" aria-hidden="true">Ver su recorrido ↓</span></button>`).join('')+
+    <span class="cm"><span><b${src('g','el último máximo que se despega 15 puntos, 2010–2024 · 180 meses')}>${c.ultimo}${c.ultimo===2010?'*':''}</b>último pico</span><span><b${src('g','de su último pico a 2024')}>${c.anios===0?'0 años':c.anios+' año'+(c.anios>1?'s':'')}</b>desde el pico</span><span><b${c.ciclo?src('g','los años entre sus dos últimos picos'):''}>${c.ciclo?c.ciclo+' años':'—'}</b>entre picos</span><span>${senBadge(c.sg)}</span></span><span class="mcver" aria-hidden="true">Ver su recorrido ↓</span></button>`).join('')+
     (L.length>CICLO_CORTO&&!q?`<button type="button" class="kbtn ghost ciclomas" aria-expanded="${cicloTodos}">${cicloTodos?'Mostrar menos':`Ver los ${L.length} atributos`}</button>`:'')+
     `<details class="qm izq"><summary aria-label="Cómo se lee esto">?</summary><div class="qmc"><p>Búsqueda mundial frente a las otras búsquedas de moda, 2010–2024 (2025 y 2026 tienen el salto de medición de Google), ● medido. Un pico es un máximo que se despega al menos 15 puntos de lo que lo rodea. Sube o baja: 2022→2024. *2010 es donde empieza la serie corregida: el pico pudo ser antes.</p></div></details>`;
   $$('#exchips [data-g]').forEach(b=>b.onclick=()=>{cicloGrupo=b.dataset.g;cicloTodos=false;pintarCiclos();});

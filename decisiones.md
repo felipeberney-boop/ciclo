@@ -4962,3 +4962,11 @@ Capturas: `diseno/rediseno_2026-11-24/V/despues_{explorar,preguntar,brief,brief_
   - La respuesta 6 de `preguntas_probables.md` y el guion lo dicen de palabra.
   - Si se quisiera comparar volúmenes, habría que bajar los dos términos juntos en un mismo pedido a Google Trends. No
     está hecho.
+
+**Arreglo de último momento (vuelta V).** A 1400 px de ancho los nombres de «Uno contra otro» se cortaban («Jeans
+ski…»).
+- Ahora no se cortan nunca: si no entran al lado del título, bajan de renglón.
+- En 1440 entran en un renglón: cambian el espacio entre título y selectores (de 10 a 8 px) y el espaciado de letras del
+  título.
+- Se midió en 1280, 1366, 1400, 1440, 1536 y 1920 de ancho: nada cortado.
+- El recorrido, el making of y las capturas de la vuelta V se regeneraron después del arreglo.

@@ -2859,6 +2859,9 @@ html body .app #v-radar .mcwi b:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not
 @media (max-width:599px){html body .app #v-radar .mcwexp:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){position:static;grid-column:1/-1;min-height:2.8em} html body .app #v-radar .mcbarf:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){flex-wrap:wrap}}
 
 @media (max-width:599px){html body .app #v-radar #mcgrafs .mcwley:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){grid-template-columns:1fr!important} html body .app #v-radar #mcgrafs .mcwexp:empty:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:none} html body .app #v-radar #mcgrafs .mcwexp:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){min-height:0!important;margin:6px 4px 0}}
+
+/* ===== vuelta Z: el nombre de cada línea, del color de su línea ===== */
+html body .app #v-radar #mcgrafs .mcwn:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--c)}
 </style>
 
 <div class="app">
@@ -3666,7 +3669,7 @@ function mcFicha(o,s){
   b.innerHTML=`<div class="mcfoto">${fo?`<img loading="lazy" decoding="async"${fotoPos(o.id)} src="${vogueFoto(fo.f,640)}" alt=""><span class="pcred">${fotoCred(fo)}</span>`:`<span class="mcsin">Sin foto de pasarela</span>`}</div>
     <div class="mccu"><div class="mctop"><h3>${o.n}</h3><span class="eti">${o.tipo}</span></div>
     <span class="sen ${s.cls}">${s.icono} ${s.palabra}</span>
-    ${d!=null?`<div class="mcbar mcbarf"${src('t')} title="${mcFrase(o.id)}"><span class="mcbarl">Búsqueda 2022 → 2024</span><b>${mcFlecha(o.id)}</b></div>`:''}
+    ${d!=null?`<div class="mcbar mcbarf"${src('t')} title="${mcFrase(o.id)}"><span class="mcbarl">Búsqueda 2022 → 2024:</span><b>${mcFlecha(o.id)}</b></div>`:''}
     <dl class="mcdat">${et&&et.n?`<dt>Etapa</dt><dd${src(et.busqueda?'t':'k')}${et.busqueda?' title="Etapa por la búsqueda: no tiene pasarela, no entra al K-means"':''}>${et.n}</dd>`:''}
       ${d!=null?'':'<dt>Búsqueda 2022→2024</dt><dd>sin dato</dd>'}
       ${rd.length?rd.map(r=>`<dt>Reddit, ${r.q}</dt><dd${src(r.k)}>${mcPts(r.d)} puntos</dd>`).join(''):`<dt>Reddit, ${publico==='todos'?'los dos foros':publico==='mujer'?'mujeres':'hombres'}</dt><dd class="mcno">no aparece</dd>`}</dl>
@@ -3727,13 +3730,12 @@ function mcDueloConc(a,b){const A=GREL[a],B=GREL[b];let cy=null,arr=null;
 /* vuelta Y: la línea de arriba de los dos gráficos, para alguien que nunca vio Google Trends; el (i), lo que hace GREL
    (codigo/pegar_lotes_trends.py: cada año, la búsqueda sobre la mediana de 16 búsquedas de moda de referencia, y 100 en
    su mejor año entre 2010 y 2024) */
-function mcFuente(){return `<details class="mcfu mcwfu mcwarr"><summary><span>Cuánto se buscó cada tendencia en Google, año por año (todo el mundo, 2010–2024).</span> <span class="ifu" aria-label="Qué quiere decir">i</span></summary>
-  <div class="mcfud"><p>No son cantidades de búsquedas: Google no las da. Es cuánto pesa esa palabra frente a otras 16 búsquedas de moda que tomamos de referencia, cada año, y se lleva a 100 en su mejor año. Por eso cada tendencia se compara sólo con su propia historia, no con otra. 2025 queda afuera porque ese año Google cambió cómo mide.</p></div></details>`;}
-function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=34,R=12,T=24,B=24,X=y=>Lm+(y-MCW_Y0)/(MCW_Y1-MCW_Y0)*(W-Lm-R),Y=q=>T+(1-Math.max(0,Math.min(100,q))/100)*(H-T-B);
+function mcFuente(){return `<details class="mcfu mcwfu mcwarr"><summary><span>Cuánto se buscó cada tendencia en Google, en todo el mundo, de 2010 a 2024. 100 % = su año récord.</span> <span class="ifu" aria-label="Qué quiere decir">i</span></summary>
+  <div class="mcfud"><p>No son cantidades de búsquedas (Google no las da): es cuánto pesa esa palabra frente a otras 16 búsquedas de moda, año por año. Cada tendencia se compara con su propio récord, no con otra. 2025 queda afuera porque ese año Google cambió cómo mide.</p></div></details>`;}
+function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=48,R=12,T=12,B=24,X=y=>Lm+(y-MCW_Y0)/(MCW_Y1-MCW_Y0)*(W-Lm-R),Y=q=>T+(1-Math.max(0,Math.min(100,q))/100)*(H-T-B);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Búsqueda mundial ${MCW_Y0}–${MCW_Y1}: ${ids.map(mcRecN).join(', ')}">`;
   s+=`<rect x="${X(2022)}" y="${T}" width="${X(2024)-X(2022)}" height="${H-T-B}" fill="#fff" rx="4"/>`;
-  [0,50,100].forEach(q=>s+=`<line x1="${Lm}" x2="${W-R}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--linea)" stroke-dasharray="${q?'3 4':'0'}"/><text x="${Lm-8}" y="${Y(q)+4}" text-anchor="end" fill="var(--tinta-2)">${q}</text>`);
-  s+=`<text x="${Lm}" y="${Y(100)-8}" fill="var(--tinta-2)">su año más buscado</text>`;
+  [0,50,100].forEach(q=>s+=`<line x1="${Lm}" x2="${W-R}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--linea)" stroke-dasharray="${q?'3 4':'0'}"/><text x="${Lm-8}" y="${Y(q)+4}" text-anchor="end" fill="var(--tinta-2)">${q} %</text>`);
   (W<420?[2010,2017,2024]:[2010,2014,2018,2022,2024]).forEach(y=>s+=`<text x="${X(y)}" y="${H-5}" text-anchor="${y===MCW_Y1?'end':y===MCW_Y0?'start':'middle'}" fill="var(--tinta-2)">${y}</text>`);
   ids.forEach((id,i)=>{const v=GREL[id],p=[];for(let y=MCW_Y0;y<=MCW_Y1;y++)if(v[y-2004]!=null)p.push([y,v[y-2004]]);if(!p.length)return;
     const u=p[p.length-1],pts=p.map(([y,q])=>X(y).toFixed(1)+','+Y(q).toFixed(1)).join(' '),col=CL[i];
@@ -4011,13 +4013,16 @@ function señalPalabra(p,porque){const e=SEN_ACC[p];return e?señalDe(e,p,porque
 /* vuelta Y, punto 3: la búsqueda se dice como «50 → 100» (2022 → 2024, sobre su año más buscado), nunca «+50 puntos».
    mcFrase arma, con los números de cada atributo, la frase que aparece al pasar el mouse o tocar */
 const mcV=(id,y)=>{const v=GREL[id];return v&&v[y-2004]!=null?Math.round(v[y-2004]):null;};
-const mcFlecha=id=>{const a=mcV(id,2022),b=mcV(id,2024);return a==null||b==null?'':`${a} → ${b}`;};
+const mcFlecha=id=>{const a=mcV(id,2022),b=mcV(id,2024);return a==null||b==null?'':`${a} % → ${b} %`;};
+/* vuelta Z: el año récord de cada atributo (su 100 % entre 2010 y 2024) */
+const mcRecord=id=>{const v=GREL[id];let my=null,mx=-1;for(let y=2010;y<=2024;y++){const q=v&&v[y-2004];if(q!=null&&q>mx){mx=q;my=y;}}return my;};
 function mcParte(v){if(v>=99.5)return null;for(const [x,t] of [[25,'un cuarto'],[33.3,'un tercio'],[50,'la mitad'],[66.7,'dos tercios'],[75,'tres cuartos']])if(Math.abs(v-x)<=2.5)return [t,t];
   return [`el ${Math.round(v)} % de lo`,`el ${Math.round(v)} %`];}
-function mcFrase(id){const a=mcV(id,2022),b=mcV(id,2024);if(a==null||b==null)return '';const A=mcParte(a),B=mcParte(b);
-  const uno=A?`En 2022 se buscaba ${A[0]} que en su año más buscado`:'En 2022 estaba en su año más buscado';
-  const dos=B?(A?`; en 2024, ${B[1]}`:`; en 2024 bajó ${B[1].startsWith('el ')?'al '+B[1].slice(3):'a '+B[1]} de ese año`):(A?'; en 2024 llegó a su máximo':' y en 2024 sigue ahí');
-  return uno+dos+'.';}
+/* vuelta Z: «2022: 58 % de su año récord (2016). 2024: 86 %.»; si un año es el récord, lo dice */
+function mcFrase(id){const a=mcV(id,2022),b=mcV(id,2024),r=mcRecord(id);if(a==null||b==null)return '';
+  const uno=r===2022?'2022: 100 %, su año récord.':`2022: ${a} % de su año récord (${r}).`;
+  const dos=r===2024?'2024: 100 %, su año récord.':`2024: ${b} %.`;
+  return uno+' '+dos;}
 const ETB_N=['Emergente','En ascenso','Pico','Saturada','En retorno'];
 function etapaBusqueda(id){const v=GREL[id],d=terreno(id);if(!v||d==null||Math.abs(d)<=3)return null;const niv=(v[2023-2004]+v[2024-2004])/200;let et;
   if(d<-3)et=3;else if(niv>=.85)et=2;
@@ -4027,7 +4032,7 @@ function señal(at,perfil){
   at=at||{};perfil=perfil||{cliente,vinculo};
   const et=at.grupo?etapaDe(at.grupo):null,d=at.d!=null?at.d:at.rec?terreno(at.rec):null;
   const unidad=at.unidad||'puntos',fuente=at.fuente||(at.rec?'búsqueda mundial 2022→2024, frente a las otras búsquedas de moda':''),umbral=at.umbral!=null?at.umbral:3;
-  const num=d!=null?(at.rec&&at.d==null&&at.unidad==null&&mcFlecha(at.rec)?`${mcFlecha(at.rec)} sobre su año más buscado`:`${d>0?'+':''}${Math.abs(d)<10?d.toFixed(1).replace('.',','):Math.round(d)} ${unidad}`):'';
+  const num=d!=null?(at.rec&&at.d==null&&at.unidad==null&&mcFlecha(at.rec)?`${mcFlecha(at.rec)} de su año récord`:`${d>0?'+':''}${Math.abs(d)<10?d.toFixed(1).replace('.',','):Math.round(d)} ${unidad}`):'';
   const extra={d,cuota:at.cuota!=null?at.cuota:null,num,fuente,interpretado:!!at.interpretado,etapa:et&&et.n};
   if(et&&et.et!=null){
     let [a,por]=CONSEJO[perfil.cliente][et.et];if(perfil.vinculo==='propia'&&a==='Esperar'){a='Explorar';por=EXPLORAR;}

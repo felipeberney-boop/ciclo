@@ -2862,6 +2862,13 @@ html body .app #v-radar .mcwi b:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not
 
 /* ===== vuelta Z: el nombre de cada línea, del color de su línea ===== */
 html body .app #v-radar #mcgrafs .mcwn:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--c)}
+
+/* ===== vuelta Z, punto 4: los datos del proyecto ===== */
+html body .app #v-radar .mcwi.mcwix:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){flex-wrap:wrap;row-gap:0}
+html body .app #v-radar .mcwxd:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){flex-basis:100%;padding-left:28px;font-size:13px;line-height:1.35;color:var(--tinta-2)}
+html body .app #v-radar .mcbsec:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:14px!important;line-height:1.4!important;color:var(--tinta-2)!important;margin:8px 0 0!important;max-width:none!important}
+@media (min-width:600px){html body .app #v-radar #mcgrafs .mcwi.mcwix:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){padding-top:2px;padding-bottom:2px} html body .app #v-radar #mcgrafs .mcwley:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){gap:0} html body .app #v-radar #mcgrafs .mcwi:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){padding-top:3px;padding-bottom:3px}}
+@media (min-width:1000px){html body .app #v-radar.view:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){padding-top:28px!important}}
 </style>
 
 <div class="app">
@@ -3744,7 +3751,7 @@ function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=48,R=12,T=12,B=24,X=y=>Lm+(y-M
 /* la leyenda: un nombre por línea, con su color y sus puntos 2022→2024. En «Uno contra otro» los nombres son selectores */
 function mcWLeyenda(k,ids){const CL=mcWCols(k);return `<ul class="mcwley">${ids.map((id,i)=>{const f=mcFlecha(id),v=f?`<b>${f}</b>`:'';
     return k==='v'?`<li><button type="button" class="mcwi mcwsel" data-r="${id}" data-i="${i}" style="--c:${CL[i]}" aria-haspopup="listbox" aria-label="Cambiar ${mcRecN(id)}"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)} <span aria-hidden="true">⌄</span></span>${v}</button></li>`
-      :`<li><button type="button" class="mcwi" data-r="${id}" style="--c:${CL[i]}" title="${mcFrase(id)}" aria-label="${mcRecN(id)}, ${f}. ${mcFrase(id)} Ver su ficha"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)}</span>${v}</button></li>`;}).join('')}</ul><p class="mcwexp" aria-live="polite"></p>
+      :(()=>{const X=mcExtras(id),fr=[mcFrase(id),...X.map(x=>x.f)].join(' ');return `<li><button type="button" class="mcwi${X.length?' mcwix':''}" data-r="${id}" style="--c:${CL[i]}" title="${fr}" aria-label="${mcRecN(id)}, ${f}. ${fr} Ver su ficha"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)}</span>${v}${X.length?`<span class="mcwxd">${X.map(x=>`<span${src(x.k)}>${x.t}</span>`).join(' · ')}</span>`:''}</button></li>`;})();}).join('')}</ul><p class="mcwexp" aria-live="polite"></p>
   ${k==='v'?'<div class="mcwlista" hidden><input type="search" placeholder="Buscar entre los 65" aria-label="Buscar un atributo"><ul role="listbox"></ul></div>':''}`;}
 function mcWIds(k){return k==='g'?mcW.ga.slice(0,5).map(x=>x.o.id):k==='p'?mcW.pi.slice(0,5).map(x=>x.o.id):mcPar||[];}
 function mcWBloque(k,fuente){const ids=mcWIds(k);
@@ -3775,7 +3782,7 @@ function mcWDibujar(forzar){const H=mcWAlto();$$('#v-radar .mcw').forEach(f=>{co
 function mcWFoco(id,fig){if(!id)$$('#v-radar .mcwexp').forEach(e=>e.textContent='');$$('#v-radar .mcw.mcon').forEach(f=>f.classList.remove('mcon'));$$('#v-radar .mcw .foco').forEach(x=>x.classList.remove('foco'));
   $$('#mctend .mcf.foco').forEach(c=>c.classList.remove('foco'));if(!id)return;
   const fs=fig?[fig]:$$('#v-radar .mcw');fs.forEach(f=>{const l=f.querySelector(`.mcwl[data-r="${id}"]`);if(!l)return;f.classList.add('mcon');l.classList.add('foco');f.querySelector(`.mcwi[data-r="${id}"]`)?.classList.add('foco');});
-  $$('#v-radar .mcwexp').forEach(e=>{const f=e.closest('.mcw');e.textContent=f&&f.querySelector(`.mcwl[data-r="${id}"]`)?mcFrase(id):'';});
+  $$('#v-radar .mcwexp').forEach(e=>{const f=e.closest('.mcw');e.textContent=f&&f.querySelector(`.mcwl[data-r="${id}"]`)?[mcFrase(id),...mcExtras(id).map(x=>x.f)].join(' '):'';});
   if(fig)$$(`#mctend .mcf[data-r="${id}"]`).forEach(c=>c.classList.add('foco'));}
 /* pasar por una tarjeta resalta su línea si está en el gráfico de su grupo */
 function mcWDeTarjeta(id){const l=$(`#v-radar .mcw .mcwl[data-r="${id}"]`);return l?l.closest('.mcw'):null;}
@@ -3820,7 +3827,7 @@ addEventListener('scroll',()=>{if(vista==='radar')mcBarraVer();},{passive:true})
 function mcCab(){const c=$('#mcbcab'),b=$('#v-radar .mcproy');if(!c)return;const p=pyActivo(),mio=p&&!mirando&&p.publico===publico&&p.vinculo===vinculo&&p.cliente===cliente;
   if(b)b.classList.toggle('mcfija',!!mio);
   if(!mio){c.innerHTML='';mcBarraVer();return;} // el aviso de arriba ya dice de quién es el perfil (vuelta Z: sin la línea honesta)
-  c.innerHTML=`<p class="eti">Tu proyecto</p><div class="mcbfila"><h2 class="mcbnom" id="mcbnom">${pyEsc(p.nombre)}</h2><ul class="mcbchips">${pyResumen(p).split(' · ').map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="mcbedit lnk" id="mcbedit">Editar</button></div>`;
+  c.innerHTML=`<p class="eti">Tu proyecto</p><div class="mcbfila"><h2 class="mcbnom" id="mcbnom">${pyEsc(p.nombre)}</h2><ul class="mcbchips">${pyResumen(p).split(' · ').map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="mcbedit lnk" id="mcbedit">Editar</button></div>${mcSector()}`;
   $('#mcbedit').onclick=()=>{cuentaEdita=p.id;cuentaFoco='proyectos';mostrar('cuenta');};mcBarraVer();}
 /* ---------- 24/11 · la ficha de Mis ciclos y Explorar, separadas (devolución: «Mis ciclos y Explorar tienen que
    mostrar información distinta»; «Abro Rayas y aparece Reddit hombres») ----------
@@ -4018,6 +4025,23 @@ const mcFlecha=id=>{const a=mcV(id,2022),b=mcV(id,2024);return a==null||b==null?
 const mcRecord=id=>{const v=GREL[id];let my=null,mx=-1;for(let y=2010;y<=2024;y++){const q=v&&v[y-2004];if(q!=null&&q>mx){mx=q;my=y;}}return my;};
 function mcParte(v){if(v>=99.5)return null;for(const [x,t] of [[25,'un cuarto'],[33.3,'un tercio'],[50,'la mitad'],[66.7,'dos tercios'],[75,'tres cuartos']])if(Math.abs(v-x)<=2.5)return [t,t];
   return [`el ${Math.round(v)} % de lo`,`el ${Math.round(v)} %`];}
+/* vuelta Z, punto 4 · los datos que cambian con el proyecto, sólo los reales (inventario en decisiones.md, vuelta Z):
+   - público → Reddit de mujeres (RDS) u hombres (RDH), por atributo: mcReddit(o), puntos 2022→2024 de su índice;
+   - fast fashion → el catálogo de Zara de febrero de 2024 (228 prendas reales, T con fuente 'Zara feb-2024'): sólo
+     cinco atributos de la app tienen ese dato. Amplio / recto / ajustado son siluetas de todo el catálogo, no sólo jeans,
+     y así se dicen. Zara 2018–22 es sintético y no se muestra. H&M no tiene dato por atributo en la app;
+   - contemporary / high fashion → Lyst: puesto de las marcas de referencia de PERFIL en el último trimestre (no es por
+     atributo). Nada se estima: si no hay dato, no se escribe nada */
+const MC_ZARA_LAB={jamplio:'prendas amplias',jmedio:'prendas rectas',jajust:'prendas ajustadas',cuero:'prendas de cuero',gamuza:'prendas de gamuza'};
+function mcZara(id){if(cliente!=='fast'||!MC_ZARA_LAB[id])return null;const tid=Object.keys(DMAP).find(k=>DMAP[k]===id),t=tid&&T.find(x=>x.id===tid&&x.fuente==='Zara feb-2024');
+  const n=t&&+((t.med.match(/\d+/)||[0])[0]);return n?{n,lab:MC_ZARA_LAB[id]}:null;}
+function mcExtras(id){const o=REC.find(x=>x.id===id);if(!o)return [];const L=mcReddit(o).map(r=>({t:`Reddit ${r.k==='h'?'hombres':'mujeres'} ${mcPts(r.d)}`,
+    f:`En Reddit de ${r.k==='h'?'hombres':'mujeres'}, ${r.d>0.5?'subió':r.d<-0.5?'bajó':'quedó igual'}${Math.abs(r.d)>=0.5?' '+Math.abs(Math.round(r.d))+' puntos':''} de 2022 a 2024 (sobre su propio récord).`,k:r.k}));
+  const z=mcZara(id);if(z)L.push({t:`Zara: ${z.n} ${z.lab}`,f:`En el catálogo de Zara de febrero de 2024, ${z.n} de 228 prendas son ${z.lab.replace('prendas ','')}.`,k:'z'});return L;}
+function mcSector(){const P=PERFIL[cliente];if(!P||cliente==='nicho')return '';const m=(P.d.split(' · ')[1]||'').split(',').map(x=>x.trim()).filter(Boolean);if(!m.length)return '';
+  const q=LYST.q[LYST.q.length-1];let primero=true;
+  const ms=m.map(x=>{const v=cliente!=='fast'&&LYST.r[x]?LYST.r[x][LYST.r[x].length-1]:null;if(v==null)return x;const t=`${x} (n.º ${v}${primero?` en Lyst, ${q}`:''})`;primero=false;return t;});
+  return `<p class="mcbsec"${cliente!=='fast'&&!primero?src('l'):''}>${P.n}: como ${ms.join(', ')}</p>`;}
 /* vuelta Z: «2022: 58 % de su año récord (2016). 2024: 86 %.»; si un año es el récord, lo dice */
 function mcFrase(id){const a=mcV(id,2022),b=mcV(id,2024),r=mcRecord(id);if(a==null||b==null)return '';
   const uno=r===2022?'2022: 100 %, su año récord.':`2022: ${a} % de su año récord (${r}).`;

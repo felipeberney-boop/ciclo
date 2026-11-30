@@ -2869,6 +2869,11 @@ html body .app #v-radar .mcwxd:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(
 html body .app #v-radar .mcbsec:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:14px!important;line-height:1.4!important;color:var(--tinta-2)!important;margin:8px 0 0!important;max-width:none!important}
 @media (min-width:600px){html body .app #v-radar #mcgrafs .mcwi.mcwix:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){padding-top:2px;padding-bottom:2px} html body .app #v-radar #mcgrafs .mcwley:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){gap:0} html body .app #v-radar #mcgrafs .mcwi:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){padding-top:3px;padding-bottom:3px}}
 @media (min-width:1000px){html body .app #v-radar.view:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){padding-top:28px!important}}
+
+/* ===== vuelta AA, punto 1: la leyenda en un renglón y las líneas bien visibles cuando nada está resaltado ===== */
+html body .app #v-radar #mcgrafs .mcwxd:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .app #v-radar #mcgrafs .mcw:not(.mcon) .mcwl:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){opacity:1!important}
+html body .app #v-radar #mcgrafs .mcw:not(.mcon) .mcwi:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){opacity:1!important}
 </style>
 
 <div class="app">
@@ -3668,7 +3673,10 @@ function mcReddit(o){if(!o.rk)return [];
   /* si el foro no tiene el término sumado («baggy jeans + mom jeans»), se usa el primero solo y se dice: las series están en
      índice 0–100 y no se pueden sumar sin los conteos */
   return mcForos().map(([k,D,q])=>{let t=o.rk,s=D[t];if(!s&&t.includes(' + ')){t=t.split(' + ')[0];s=D[t];}if(!s)return null;
-    const a=s.i[2022-2004],b=s.i[2024-2004];return a==null||b==null?null:{k,q:t!==o.rk?`${q} («${t}»)`:q,d:b-a};}).filter(Boolean);}
+    const a=s.i[2022-2004],b=s.i[2024-2004];return a==null||b==null?null:{k,q:t!==o.rk?`${q} («${t}»)`:q,d:b-a,a,b};}).filter(Boolean);}
+/* vuelta AA: Reddit en el mismo formato que Google, % de su año récord (RDS/RDH están en 0–100 de su máximo, 2012–2025) */
+const mcPctAB=(a,b)=>`${Math.round(a)} % → ${Math.round(b)} %`;
+const mcForo=r=>r.k==='h'?'hombres':'mujeres';
 function mcFiltroTxt(n){return (mcCat==='todos'&&!mcQ.trim())?`los ${n} atributos`:`los ${n} atributos de este filtro`;}
 function mcFicha(o,s){
   const fo=FOTO_ATR[o.id],d=terreno(o.id),et=mcEnKM(o)?etapaDe(o.n):etapaBusqueda(o.id),rd=mcReddit(o);
@@ -3751,7 +3759,7 @@ function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=48,R=12,T=12,B=24,X=y=>Lm+(y-M
 /* la leyenda: un nombre por línea, con su color y sus puntos 2022→2024. En «Uno contra otro» los nombres son selectores */
 function mcWLeyenda(k,ids){const CL=mcWCols(k);return `<ul class="mcwley">${ids.map((id,i)=>{const f=mcFlecha(id),v=f?`<b>${f}</b>`:'';
     return k==='v'?`<li><button type="button" class="mcwi mcwsel" data-r="${id}" data-i="${i}" style="--c:${CL[i]}" aria-haspopup="listbox" aria-label="Cambiar ${mcRecN(id)}"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)} <span aria-hidden="true">⌄</span></span>${v}</button></li>`
-      :(()=>{const X=mcExtras(id),fr=[mcFrase(id),...X.map(x=>x.f)].join(' ');return `<li><button type="button" class="mcwi${X.length?' mcwix':''}" data-r="${id}" style="--c:${CL[i]}" title="${fr}" aria-label="${mcRecN(id)}, ${f}. ${fr} Ver su ficha"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)}</span>${v}${X.length?`<span class="mcwxd">${X.map(x=>`<span${src(x.k)}>${x.t}</span>`).join(' · ')}</span>`:''}</button></li>`;})();}).join('')}</ul><p class="mcwexp" aria-live="polite"></p>
+      :(()=>{const X=mcExtras(id),fr=[mcFrase(id),...X.map(x=>x.f)].join(' ');return `<li><button type="button" class="mcwi${X.length?' mcwix':''}" data-r="${id}" style="--c:${CL[i]}" aria-label="${mcRecN(id)}, ${f}. ${fr} Ver su ficha"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)}</span>${v}${X.length?`<span class="mcwxd">${X.map(x=>x.t).join(' · ')}</span>`:''}</button></li>`;})();}).join('')}</ul>
   ${k==='v'?'<div class="mcwlista" hidden><input type="search" placeholder="Buscar entre los 65" aria-label="Buscar un atributo"><ul role="listbox"></ul></div>':''}`;}
 function mcWIds(k){return k==='g'?mcW.ga.slice(0,5).map(x=>x.o.id):k==='p'?mcW.pi.slice(0,5).map(x=>x.o.id):mcPar||[];}
 function mcWBloque(k,fuente){const ids=mcWIds(k);
@@ -3779,10 +3787,9 @@ function mcWDibujar(forzar){const H=mcWAlto();$$('#v-radar .mcw').forEach(f=>{co
     g.querySelectorAll('.mcwl').forEach(l=>{const ir=()=>{if(mcTactil&&!l.classList.contains('foco')){mcWFoco(l.dataset.r,f);return;}mcAbrir(l.dataset.r);};l.addEventListener('click',ir);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir();}});
       l.addEventListener('mouseenter',()=>mcWFoco(l.dataset.r,f));l.addEventListener('mouseleave',()=>mcWFoco(null));l.addEventListener('focus',()=>mcWFoco(l.dataset.r,f));l.addEventListener('blur',()=>mcWFoco(null));});});}
 /* resaltar: la línea y su nombre se marcan, las otras líneas del mismo gráfico se apagan; la tarjeta también */
-function mcWFoco(id,fig){if(!id)$$('#v-radar .mcwexp').forEach(e=>e.textContent='');$$('#v-radar .mcw.mcon').forEach(f=>f.classList.remove('mcon'));$$('#v-radar .mcw .foco').forEach(x=>x.classList.remove('foco'));
+function mcWFoco(id,fig){$$('#v-radar .mcw.mcon').forEach(f=>f.classList.remove('mcon'));$$('#v-radar .mcw .foco').forEach(x=>x.classList.remove('foco'));
   $$('#mctend .mcf.foco').forEach(c=>c.classList.remove('foco'));if(!id)return;
   const fs=fig?[fig]:$$('#v-radar .mcw');fs.forEach(f=>{const l=f.querySelector(`.mcwl[data-r="${id}"]`);if(!l)return;f.classList.add('mcon');l.classList.add('foco');f.querySelector(`.mcwi[data-r="${id}"]`)?.classList.add('foco');});
-  $$('#v-radar .mcwexp').forEach(e=>{const f=e.closest('.mcw');e.textContent=f&&f.querySelector(`.mcwl[data-r="${id}"]`)?[mcFrase(id),...mcExtras(id).map(x=>x.f)].join(' '):'';});
   if(fig)$$(`#mctend .mcf[data-r="${id}"]`).forEach(c=>c.classList.add('foco'));}
 /* pasar por una tarjeta resalta su línea si está en el gráfico de su grupo */
 function mcWDeTarjeta(id){const l=$(`#v-radar .mcw .mcwl[data-r="${id}"]`);return l?l.closest('.mcw'):null;}
@@ -3855,7 +3862,7 @@ function abrirFichaProyecto(id){
       <dl class="fpdat">
         <div><dt>Etapa</dt><dd${et&&et.n?src(et.busqueda?'t':'k'):''}>${et&&et.n?et.n+(et.busqueda?', por la búsqueda':''):'Sin etapa: casi quieta en la búsqueda'}</dd></div>
         <div><dt>Búsqueda 2022 → 2024</dt><dd${d!=null?src('t'):''} title="${mcFrase(o.id)}">${d!=null?mcFlecha(o.id):'sin dato'}</dd></div>
-        <div><dt>Reddit de tu público</dt><dd>${rd.length?rd.map(r=>`<span${src(r.k)}>${r.q}: ${mcPts(r.d)} puntos</span>`).join('<br>'):`sin el término en ${foro}`}</dd></div>
+        <div><dt>Reddit de tu público</dt><dd>${rd.length?rd.map(r=>`<span${src(r.k)}>${mcForo(r)}: ${mcPctAB(r.a,r.b)}</span>`).join('<br>'):`no aparece en ${foro}`}</dd></div>
         <div><dt>Tu ventana</dt><dd${src('c')}>hasta ${P.hasta} · ±${Math.round(P.banda)} puntos</dd></div>
       </dl>
     </div>
@@ -4035,9 +4042,9 @@ function mcParte(v){if(v>=99.5)return null;for(const [x,t] of [[25,'un cuarto'],
 const MC_ZARA_LAB={jamplio:'prendas amplias',jmedio:'prendas rectas',jajust:'prendas ajustadas',cuero:'prendas de cuero',gamuza:'prendas de gamuza'};
 function mcZara(id){if(cliente!=='fast'||!MC_ZARA_LAB[id])return null;const tid=Object.keys(DMAP).find(k=>DMAP[k]===id),t=tid&&T.find(x=>x.id===tid&&x.fuente==='Zara feb-2024');
   const n=t&&+((t.med.match(/\d+/)||[0])[0]);return n?{n,lab:MC_ZARA_LAB[id]}:null;}
-function mcExtras(id){const o=REC.find(x=>x.id===id);if(!o)return [];const L=mcReddit(o).map(r=>({t:`Reddit ${r.k==='h'?'hombres':'mujeres'} ${mcPts(r.d)}`,
+function mcExtras(id){const o=REC.find(x=>x.id===id);if(!o)return [];const L=mcReddit(o).map(r=>({t:`Reddit ${mcForo(r)} ${mcPctAB(r.a,r.b)}`,
     f:`En Reddit de ${r.k==='h'?'hombres':'mujeres'}, ${r.d>0.5?'subió':r.d<-0.5?'bajó':'quedó igual'}${Math.abs(r.d)>=0.5?' '+Math.abs(Math.round(r.d))+' puntos':''} de 2022 a 2024 (sobre su propio récord).`,k:r.k}));
-  const z=mcZara(id);if(z)L.push({t:`Zara: ${z.n} ${z.lab}`,f:`En el catálogo de Zara de febrero de 2024, ${z.n} de 228 prendas son ${z.lab.replace('prendas ','')}.`,k:'z'});return L;}
+  const z=mcZara(id);if(z)L.push({t:`Zara: ${z.n} ${/amplias|rectas|ajustadas/.test(z.lab)?z.lab:'prendas'}`,f:`En el catálogo de Zara de febrero de 2024, ${z.n} de 228 prendas son ${z.lab.replace('prendas ','')}.`,k:'z'});return L;}
 function mcSector(){const P=PERFIL[cliente];if(!P||cliente==='nicho')return '';const m=(P.d.split(' · ')[1]||'').split(',').map(x=>x.trim()).filter(Boolean);if(!m.length)return '';
   const q=LYST.q[LYST.q.length-1];let primero=true;
   const ms=m.map(x=>{const v=cliente!=='fast'&&LYST.r[x]?LYST.r[x][LYST.r[x].length-1]:null;if(v==null)return x;const t=`${x} (n.º ${v}${primero?` en Lyst, ${q}`:''})`;primero=false;return t;});

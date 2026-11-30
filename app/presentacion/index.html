@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="CICLO · Making of. Los datos, el system prompt, el prototipo, «Muy IA» y cómo quedó: qué había, qué pasó y cómo quedó.">
+<meta name="description" content="CICLO · Making of. Los datos, el system prompt, el prototipo, «Muy IA», la devolución del 24/11 y cómo quedó: qué había, qué pasó y cómo quedó.">
 <meta name="robots" content="noindex">
 <title>CICLO · Making of</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
 <style>
 /* CICLO · Making of. La misma paleta que la app: negro, crema y blanco. El único color es la señal
    (Entrar, Esperar, Salir), y sólo en la lámina que la explica, siempre con su palabra. */
@@ -316,6 +316,8 @@ body{letter-spacing:-.022em}
   .links{grid-template-columns:1fr}.proc3>div{grid-template-columns:1fr}.proc3 svg{grid-column:1;grid-row:auto}
 }
 
+/* vuelta U (29/11): como en la app, la Bodoni sólo en el logo */
+#nav .logo{flex:none;font:400 20px/1 "Bodoni Moda",Georgia,serif;letter-spacing:.18em;color:var(--ink);margin-right:8px}
 </style>
 </head>
 <body>
@@ -326,8 +328,10 @@ body{letter-spacing:-.022em}
 
 <script>
 /* ════════════════════════════════════════════════════════════════════════════════════════════
-   CICLO · Making of, versión corta (16/11/2026; rehecha la misma noche). Apoyo para una demo de 10
-   minutos: los datos, el system prompt, el prototipo, «Muy IA», cómo quedó y los links.
+   CICLO · Making of, versión corta (16/11/2026; rehecha la misma noche; al día el 29/11, vuelta U, para la
+   presentación final del 01/12). Apoyo para una demo de 15 minutos: los datos, el system prompt, el prototipo,
+   «Muy IA», la devolución del 24/11, cómo quedó, El brief y los links. Las capturas «hoy» salen de
+   codigo/capturar_making_of.js; las del 16/11 quedan como «antes» de la devolución.
    Cada lámina, salvo la de los datos y los links, es un giro: qué había → qué pasó → cómo quedó, con
    el antes y el después enfrentados (giro:{pares:[{a,fa,d,fd,p}], paso:[filas]}).
    Base: diseno/prototipos/versiones_de_la_presentacion/presentacion_2026-11-16_7fa00bc_making_of_corto.html
@@ -352,15 +356,15 @@ const LAMINAS=[
    {q:'Cristian',k:'devolucion',f:'03/11',c:'Como usuario, tengo que leer muchas cosas que no aportan valor por igual.',g:true},
    {q:'Claude',k:'resultado',t:'Reescribe el prompt: una conclusión de 20 palabras, un número que la sostiene y, al final, lo que falta.'}],
   despues:{f:'10 nov · prompt v7, hoy v9',html:'v9'}},
- notas:'La misma pregunta, el mismo perfil (high fashion, para una marca, mujer), respuestas reales sin editar: datasets/pruebas/asistente_v5_respuestas.md (27/10) y asistente_v7_respuestas.md (10/11). La v9 conserva ese formato y agrega: empezar por lo que sí hay, el puente a un pariente cuando no hay serie, y las marcas sin cruzar el corte de Lyst en Q1-26. Las nueve versiones están en prompts/, ninguna se sobreescribe.'},
+ notas:'La misma pregunta, el mismo perfil (high fashion, para una marca, mujer), respuestas reales sin editar: datasets/pruebas/asistente_v5_respuestas.md (27/10) y asistente_v7_respuestas.md (10/11). La v9 conserva ese formato y agrega: empezar por lo que sí hay, el puente a un pariente cuando no hay serie, y las marcas sin cruzar el corte de Lyst en Q1-26. Las nueve versiones están en prompts/, ninguna se sobreescribe. Desde el 24/11 la app llama a Groq por una función de Netlify (netlify/functions/preguntar.mjs) con la clave del proyecto en una variable de entorno: nadie pega una clave. Si Groq no responde, la respuesta la arman reglas con lo medido, y lo dice.'},
 
 /* ── El prototipo original ────────────────────────────────────────────────── */
 {id:'prototipo',sec:'Del diseño al código',titulo:'El prototipo original',bajada:'Lo que sabe el taller',
  giro:{
   pares:[
-   {a:'figma_original_radar',fa:'5 oct · Figma',d:'tarjetas_hoy',fd:'Hoy',p:'La etapa ya era un punto en una pista. Eso pasó entero del Figma a la app.'},
-   {a:'cortes_20-10',fa:'20 oct · en código',d:'cortes_hoy',fd:'Hoy',p:'«Jeans» era una prenda y «mom» un corte más. Hoy: pantalón, los diez cortes de la industria, y el denim como material.'},
-   {a:'materiales_20-10',fa:'20 oct · en código',d:'materiales_hoy',fd:'Hoy',p:'Un pantalón abría con «Jersey de algodón». Hoy cada prenda muestra sólo sus materiales, con el nombre de taller.'}],
+   {a:'figma_original_radar',fa:'5 oct · Figma',d:'tarjetas_hoy',fd:'Hoy · Mis ciclos',p:'El Figma ya mostraba cada atributo con su etapa. Hoy cada tarjeta dice qué hacer con tu proyecto: Entrar, Esperar o Salir, con la búsqueda y el Reddit de tu público.'},
+   {a:'cortes_20-10',fa:'20 oct · en código',d:'cortes_hoy',fd:'Hoy · Diseñar',p:'«Jeans» era una prenda y «mom» un corte más. Hoy: pantalón, su largo, su corte con su señal, y el denim como material.'},
+   {a:'materiales_20-10',fa:'20 oct · en código',d:'materiales_hoy',fd:'Hoy · Diseñar',p:'Un pantalón abría con «Jersey de algodón». Hoy cada prenda muestra sólo sus materiales, con el nombre de taller y una foto de pasarela.'}],
   paso:[
    {q:'Claude',k:'propuesta',t:'Pasa el prototipo a código y arma la taxonomía con nombres de manual.'},
    {q:'Felipe',k:'devolucion',f:'20/10',c:'La raíz del problema es que jean no es una prenda: es un material. (…) Sacá «mom jeans» y «boyfriend». Mapealos a lo que son por corte + tiro + fit.'},
@@ -370,36 +374,48 @@ const LAMINAS=[
 /* ── «Muy IA» ─────────────────────────────────────────────────────────────── */
 {id:'apple',sec:'Del diseño al código',titulo:'«Muy IA»',bajada:'La devolución y la referencia',
  giro:{
-  pares:[{a:'revista_27-10',fa:'27 oct · la revista',d:'tendencias_hoy',fd:'Hoy',p:'La misma pantalla, Tendencias, antes y después de la referencia.'}],
+  pares:[{a:'revista_27-10',fa:'27 oct · la revista',d:'tendencias_16-11',fd:'16 nov',p:'La misma pantalla, Tendencias, antes y después de la referencia.'}],
   paso:[
    {q:'Iván',k:'devolucion',f:'27/10',t:'Se ve «muy IA». Muestra una página donde se descarga la estética de cualquier marca.'},
    {q:'Felipe',k:'eleccion',f:'27/10',c:'Decidí la de Apple porque me encanta. (…) Como si Apple vendiese ropa y un software de hacer ropa encontrando tendencias, que es lo que es CICLO.',g:true},
    {q:'Claude',k:'resultado',t:'Toma el sistema, no la marca: la letra del sistema, el gris perla, tarjetas blancas y un solo azul, que significa «se toca».'}],
   ref:{s:'referencia_apple',p:'La referencia: el DESIGN.md de Apple, en shadcn.io'}},
- notas:'Antes hubo tres variantes (revista, revista suave y estudio) que no convencieron. Se tomó la tipografía del sistema, el gris perla, las tarjetas blancas de 18 px, las píldoras y un solo azul. No se tomó la marca ni el bloque oscuro (salió el 10/11, obstruía). Había 31 tamaños de letra; quedan cinco.'},
+ notas:'Antes hubo tres variantes (revista, revista suave y estudio) que no convencieron. Se tomó la tipografía del sistema, el gris perla, las tarjetas blancas de 18 px, las píldoras y un solo azul. No se tomó la marca ni el bloque oscuro (salió el 10/11, obstruía). Había 31 tamaños de letra; el 24/11 quedó una escala fija de siete estilos (H1 a H4, párrafo, etiqueta y dato), documentada en CLAUDE.md.'},
+
+/* ── La devolución del 24/11 ──────────────────────────────────────────────── */
+{id:'devolucion',sec:'Del diseño al código',titulo:'La devolución del 24/11',bajada:'Ordenar, no borrar',
+ giro:{
+  pares:[
+   {a:'entrada_16-11',fa:'16 nov · la entrada',d:'home_hoy',fd:'Hoy · el home',p:'Antes, tres preguntas sin contexto al entrar. Hoy, un home que dice qué es CICLO y de dónde salen los datos; las preguntas van al final, en una sola pantalla.'},
+   {a:'tendencias_16-11',fa:'16 nov · Tendencias',d:'misciclos_hoy',fd:'Hoy · Mis ciclos',p:'Antes, cinco gráficos que rotaban. Hoy, Gana y Pierde terreno con su conclusión, qué es un punto, y cuándo picó cada atributo de tu proyecto.'}],
+  paso:[
+   {q:'Cátedra',k:'devolucion',f:'24/11',c:'Exceso de información sin recorrido claro: el usuario no sabe en qué punto está ni qué ramificaciones tiene para ir y volver.'},
+   {q:'Cátedra',k:'devolucion',f:'24/11',c:'“Qué se está moviendo”: demasiados niveles de información. Un gráfico por vez, con un texto con su conclusión. ¿Qué unidad tiene el eje vertical?',g:true},
+   {q:'Claude',k:'resultado',t:'Rearma la app en vueltas cortas, de la K a la U: home sin preguntas, Mis ciclos separado de Explorar, la Bodoni sólo en el logo, una conclusión sobre cada gráfico.'}]},
+ notas:'La nota fue 6/10. Lo que pidieron está copiado en entregas/entrega_4/devolucion.md y cada cambio, con su pedido citado, en decisiones.md (vueltas K a U). Se ordenó sin borrar la identidad: la devolución escrita pedía «sostener la impronta estética», así que quedaron las fotos de pasarela, el logo y el blanco. Lo que no se pudo filtrar por proyecto (Google y Vogue no traen género) se dice en la pantalla, no se simula. Los recorridos como usuaria (una diseñadora de fast fashion, una independiente, alguien que sólo mira) encontraron los tropiezos que se arreglaron en cada vuelta.'},
 
 /* ── Cómo quedó ───────────────────────────────────────────────────────────── */
 {id:'hoy',sec:'Del diseño al código',titulo:'Cómo quedó',bajada:'Una app, no una entrega',
  giro:{
-  pares:[{a:'entrada_04-11',fa:'4 nov · la entrada',d:'entrada_hoy',fd:'Hoy',p:'Abajo de la primera pregunta estaban la materia, la facultad y los docentes. Hoy, una salida para el que sólo quiere mirar.'}],
+  pares:[{a:'entrada_04-11',fa:'4 nov · la entrada',d:'crear_hoy',fd:'Hoy · Crear tu proyecto',p:'Abajo de la primera pregunta estaban la materia, la facultad y los docentes. Hoy, tu proyecto en una pantalla, con una línea que dice qué cambia cada respuesta, y «Sólo estoy mirando» para el que sólo quiere mirar.'}],
   paso:[
    {q:'Felipe',k:'pedido',f:'04/11',c:'CICLO se va a publicar. Alguien que entre tiene que ver un producto, no el trabajo final de una materia.',g:true},
    {q:'Claude',k:'resultado',t:'Busca en toda la app lo que sólo tiene sentido en una cursada y lo saca: la firma, los docentes, «como pide la consigna». Va al readme y al racional.'}]},
- notas:'El criterio no tocó el rigor: las fuentes, medido contra interpretado, los límites declarados y las pruebas con criterio preregistrado se quedan. Lo que no está en ningún Figma y se decidió en código: cómo se ve algo sin dato, qué pasa sin clave de Groq, la carga del modelo de imágenes y el celular.'},
+ notas:'El criterio no tocó el rigor: las fuentes, medido contra interpretado, los límites declarados y las pruebas con criterio preregistrado se quedan. Lo que no está en ningún Figma y se decidió en código: cómo se ve algo sin dato, qué pasa si Groq no responde, la carga del modelo de imágenes, el celular (el carrusel de Mis ciclos), el modo sin red y que el proyecto se guarde en el navegador, sin servidor.'},
 
 /* ── La pirueta: El brief ─────────────────────────────────────────────────── */
 {id:'brief',sec:'La pirueta',titulo:'El brief',bajada:'La pirueta: diseñar y enterarte si tuviste ojo',
  giro:{
   pares:[
    {a:'pirueta_lectura_10-11',fa:'10 nov, mañana · «Cómo se arma una lectura»',d:'brief_encargo',fd:'Hoy · el encargo',p:'La pirueta que vio la cátedra se miraba; la de hoy se juega. Un encargo de una casa real, con su foto de Vogue, y tres toques de diseño.'},
-   {a:'pirueta_cartas_10-11',fa:'10 nov, mediodía · las cartas',d:'brief_veredicto',fd:'Hoy · el veredicto',p:'Las cartas pedían leer curvas. El veredicto habla en moda: el mismo look puntuado para lujo, contemporary y fast fashion.'}],
+   {a:'pirueta_cartas_10-11',fa:'10 nov, mediodía · las cartas',d:'brief_veredicto',fd:'Hoy · el veredicto',p:'Las cartas pedían leer curvas. Hoy diseñás y el veredicto, centrado, te dice si tuviste ojo: un puntaje sobre 10 con la búsqueda real de cada elección, y una racha.'}],
   paso:[
    {q:'Cristian',k:'devolucion',f:'10/11',t:'Floja: no es un juego, no tiene hook, no es interactiva.'},
    {q:'Felipe',k:'devolucion',f:'10/11',c:'El juego es literal un memo test, no innovaste nada.'},
    {q:'Felipe',k:'devolucion',f:'10/11',c:'Las cartas con gráficos son confusas. (…) Lo que SÍ hace un diseñador y le divierte: diseñar, y después enterarse si tuvo buen ojo.'},
    {q:'Felipe',k:'pedido',f:'10/11',c:'Sube por el lujo y se pone malo por el fast, es así la moda: las marcas de lujo lo ponen de moda y sube, y después lo copian los de fast y baja.'},
    {q:'Claude',k:'resultado',t:'Lo construye: cada elección se juzga con su serie de búsqueda, y el puntaje por casa sigue esa regla.'}]},
- notas:'Es la pirueta de la Entrega 4. Recorrido: «Adiviná vos» (04/11) → «Cómo se arma una lectura» (10/11, mañana), que la cátedra vio floja → «¿Tenés ojo?», descartada antes de construirse por memo test → un juego de cartas que movían los datos (commit 37e964a), confuso → «El brief» (130e507). Cada elección (forma, material, estampa) toma su momento de la búsqueda mundial: sube, pico, quieto o baja. Los puntos por casa (el lujo gana mientras sube, el fast en el pico) son una regla de juego, separada de las recomendaciones de la app. Las fotos de Vogue van enlazadas, nunca descargadas. En la demo se juega en vivo (Más → El brief).'},
+ notas:'Es la pirueta de la Entrega 4. Recorrido: «Adiviná vos» (04/11) → «Cómo se arma una lectura» (10/11, mañana), que la cátedra vio floja → «¿Tenés ojo?», descartada antes de construirse por memo test → un juego de cartas que movían los datos (commit 37e964a), confuso → «El brief» (130e507). Cada elección (forma, material, estampa) toma su momento de la búsqueda mundial: sube, pico, quieto o baja. Los puntos por casa (el lujo gana mientras sube, el fast en el pico) son una regla de juego, separada de las recomendaciones de la app. Desde el 24/11 los encargos son de temporadas que los datos cubren (hasta 2024), y hay un segundo modo, «¿Lo viste venir?»: acertar tres seguidas da una pieza de archivo para Tu archivo. Las fotos de Vogue van enlazadas, nunca descargadas. En la demo se juega en vivo (El brief, en el menú).'},
 
 /* ── Links ────────────────────────────────────────────────────────────────── */
 {id:'links',sec:'Links',titulo:'Links',ancha:true,
@@ -475,7 +491,7 @@ const DIB={
   links:()=>`<div class="links">
     <a href="../"><span>La app</span><b>felipeberney-boop.github.io/ciclo</b></a>
     <a href="https://github.com/felipeberney-boop/ciclo"><span>El repositorio</span><b>github.com/felipeberney-boop/ciclo</b></a>
-    <a href="https://github.com/felipeberney-boop/ciclo/blob/main/entregas/entrega_4/racional.pdf"><span>El racional</span><b>entregas/entrega_4/racional.pdf</b></a>
+    <a href="https://github.com/felipeberney-boop/ciclo/blob/main/entregas/entrega_4/racional.pdf"><span>El racional</span><b>entregas/entrega_4/racional.pdf · y en la app, Acerca de</b></a>
     <img src="capturas/qr.webp" alt="Código QR a la app" class="qr"></div>`,
 };
 
@@ -499,7 +515,7 @@ deck.innerHTML=LAMINAS.map((l,i)=>{
 
 const slides=[...deck.querySelectorAll('.slide')];
 const secciones=[];slides.forEach((s,i)=>{const k=s.dataset.sec;let g=secciones.find(x=>x.k===k);if(!g)secciones.push(g={k,idx:[]});g.idx.push(i);});
-nav.innerHTML=secciones.map(g=>`<div class="sec" data-k="${g.k}"><button data-ir-i="${g.idx[0]}">${g.k}</button><div class="puntos">${g.idx.map(i=>`<button data-ir-i="${i}" aria-label="Lámina ${i+1}"></button>`).join('')}</div></div>`).join('')+'<span id="ayuda">← → avanzar · N notas</span><span id="num"></span>';
+nav.innerHTML='<span class="logo" aria-hidden="true">CICLO</span>'+secciones.map(g=>`<div class="sec" data-k="${g.k}"><button data-ir-i="${g.idx[0]}">${g.k}</button><div class="puntos">${g.idx.map(i=>`<button data-ir-i="${i}" aria-label="Lámina ${i+1}"></button>`).join('')}</div></div>`).join('')+'<span id="ayuda">← → avanzar · N notas</span><span id="num"></span>';
 
 let cur=0;const notas=document.getElementById('notas');
 function ir(n,sinHistoria){

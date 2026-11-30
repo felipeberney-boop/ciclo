@@ -15,6 +15,7 @@ const DEST = path.join(__dirname, '..', 'app', 'presentacion', 'capturas');
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const ctx = await b.newContext({ viewport: { width: 1400, height: 900 }, colorScheme: 'light' });
   const p = await ctx.newPage();
+  if (!process.env.CON_GROQ) await ctx.route('**/api/preguntar', r => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"message":"bloqueado en la prueba"}}' })); // 30/11 (vuelta AC): las pruebas no gastan el cupo de Groq del proyecto (200.000 tokens por día); CON_GROQ=1 para usarlo
   const hechas = [];
   const foto = async n => { await p.mouse.move(2, 2); await p.waitForTimeout(1400); await p.screenshot({ path: path.join(TMP, n + '.png') }); hechas.push(n); console.log('·', n); };
   const hasta = async (sel, m = 70) => { await p.evaluate(([s, m]) => { const e = document.querySelector(s); window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - m); }, [sel, m]); await p.waitForTimeout(600); };

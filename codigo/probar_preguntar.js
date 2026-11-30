@@ -17,7 +17,8 @@ const LIMITE = 15000;
     await p.evaluate(() => { localStorage.clear(); localStorage.setItem('ciclo.usuario', JSON.stringify({ nombre: '', email: 'prueba@ejemplo.com' })); localStorage.setItem('ciclo.proyectos', JSON.stringify([{ id: 'p1', nombre: 'Prueba', publico: 'mujer', vinculo: 'marca', cliente: 'fast', creado: '2026-11-30' }])); localStorage.setItem('ciclo.activo', '"p1"'); });
     await p.goto(BASE, { waitUntil: 'load' }); await p.waitForTimeout(800); // goto y no reload: el link que deja la primera carga manda sobre el proyecto
     await p.evaluate(() => mostrar('lectura')); await p.waitForSelector('#v-lectura:not([hidden]) .ltvacio');
-    const serv = await p.evaluate(async () => { await asServidor(); return asServ === true; });
+    // se le pregunta directo a la función (asServidor puede estar a mitad de su primera consulta y devolver false)
+    const serv = await p.evaluate(async () => { try { const j = await fetch(AS_SERV).then(r => r.json()); if (j.clave) asServ = true; return !!j.clave; } catch (e) { return false; } });
     if (modo === 'con' && !serv) { console.log('\n(con Groq: este sitio no tiene la función con clave; se saltea)'); await p.close(); continue; }
     if (modo === 'sin') await p.evaluate(() => { window.asServidor = async () => false; asServ = false; $('#askey').value = ''; asEstadoClave(); });
     console.log(`\n## ${modo === 'sin' ? 'SIN Groq (reglas de CICLO)' : 'CON Groq (función de Netlify)'}`);
@@ -32,7 +33,7 @@ const LIMITE = 15000;
       const ok = ms <= LIMITE && !r.pend && r.txt && r.txt.trim().length > 10;
       if (!ok) fallas++;
       console.log(`${ok ? '✓' : '✗'} ${q} · ${(ms / 1000).toFixed(1)} s · ${r.quien}${r.cayo ? ' (Groq no contestó: ' + r.cayo + ')' : ''}${r.tok ? ' · ' + r.tok + ' tokens' : ''}\n    ${r.txt.replace(/\s+/g, ' ').slice(0, 170)}`);
-      await p.waitForTimeout(modo === 'con' ? 1500 : 200);
+      await p.waitForTimeout(modo === 'con' ? 62000 : 200); // con Groq: el plan gratis deja 8.000 tokens por minuto y cada pregunta usa ~6.000
     }
     // el look de ejemplo (la foto): CLIP en el navegador y, con Groq, la devolución escrita
     const t0 = Date.now();

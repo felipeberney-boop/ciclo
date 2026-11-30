@@ -18,6 +18,7 @@ const PERFIL = '?c=fast&v=marca&pu=mujer';
     const movil = ancho < 500;
     const ctx = await b.newContext({ viewport: { width: ancho, height: alto }, colorScheme: tema, deviceScaleFactor: movil ? 2 : 1, isMobile: movil, hasTouch: movil });
     const p = await ctx.newPage();
+    if (!process.env.CON_GROQ) await ctx.route('**/api/preguntar', r => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"message":"bloqueado en la prueba"}}' })); // 30/11 (vuelta AC): las pruebas no gastan el cupo de Groq del proyecto (200.000 tokens por día); CON_GROQ=1 para usarlo
     await p.goto(BASE + (vista ? '#' + vista + (perfil ? PERFIL : '') : ''), { waitUntil: 'networkidle' });
     await p.waitForTimeout(700);
     return p;

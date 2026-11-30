@@ -10,7 +10,7 @@ const cors = origen => ({
   'access-control-allow-origin': ORIGENES.some(r => r.test(origen || '')) ? origen : 'https://ciclo-udesa.netlify.app',
   'access-control-allow-methods': 'GET, POST, OPTIONS',
   'access-control-allow-headers': 'content-type',
-  'access-control-expose-headers': 'retry-after',
+  'access-control-expose-headers': 'retry-after, x-ratelimit-limit-requests, x-ratelimit-remaining-requests, x-ratelimit-reset-requests, x-ratelimit-limit-tokens, x-ratelimit-remaining-tokens, x-ratelimit-reset-tokens',
   vary: 'origin',
 });
 const json = (cuerpo, estado, h) => new Response(JSON.stringify(cuerpo), { status: estado, headers: { 'content-type': 'application/json', ...h } });
@@ -33,7 +33,10 @@ export default async req => {
 
   const r = await fetch(GROQ, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + clave }, body: JSON.stringify(pedido) });
   const texto = await r.text(), ra = r.headers.get('retry-after');
-  return new Response(texto, { status: r.status, headers: { 'content-type': 'application/json', ...h, ...(ra ? { 'retry-after': ra } : {}) } });
+  // 30/11 (vuelta AC): pasan también los encabezados de cupo de Groq, para saber cuánto queda antes de presentar
+  const cupo = {};
+  for (const k of ['x-ratelimit-limit-requests', 'x-ratelimit-remaining-requests', 'x-ratelimit-reset-requests', 'x-ratelimit-limit-tokens', 'x-ratelimit-remaining-tokens', 'x-ratelimit-reset-tokens']) { const v = r.headers.get(k); if (v) cupo[k] = v; }
+  return new Response(texto, { status: r.status, headers: { 'content-type': 'application/json', ...h, ...cupo, ...(ra ? { 'retry-after': ra } : {}) } });
 };
 
 export const config = { path: '/api/preguntar' };

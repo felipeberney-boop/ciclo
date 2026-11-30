@@ -17,6 +17,7 @@ const OUT = path.join(os.tmpdir(), 'ciclo_demo');
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const p = await (await b.newContext({ viewport: { width: ANCHO, height: ANCHO < 600 ? 852 : 900 } })).newPage();
+  if (!process.env.CON_GROQ) await p.route('**/api/preguntar', r => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"message":"bloqueado en la prueba"}}' })); // 30/11 (vuelta AC): las pruebas no gastan el cupo de Groq del proyecto (200.000 tokens por día); CON_GROQ=1 para usarlo
   const errores = []; p.on('pageerror', e => errores.push(e.message));
   let n = 0; const ok = [];
   const paso = async (titulo, fn) => {

@@ -20,14 +20,25 @@ aplicación online y los puntos 2, 3 y 4. Presentar link a los repositorios»).
   pestaña con `…/presentacion/` (← → avanza; N muestra las notas).
 - **El proyecto.** Decidir si se crea en vivo («Verano 27 · Mujer · Para una marca · Fast fashion», 45 segundos) o si
   ya está creado en otra pestaña normal. En vivo cuenta mejor la historia; si el tiempo aprieta, usar el ya creado.
-- **Probar Preguntar una vez con internet** antes de clase. La respuesta escrita ya no pide clave: la app llama a una
-  función de Netlify que tiene la clave de Groq (`/api/preguntar`). El 29/11 respondió `{"ok":true,"clave":true}`.
+- **Probar Preguntar una vez con internet** antes de clase. La respuesta escrita no pide clave: la app llama a una
+  función de Netlify que tiene la clave de Groq (`/api/preguntar`). Si pegaste una clave nueva, usa esa.
   Soltar una foto también una vez: baja el modelo de imágenes (CLIP, una sola vez) y queda en caché.
 - **Una foto de un look** en el escritorio, para soltarla en Preguntar. Si no hay, el look de ejemplo «Denim».
+- **El cupo de Groq (30/11, 17:15).** La clave del proyecto tiene 200.000 tokens por día **en una ventana móvil de 24 h**
+  (cada token vuelve 24 h después de usarse) y 8.000 por minuto; cada pregunta usa unos 6.000. El 30/11 a las 17:15 el
+  cupo del día estaba agotado (199.251 de 200.000, la mayoría gastados en pruebas entre las 13 y las 17), así que **a
+  las 9 del 01/12 todavía va a estar casi vacío**: se libera de a poco recién desde las 13. Qué hacer:
+  - **Una clave nueva** (gratis): crear otra cuenta en https://console.groq.com, «API Keys» → «Create API key», y en
+    Preguntar tocar «usar mi clave» y pegarla en la compu de la presentación. Va directo de tu navegador a Groq, con sus
+    propios 200.000 tokens. Hacerlo antes de entrar y probar una sola pregunta.
+  - **Sin clave nueva también anda:** desde la vuelta AC, si Groq no tiene cupo (429), no contesta en 12 s o no hay red,
+    contestan las reglas de CICLO por escrito, sin mensaje de error. Lo único que falta es la redacción del modelo.
+  - Una pregunta por minuto como mucho (8.000 tokens por minuto).
 - **Correr la demo automática:** `node codigo/probar_demo.js https://ciclo-udesa.netlify.app/`. Tiene que dar
-  **8 de 8**. Después, esperar un minuto antes de entrar: el plan gratis de Groq deja 8.000 tokens por minuto.
-  **Correrla una sola vez:** cada corrida usa unos 12.000 tokens. El 29/11, después de unas 20 corridas seguidas, Groq
-  rechazó las preguntas (429) hasta el día siguiente, y Preguntar se quedó en «Groq pide esperar…».
+  **8 de 8**. Desde el 30/11 la demo **no gasta Groq** (bloquea `/api/preguntar`; contestan las reglas). Para probarla
+  con Groq: `CON_GROQ=1 node codigo/probar_demo.js …`, una sola vez. Las preguntas de ejemplo, con y sin Groq:
+  `node codigo/probar_preguntar.js https://ciclo-udesa.netlify.app/` (con Groq gasta unos 40.000 tokens y tarda 7 minutos;
+  `SOLO=sin` no gasta nada).
 - **El plan B sin red**, preparado el lunes (ver «Plan B» abajo): `node codigo/bajar_fotos_offline.js` con internet.
   Para publicar en Netlify, siempre `sh codigo/publicar_netlify.sh`, que deja esa carpeta afuera.
 

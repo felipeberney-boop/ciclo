@@ -2827,6 +2827,24 @@ html body .app #v-radar .mcprin:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not
 html body .app #v-radar .mcwt.s-entrar:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--act-entrar)!important}
 html body .app #v-radar .mcwt.s-salir:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--act-salir)!important}
 html body .app #v-radar .mcwvacio .mcwc:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--tinta-2)!important}
+
+/* ===== vuelta Y, punto 2: el bloque «Tu proyecto» ===== */
+html body .app #v-radar .mcproy.mcfija:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){position:fixed;left:0;right:0;margin:0;padding:10px var(--g-mar);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+html body .app #v-radar .mcproy.mcfija.ver:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){opacity:1;transform:none;pointer-events:auto}
+html body .app #v-radar .mcbloque:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){background:var(--bloque);border-radius:18px!important;padding:24px 28px 18px;margin:12px 0 0}
+html body .app #v-radar .mcbcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:0 0 14px}
+html body .app #v-radar .mcbcab .eti:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:12px!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-2)!important;margin:0 0 4px!important}
+html body .app #v-radar .mcbfila:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+html body .app #v-radar .mcbnom:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:32px!important;line-height:1.15!important;font-weight:600!important;margin:0!important;letter-spacing:-.01em}
+html body .app #v-radar .mcbchips:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+html body .app #v-radar .mcbchips li:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:13px;line-height:1;padding:7px 12px;border-radius:999px!important;background:#fff;border:1px solid var(--linea);color:var(--tinta)}
+html body .app #v-radar .mcbedit:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){all:unset;cursor:pointer;color:var(--accion)!important;text-decoration:underline;text-underline-offset:3px;font-size:16px}
+html body .app #v-radar .mcbhon:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:16px!important;line-height:1.4!important;color:var(--tinta-2)!important;margin:8px 0 0!important;max-width:none!important}
+html body .app #v-radar .mcbloque #mcgrafs:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:0}
+html body .app #v-radar .mcbloque .mcwi:hover:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){background:#fff}
+html body .app #v-radar .mcbloque .mcw.mcon .mcwi.foco:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){background:#fff}
+html body .app #v-radar .mcbloque .mcwlista:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){background:#fff}
+@media (max-width:599px){html body .app #v-radar .mcbloque:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){padding:16px 14px 12px;border-radius:14px!important} html body .app #v-radar .mcbnom:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:26px!important}}
 </style>
 
 <div class="app">
@@ -2953,7 +2971,10 @@ html body .app #v-radar .mcwvacio .mcwc:not(#w1):not(#w2):not(#w3):not(#w4):not(
         </div>
       </div>
       <div class="mcproy"><p class="perfilrad" id="perfilrad"></p></div>
-      <section class="mcgrafs" id="mcgrafs" aria-label="Qué gana y qué pierde terreno"></section>
+      <section class="mcbloque" id="mcbloque" aria-label="Tu proyecto">
+        <header class="mcbcab" id="mcbcab"></header>
+        <div class="mcgrafs" id="mcgrafs"></div>
+      </section>
       <section class="mcsec mcprin" aria-labelledby="mcsec2">
         <h2 class="mcsech" id="mcsec2">Mis tendencias</h2>
         <div id="mctend"></div>
@@ -3632,7 +3653,7 @@ function mcFicha(o,s){
     <div class="mccu"><div class="mctop"><h3>${o.n}</h3><span class="eti">${o.tipo}</span></div>
     <span class="sen ${s.cls}">${s.icono} ${s.palabra}</span>
     ${d!=null?`<div class="mcbar"${src('t')} aria-label="Búsqueda 2022→2024: ${mcPts(d)} puntos"><span class="mcbarl">Búsqueda 22→24</span><span class="mceje" aria-hidden="true"><i class="${d>=0?'mas':'menos'}" style="${d>=0?'left':'right'}:50%;width:${(Math.min(50,Math.abs(d))/50*50).toFixed(1)}%"></i></span><b>${mcPts(d)}</b></div>`:''}
-    <dl class="mcdat">${et&&et.n?`<dt>Etapa</dt><dd${src(et.busqueda?'t':'k')}>${et.n}${et.busqueda?' (búsqueda)':''}</dd>`:''}
+    <dl class="mcdat">${et&&et.n?`<dt>Etapa</dt><dd${src(et.busqueda?'t':'k')}${et.busqueda?' title="Etapa por la búsqueda: no tiene pasarela, no entra al K-means"':''}>${et.n}</dd>`:''}
       ${d!=null?'':'<dt>Búsqueda 2022→2024</dt><dd>sin dato</dd>'}
       ${rd.length?rd.map(r=>`<dt>Reddit, ${r.q}</dt><dd${src(r.k)}>${mcPts(r.d)} puntos</dd>`).join(''):`<dt>Reddit, ${publico==='todos'?'los dos foros':publico==='mujer'?'mujeres':'hombres'}</dt><dd class="mcno">no aparece</dd>`}</dl>
     <span class="mcver" aria-hidden="true">Ver la ficha →</span></div>`;
@@ -3690,7 +3711,7 @@ function mcFuente(){return `<details class="mcfu mcwfu"><summary><span>Google Tr
   <div class="mcfud"><p>El peso es frente a las otras búsquedas de moda: no es una cantidad de búsquedas (Google no las da).</p><p>2025 queda afuera por el salto de medición de Google.</p><p>No compara un atributo con otro: cada uno tiene su propio 100.</p></div></details>`;}
 function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=34,R=12,T=12,B=24,X=y=>Lm+(y-MCW_Y0)/(MCW_Y1-MCW_Y0)*(W-Lm-R),Y=q=>T+(1-Math.max(0,Math.min(100,q))/100)*(H-T-B);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Búsqueda mundial ${MCW_Y0}–${MCW_Y1}: ${ids.map(mcRecN).join(', ')}">`;
-  s+=`<rect x="${X(2022)}" y="${T}" width="${X(2024)-X(2022)}" height="${H-T-B}" fill="var(--bloque)" rx="4"/>`;
+  s+=`<rect x="${X(2022)}" y="${T}" width="${X(2024)-X(2022)}" height="${H-T-B}" fill="#fff" rx="4"/>`;
   [0,50,100].forEach(q=>s+=`<line x1="${Lm}" x2="${W-R}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--linea)" stroke-dasharray="${q?'3 4':'0'}"/><text x="${Lm-8}" y="${Y(q)+4}" text-anchor="end" fill="var(--tinta-2)">${q}</text>`);
   (W<420?[2010,2017,2024]:[2010,2014,2018,2022,2024]).forEach(y=>s+=`<text x="${X(y)}" y="${H-5}" text-anchor="${y===MCW_Y1?'end':y===MCW_Y0?'start':'middle'}" fill="var(--tinta-2)">${y}</text>`);
   ids.forEach((id,i)=>{const v=GREL[id],p=[];for(let y=MCW_Y0;y<=MCW_Y1;y++)if(v[y-2004]!=null)p.push([y,v[y-2004]]);if(!p.length)return;
@@ -3763,8 +3784,21 @@ function mcWDatos(L,por){
   mcW={con,ga:de('entrar').sort((a,b)=>b.d-a.d),pi:de('salir').sort((a,b)=>a.d-b.d),nE:(por.entrar||[]).length,nS:(por.salir||[]).length};
   if(!mcParMio){const e=(por.esperar||[]).filter(x=>GREL[x.o.id]),n=(por.entrar||[]).filter(x=>GREL[x.o.id]);
     mcPar=e.length&&n.length?[e[0].o.id,(n.find(x=>x.o.tipo===e[0].o.tipo)||n[0]).o.id]:null;}}
-/* la barra fina del proyecto, pegada debajo del menú: lo único sticky de Mis ciclos */
-function mcBarraTop(){const b=$('#v-radar .mcproy'),m=$('.mast');if(b&&m)b.style.top=m.offsetHeight+'px';}
+/* la barra fina del proyecto, pegada debajo del menú: lo único sticky de Mis ciclos. Desde la vuelta Y, con proyecto,
+   aparece recién cuando el encabezado del bloque «Tu proyecto» sale de la pantalla (antes repetía lo mismo dos veces) */
+function mcBarraTop(){const b=$('#v-radar .mcproy'),m=$('.mast');if(b&&m)b.style.top=m.offsetHeight+'px';mcBarraVer();}
+function mcBarraVer(){const b=$('#v-radar .mcproy'),c=$('#mcbcab'),m=$('.mast');if(!b||!c||!b.classList.contains('mcfija'))return;
+  b.classList.toggle('ver',c.getBoundingClientRect().bottom<(m?m.offsetHeight:52));}
+addEventListener('scroll',()=>{if(vista==='radar')mcBarraVer();},{passive:true});
+/* vuelta Y: el bloque «Tu proyecto» (fondo gris, esquinas redondeadas) junta el proyecto y sus dos gráficos. Arriba:
+   «Tu proyecto», el nombre en H2, las opciones como chips y «Editar». Sin proyecto (o con el perfil de un link), el
+   aviso de siempre queda arriba, quieto, y el bloque sólo dice lo que filtra */
+function mcCab(){const c=$('#mcbcab'),b=$('#v-radar .mcproy');if(!c)return;const p=pyActivo(),mio=p&&!mirando&&p.publico===publico&&p.vinculo===vinculo&&p.cliente===cliente;
+  const honesta='<p class="mcbhon">Google no separa por público ni por tipo de marca: lo que cambia con tu proyecto es cuáles te convienen.</p>';
+  if(b)b.classList.toggle('mcfija',!!mio);
+  if(!mio){c.innerHTML=honesta;mcBarraVer();return;} // el aviso de arriba ya dice de quién es el perfil
+  c.innerHTML=`<p class="eti">Tu proyecto</p><div class="mcbfila"><h2 class="mcbnom" id="mcbnom">${pyEsc(p.nombre)}</h2><ul class="mcbchips">${pyResumen(p).split(' · ').map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="mcbedit lnk" id="mcbedit">Editar</button></div>${honesta}`;
+  $('#mcbedit').onclick=()=>{cuentaEdita=p.id;cuentaFoco='proyectos';mostrar('cuenta');};mcBarraVer();}
 /* ---------- 24/11 · la ficha de Mis ciclos y Explorar, separadas (devolución: «Mis ciclos y Explorar tienen que
    mostrar información distinta»; «Abro Rayas y aparece Reddit hombres») ----------
    recContexto decide qué ve el gráfico de capas: 'proyecto' (la ficha que se abre desde Mis ciclos) muestra sólo el foro
@@ -3826,7 +3860,7 @@ function pintarRadar(){
   if(!mcRz){mcRz=true;let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vista==='radar'){mcWDibujar();mcWAjustar();mcBarraTop();}},150);});}
   mcQ='';mcCat='todos';
   const L=mcLista();
-  mcTend(L);mcBarraTop();
+  mcCab();mcTend(L);mcBarraTop();
   setTimeout(()=>{try{window.pintarGancho&&window.pintarGancho();}catch(e){}},0); // El brief vive más abajo, en otro bloque
 }
 

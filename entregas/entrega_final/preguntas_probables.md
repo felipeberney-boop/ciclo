@@ -3,10 +3,26 @@
 Cada respuesta tiene dos líneas y sale de lo que hace el código, no de lo que nos gustaría que hiciera. Entre
 paréntesis, dónde mostrarlo en la app.
 
-**1 · ¿Qué quiere decir «58 % → 86 %»?** (Mis ciclos → «Cuánto se buscó cada tendencia en Google» y su (i))
-Es cuánto se buscó en 2022 y en 2024, en porcentaje de su año récord entre 2010 y 2024. Gamuza: en 2022, el 58 % de lo
-que se buscaba en 2016, su récord; en 2024, el 86 %. No son cantidades de búsquedas (Google no las da): es cuánto pesa la
-palabra frente a otras 16 búsquedas de moda. Cada tendencia se compara con su propio récord, no con otra.
+**1 · ¿Qué es el 100 %?** (Mis ciclos → la línea de arriba de los gráficos)
+El año en que más se buscó esa tendencia, entre 2010 y 2024. Todo se mide contra ese año: 50 % es la mitad de lo que se
+buscaba entonces.
+
+**1b · ¿Por qué una tendencia está en 86 % y no en 100 %?** (Mis ciclos → la leyenda: «Hoy 86 % · récord en 2016»)
+Porque 100 % es su récord, y su récord fue otro año. Gamuza picó en 2016; hoy (2024) se busca el 86 % de lo que se buscaba
+ese año. El punto vacío en la línea marca el récord; el lleno, hoy.
+
+**1c · ¿Por qué no hay cantidades de búsquedas?** (la (i) de arriba)
+Porque Google no las da: sólo dice cuánto se buscó algo comparado con otros momentos. Por eso hablamos en porcentaje de su
+mejor año.
+
+**1d · ¿Por qué dividen por las búsquedas de moda?** (la (i) de arriba)
+Porque cada año se usa más Google y todo parece subir. Lo comparamos con 16 palabras de moda de referencia: si una
+tendencia sube más que ellas, sube de verdad.
+
+**1e · ¿Por qué termina en 2024?** (la (i) de arriba)
+Porque en 2025 Google cambió la forma de medir: casi todas las palabras saltan a la vez (en 2026, 69 de 70 suben). No es
+moda, es la medición. 2024 es el último año que se puede comparar. Reddit sí llega a 2025: no tuvo ese salto, y por eso su
+«hoy» es 2025.
 
 **2 · ¿Por qué los gráficos cambian con el proyecto?** (Mis ciclos → el bloque «Tu proyecto»)
 Google no separa por público ni por tipo de marca: las curvas son las mismas para todos. Al lado de cada nombre sí

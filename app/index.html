@@ -3702,7 +3702,10 @@ function mcTend(L){
 const MCW_Y0=2010,MCW_Y1=2024,MCW_COL=['--s1','--s2','--s4','--s3','--s5'];
 /* vuelta Y: en «Para entrar» y «Para salir» las cinco líneas son tonos del color de su señal (más oscuro y más claro),
    para que se vea que el gráfico y el grupo de tarjetas de abajo son lo mismo */
-function mcWCols(k){if(k==='v')return MCW_COL.map(c=>`var(${c})`);
+/* vuelta Z: cada línea vuelve a su color de la paleta categórica, con el nombre del mismo color; sólo el título del
+   gráfico (▲ Para entrar / ▼ Para salir) lleva el color de la señal. Los tonos de la vuelta Y quedan debajo, sin usar */
+function mcWCols(k){return MCW_COL.map(c=>`var(${c})`);}
+function mcWColsSeñal(k){if(k==='v')return MCW_COL.map(c=>`var(${c})`);
   const hex=(getComputedStyle(document.documentElement).getPropertyValue(k==='g'?'--act-entrar':'--act-salir').trim()||(k==='g'?'#2C6A3D':'#A5372A')).replace('#','');
   const c=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)),mez=t=>'#'+c.map(v=>Math.round(t<0?v*(1+t):v+(255-v)*t).toString(16).padStart(2,'0')).join('');
   return [0,-.4,.38,-.65,.6].map(mez);}

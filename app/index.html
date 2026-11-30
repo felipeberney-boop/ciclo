@@ -2881,7 +2881,7 @@ html body .app :not(text):not(tspan)[data-src]:hover:not(#w1):not(#w2):not(#w3):
 html body .app .ifu.ifusrc:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:inline-flex;width:15px;height:15px;border:1px solid var(--tinta-2);border-radius:50%!important;align-items:center;justify-content:center;font:600 10px/1 var(--sf);color:var(--tinta-2);cursor:pointer;vertical-align:1px;margin-left:4px;text-transform:none;letter-spacing:0}
 html body .app .ifu.ifusrc:hover:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){color:var(--accion);border-color:var(--accion)}
 html body .app [data-src]:has(> .ifu):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){cursor:pointer}
-#tip.src:not(#w1):not(#w2):not(#w3){max-width:min(420px,calc(100vw - 16px))!important;gap:4px!important}
+#tip.src:not(#w1):not(#w2):not(#w3){max-width:min(460px,calc(100vw - 16px))!important;gap:4px!important}
 
 /* ===== vuelta AA, punto 3: que se note el cambio de grupo (una línea de 2 px en el color de la señal y más aire) ===== */
 html body .app #v-radar #mctend .mcgr:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin-top:60px!important}
@@ -2890,6 +2890,14 @@ html body .app #v-radar #mctend .mcgr .mcgrcab:not(#w1):not(#w2):not(#w3):not(#w
 html body .app #v-radar #mctend .mcgr[data-k=entrar] .mcgrcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){border-top-color:var(--act-entrar)}
 html body .app #v-radar #mctend .mcgr[data-k=esperar] .mcgrcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){border-top-color:var(--act-esperar)}
 html body .app #v-radar #mctend .mcgr[data-k=salir] .mcgrcab:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){border-top-color:var(--act-salir)}
+
+/* ===== vuelta AA, punto 4: tres datos por tarjeta ===== */
+html body .app #v-radar .mcd3:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+html body .app #v-radar .mcd3 > div:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+html body .app #v-radar .mcd3 dt:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:0;font-size:15px;color:var(--tinta-2);white-space:nowrap}
+html body .app #v-radar .mcd3 dd:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){margin:0;font-size:15px;color:var(--tinta);text-align:right}
+@media (hover:hover){html body .app #v-radar .mcd3 .ifusrc:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){opacity:0;transition:opacity .15s} html body .app #v-radar .mcf:hover .mcd3 .ifusrc,html body .app #v-radar .mcf:focus-within .mcd3 .ifusrc:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){opacity:1}}
+@media (max-width:599px){html body .app #v-radar .mcd3 > div:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){flex-direction:column;gap:0} html body .app #v-radar .mcd3 dd:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){text-align:left}}
 </style>
 
 <div class="app">
@@ -3726,15 +3734,20 @@ function mcFicha(o,s){
   b.innerHTML=`<div class="mcfoto">${fo?`<img loading="lazy" decoding="async"${fotoPos(o.id)} src="${vogueFoto(fo.f,640)}" alt=""><span class="pcred">${fotoCred(fo)}</span>`:`<span class="mcsin">Sin foto de pasarela</span>`}</div>
     <div class="mccu"><div class="mctop"><h3>${o.n}</h3><span class="eti">${o.tipo}</span></div>
     <span class="sen ${s.cls}">${s.icono} ${s.palabra}</span>
-    ${d!=null?`<div class="mcbar mcbarf"${src('t')} title="${mcFrase(o.id)}"><span class="mcbarl">Búsqueda 2022 → 2024:</span><b>${mcFlecha(o.id)}</b></div>`:''}
-    <dl class="mcdat">${et&&et.n?`<dt>Etapa</dt><dd${src(et.busqueda?'t':'k')}${et.busqueda?' title="Etapa por la búsqueda: no tiene pasarela, no entra al K-means"':''}>${et.n}</dd>`:''}
-      ${d!=null?'':'<dt>Búsqueda 2022→2024</dt><dd>sin dato</dd>'}
-      ${rd.length?rd.map(r=>`<dt>Reddit, ${r.q}</dt><dd${src(r.k)}>${mcPts(r.d)} puntos</dd>`).join(''):`<dt>Reddit, ${publico==='todos'?'los dos foros':publico==='mujer'?'mujeres':'hombres'}</dt><dd class="mcno">no aparece</dd>`}</dl>
+    ${mcFilas(o,d,et,rd)}
     <span class="mcver" aria-hidden="true">Ver la ficha →</span></div>`;
   b.dataset.r=o.id;
   b.onclick=e=>{if(mcTactil&&!b.classList.contains('foco')&&!e.target.closest('.mcver')&&mcWDeTarjeta(o.id,b)){mcFoco(o.id);return;}mcAbrir(o.id);};
   return b;
 }
+/* vuelta AA: la tarjeta, como mucho tres datos, uno por renglón: Búsqueda, Reddit de tu público y Etapa. Si no hay dato, la
+   fila no está (sin «no aparece» ni el término entre paréntesis). La fuente, sólo con la (i) de cada fila */
+function mcFilas(o,d,et,rd){const F=[];
+  if(d!=null&&mcFlecha(o.id))F.push(['Búsqueda',mcFlecha(o.id),'t']);
+  if(rd.length===1)F.push([`Reddit ${mcForo(rd[0])}`,mcPctAB(rd[0].a,rd[0].b),rd[0].k]);
+  else if(rd.length>1)F.push(['Reddit',rd.map(r=>`${mcForo(r)} ${mcPctAB(r.a,r.b)}`).join(' · '),'r']);
+  if(et&&et.n)F.push(['Etapa',et.n,et.busqueda?'t':'k']);
+  return F.length?`<dl class="mcd3">${F.map(([t,v,k])=>`<div><dt>${t}: ${ifu(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'';}
 function mcAbrir(id){recContexto='proyecto';abrirFichaProyecto(id);recContexto='explorar';}
 function mcTend(L){
   const C=$('#mctend');if(!C)return;

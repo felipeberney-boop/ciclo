@@ -5463,3 +5463,27 @@ año de su fuente.
 
 Capturas en `diseno/rediseno_2026-11-24/AF/` (Mis ciclos, la (i), una tarjeta, la ficha, Acerca de con el link y las 12
 láminas en `laminas/`).
+
+## 2026-11-30 · Vuelta AG: los hitos y el cuadro de datos en la presentación
+
+Cristian (30/11, por mail; copiado en `entregas/entrega_4/devolucion.md`): «sobre la presentación incluyan los hitos
+importantes que tuvieron, que repercutieron en la versión final».
+
+- **Una lámina «Hitos»** (la 4, después de la hipótesis; reemplaza a «Qué cambió desde la devolución»), con una línea de
+  tiempo de tres hitos, verificados contra `decisiones.md` e `historial.md`:
+  - **Octubre · «CICLO no predice»** — «Ningún método predijo: nace el cono.» Impulsó: **IA**. El 13/10 (`decisiones.md`,
+    «Tres intentos de salvar la predicción» y «el cono y la ventana»), las pruebas que corrió la IA (cuatro métodos y tres
+    intentos más) no le ganaron a repetir el último valor; de ahí salen el cono y la ventana por tipo de marca.
+  - **24/11 · «El rediseño»** — «Home que explica y proyecto propio.» Impulsó: **Cátedra** (la devolución de la Entrega 4
+    abrió las fases A a I del 24/11: el sistema, el home, el proyecto, Mis ciclos separado de Explorar).
+  - **29–30/11 · «Tus ciclos»** — «Gráficos de tu proyecto, menos texto.» Impulsó: **Nosotros** (vueltas X a AD: los
+    gráficos de «Para entrar» y «Para salir» salen de tu proyecto, y el texto se cortó).
+  Las líneas quedaron más cortas que las del pedido (6 y 7 palabras, en vez de hasta 12) para que la lámina entre en 25
+  palabras; el detalle va a las notas. «Quién hizo qué» sigue en «Del boceto al código».
+- **La lámina de datos es el cuadro de Acerca de** («Las fuentes de CICLO y cómo se cruzan»), copiado igual a tamaño de
+  lámina; la lámina de fuentes que repetía esto y la del esquema se fusionaron (el esquema entra → se calcula → sale pasó
+  a «Calculado o interpretado»).
+- **12 láminas**: para no pasarse, «Figma a código» y «Proceso y uso de IA» se juntaron en «Del boceto al código», y «Qué
+  cambió desde la devolución» se reemplazó por los hitos.
+- El guion tiene los hitos en 45 segundos; las notas de la lámina 4, el detalle de cada uno; `preguntas_probables.md`,
+  «¿Cuál fue el cambio más importante?». Capturas de las dos láminas en `diseno/rediseno_2026-11-24/AG/`.

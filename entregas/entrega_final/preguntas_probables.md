@@ -134,3 +134,8 @@ Por eso la app nunca dice «hoy»: dice «último dato» o el año. Reddit llega
 **¿Contra qué se mide la búsqueda?** (lo que antes decía la (i); ahora sólo acá y en la tabla de fuentes)
 Cada año, la búsqueda de la palabra se compara con otras 16 búsquedas de moda de referencia, para que no cuente que cada
 año se usa más Google. Después se lleva a 100 en su mejor año entre 2010 y 2024.
+
+**¿Cuál fue el cambio más importante?** (presentación → lámina 4, «Hitos»)
+Aceptar que CICLO no predice (octubre): ningún método le ganó a repetir el último valor, así que la app pasó de anticipar
+a leer en qué etapa está cada atributo, con el cono como escala y no como pronóstico. Todo lo demás se ordenó alrededor de
+eso: el rediseño del 24/11 y, al final, que los gráficos salgan de tu proyecto.

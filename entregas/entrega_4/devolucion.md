@@ -119,3 +119,10 @@ página. Podríamos distribuirlos mejor junto a sus secciones correspondientes.�
 Qué se hizo (vuelta W, 30/11): en Mis ciclos, un solo formato de gráfico arriba de cada grupo (ver `decisiones.md`,
 vuelta W). El resto de la app queda en espera hasta que Iván confirme a qué pantalla se refiere; la lista de los
 gráficos que chocan con el criterio está en `decisiones.md`, vuelta W, punto 2.
+
+## Cristian, 30/11 (por mail, tal cual)
+
+«sobre la presentación incluyan los hitos importantes que tuvieron, que repercutieron en la versión final»
+
+Qué se hizo (vuelta AG, 30/11): una lámina «Hitos» en la presentación del racional (`app/presentacion/`, lámina 4), con
+tres hitos, quién los impulsó y el detalle en las notas.

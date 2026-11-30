@@ -628,6 +628,12 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.6 · 30/11/2026 · Vuelta AG: los hitos
+
+La presentación del racional suma una lámina con los tres hitos que dieron forma a la versión final (octubre: CICLO no
+predice; 24/11: el rediseño; 29–30/11: tus ciclos), con quién los impulsó, y su lámina de datos es el mismo cuadro de
+fuentes de Acerca de. Quedan doce láminas.
+
 ## v2.5 · 30/11/2026 · Vuelta AF: el racional, dentro de la app
 
 Mis ciclos muestra una sola columna, «de su máximo», y la (i) de la búsqueda se lee en tres renglones simples. El

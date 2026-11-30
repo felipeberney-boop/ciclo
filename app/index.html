@@ -2928,6 +2928,10 @@ html body .app #v-radar #mcgrafs .mcwnum text:not(#w1):not(#w2):not(#w3):not(#w4
 html body .app #v-radar #mcgrafs .mcwcab3 span:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){font-size:11px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--tinta-2)!important;line-height:1.2!important}
 
 html body .app #v-radar #mcgrafs .mcwcab3 span:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){white-space:nowrap}
+
+/* ===== vuelta AF: una sola columna de números ===== */
+html body .app #v-radar #mcgrafs .mcwcab3.mcwcab2:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){grid-template-columns:24px minmax(0,1fr) 110px!important}
+html body .app #v-radar #mcgrafs .mcwi.mcwt3:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#w8){grid-template-columns:24px minmax(0,1fr) 110px!important}
 </style>
 
 <div class="app">
@@ -3586,9 +3590,9 @@ const FUENTE_INFO={
    límite. El detalle largo (FUENTE_INFO: de dónde viene, cómo lo procesamos, qué sacamos) va en Acerca de, en el racional
    y en preguntas_probables.md, no en el cuadro */
 const FUENTE_CORTO={
-  gm:['Google Trends · todo el mundo · 2010–2024','Cuánto se buscó cada año, en % del año en que más se buscó (entre 16 palabras de moda).','Google no dice cuánta gente buscó.'],
-  t:['Google Trends · todo el mundo · 2010–2024','Cuánto se buscó cada año, en % del año en que más se buscó (entre 16 palabras de moda).','Google no dice cuánta gente buscó.'],
-  g:['Google Trends · todo el mundo · 2004–2024','Cuánto se buscó cada año, entre las búsquedas de moda. Es la que usa la etapa.','En inglés. 2025 queda afuera: Google cambió cómo mide.'],
+  gm:['Google Trends · todo el mundo · 2010–2024','Google no da cantidad de búsquedas: da una escala de 0 a 100, donde 100 es el momento en que más se buscó esa palabra.','Cada tendencia tiene su propio 100, así que no se compara una con otra. Cortamos en 2024 porque en 2025 Google cambió la forma de medir.'],
+  t:['Google Trends · todo el mundo · 2010–2024','Google no da cantidad de búsquedas: da una escala de 0 a 100, donde 100 es el momento en que más se buscó esa palabra.','Cada tendencia tiene su propio 100, así que no se compara una con otra. Cortamos en 2024 porque en 2025 Google cambió la forma de medir.'],
+  g:['Google Trends · todo el mundo · 2004–2024','Google no da cantidad de búsquedas: da una escala de 0 a 100, donde 100 es el momento en que más se buscó esa palabra.','Cada tendencia tiene su propio 100, así que no se compara una con otra. Cortamos en 2024 porque en 2025 Google cambió la forma de medir.'],
   cx:['Cómo se lee el gráfico','Cada curva va de 0 a 100 % de su propio récord: no compara una con otra.','Lo punteado no es un pronóstico.'],
   v:['Vogue Runway · París, Milán, Nueva York, Londres · 2010–2025','Qué parte de los looks de cada año tiene ese atributo, frente a su año récord.','Desde 2022 lo lee un modelo de imágenes: Vogue dejó de etiquetar.'],
   r:['Reddit, foro de moda de mujeres · sin país · 2012–2025','Cuántos posts nombran la palabra en el título, frente a su año récord.','Es en inglés: no dice de dónde es cada usuario.'],
@@ -3852,8 +3856,8 @@ function mcDueloConc(a,b){const A=GREL[a],B=GREL[b];let cy=null,arr=null;
 function mcEjemplo(){if(!mcW)return '';const c=[...mcW.ga.slice(0,5),...mcW.pi.slice(0,5)].map(x=>({o:x.o,x:mcHoyG(x.o.id)})).find(z=>z.x&&z.x.hoy<100);if(!c)return '';
   const q=c.x.hoy>=80?'un poco menos':c.x.hoy>=45?'bastante menos':'mucho menos';
   return `Ej.: ${c.o.n}, en 2024 ${c.x.hoy} %: ${q} que en ${c.x.rec}.`;} // vuelta AE: ya no se muestra
-function mcFuente(){return `<details class="mcfu mcwfu mcwarr"><summary><span>Cuánto se buscó cada tendencia en Google, en todo el mundo, de 2010 a 2024. 100 % = su año récord.</span> <span class="ifu" aria-label="Qué quiere decir">i</span></summary>
-  <div class="mcfud"><p>Google no dice cuánta gente buscó algo: sólo dice cuánto se buscó comparado con otros momentos. Por eso usamos porcentajes de su mejor año.</p><p>Lo medimos entre las búsquedas de moda (16 palabras de moda como referencia), para que no cuente que cada año se usa más Google.</p><p>Cada tendencia se compara sólo con su propia historia, no con otra. 2025 no está porque ese año Google cambió la forma de medir.</p></div></details>`;}
+function mcFuente(){return `<details class="mcfu mcwfu mcwarr"><summary><span>Cuánto se buscó cada tendencia en Google, en todo el mundo, de 2010 a 2024, frente a su propio máximo (100 %).</span> <span class="ifu" aria-label="Qué quiere decir">i</span></summary>
+  <div class="mcfud"><p>Google no da cantidad de búsquedas: da una escala de 0 a 100, donde 100 es el momento en que más se buscó esa palabra.</p><p>Cada tendencia tiene su propio 100, así que no se compara una con otra.</p><p>Cortamos en 2024 porque en 2025 Google cambió la forma de medir.</p></div></details>`;}
 function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=48,R=k==='v'?12:34,T=12,B=24,X=y=>Lm+(y-MCW_Y0)/(MCW_Y1-MCW_Y0)*(W-Lm-R),Y=q=>T+(1-Math.max(0,Math.min(100,q))/100)*(H-T-B);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Búsqueda mundial ${MCW_Y0}–${MCW_Y1}: ${ids.map(mcRecN).join(', ')}">`;
   s+=`<rect x="${X(2022)}" y="${T}" width="${X(2024)-X(2022)}" height="${H-T-B}" fill="#fff" rx="4"/>`;
@@ -3863,15 +3867,15 @@ function mcWSVG(ids,W,H,k){const CL=mcWCols(k),Lm=48,R=k==='v'?12:34,T=12,B=24,X
     const u=p[p.length-1],pts=p.map(([y,q])=>X(y).toFixed(1)+','+Y(q).toFixed(1)).join(' '),col=CL[i];
     const rx=mcHoy(v,MCW_Y0,MCW_Y1),rec=rx&&rx.rec!==u[0]?`<circle class="mcwrec" cx="${X(rx.rec)}" cy="${Y(v[rx.rec-2004])}" r="4.5" fill="var(--bloque)" stroke="${col}" stroke-width="2"/>`:'';
     MK.push({i,id,x:X(u[0]),y:Y(u[1]),col});
-    s+=`<g class="mcwl" data-r="${id}" role="button" tabindex="0" aria-label="${i+1}. ${mcRecN(id)}: ver su ficha"><polyline fill="none" stroke="transparent" stroke-width="14" points="${pts}"/><polyline class="mcwlv" fill="none" stroke="${col}" stroke-width="${i===0&&k!=='v'?3.6:2.4}" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/>${rec}<circle cx="${X(u[0])}" cy="${Y(u[1])}" r="4.5" fill="${col}"><title>Último dato, ${u[0]}: ${Math.round(u[1])} %</title></circle><g class="mcwnum" data-i="${i}"></g></g>`;});
+    s+=`<g class="mcwl" data-r="${id}" role="button" tabindex="0" aria-label="${i+1}. ${mcRecN(id)}: ver su ficha"><polyline fill="none" stroke="transparent" stroke-width="14" points="${pts}"/><polyline class="mcwlv" fill="none" stroke="${col}" stroke-width="${i===0&&k!=='v'?3.6:2.4}" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/>${rec}<circle cx="${X(u[0])}" cy="${Y(u[1])}" r="4.5" fill="${col}"><title>Último dato, ${u[0]}: ${Math.round(u[1])} % de su máximo</title></circle><g class="mcwnum" data-i="${i}"></g></g>`;});
   /* el número de cada línea, a la derecha de su último punto; si dos quedan pegados, se separan hacia abajo */
   if(k!=='v'){const L=MK.slice().sort((a,b)=>a.y-b.y);for(let j=1;j<L.length;j++)if(L[j].y-L[j-1].y<19)L[j].y=L[j-1].y+19;
     L.forEach(m=>{s=s.replace(`<g class="mcwnum" data-i="${m.i}"></g>`,`<g class="mcwnum" aria-hidden="true"><circle cx="${m.x+16}" cy="${m.y}" r="9" fill="${m.col}"/><text x="${m.x+16}" y="${m.y+4.5}" text-anchor="middle" fill="#fff" font-weight="600">${m.i+1}</text></g>`);});}
   return s+'</svg>';}
 /* la leyenda: un nombre por línea, con su color y sus puntos 2022→2024. En «Uno contra otro» los nombres son selectores */
-function mcWLeyenda(k,ids){const CL=mcWCols(k),cab=k==='g'||(k==='p'&&!(mcW&&mcW.ga.length));return `<ul class="mcwley">${!cab?'':'<li class="mcwcab3" aria-hidden="true"><span></span><span></span><span>Último dato</span><span>Récord</span></li>'}${ids.map((id,i)=>{const f=mcHoyTxt(mcHoyG(id)),v=f?`<b>${f}</b>`:'';
+function mcWLeyenda(k,ids){const CL=mcWCols(k),cab=k==='g'||(k==='p'&&!(mcW&&mcW.ga.length));return `<ul class="mcwley">${!cab?'':'<li class="mcwcab3 mcwcab2" aria-hidden="true"><span></span><span></span><span>De su máximo</span></li>'}${ids.map((id,i)=>{const f=mcHoyTxt(mcHoyG(id)),v=f?`<b>${f}</b>`:'';
     return k==='v'?`<li><button type="button" class="mcwi mcwsel" data-r="${id}" data-i="${i}" style="--c:${CL[i]}" aria-haspopup="listbox" aria-label="Cambiar ${mcRecN(id)}"><i aria-hidden="true"></i><span class="mcwn">${mcRecN(id)} <span aria-hidden="true">⌄</span></span>${v}</button></li>`
-      :(()=>{const X=mcExtras(id),x=mcHoyG(id)||{},fr=[mcFrase(id),...X.map(e=>e.f)].join(' ');return `<li><button type="button" class="mcwi mcwt3${X.length?' mcwix':''}" data-r="${id}" style="--c:${CL[i]}" aria-label="${i+1}. ${mcRecN(id)}: último dato (2024) ${x.hoy} %, récord ${x.rec}. ${fr} Ver su ficha"><span class="mcwrk" aria-hidden="true">${i+1}</span><span class="mcwn">${mcRecN(id)}</span><b class="mcwh">${x.hoy} %</b><b class="mcwr">${x.rec}</b>${X.length?`<span class="mcwxd">${X.map(e=>e.t).join(' · ')}</span>`:''}</button></li>`;})();}).join('')}</ul>
+      :(()=>{const X=mcExtras(id),x=mcHoyG(id)||{},fr=[mcFrase(id),...X.map(e=>e.f)].join(' ');return `<li><button type="button" class="mcwi mcwt3${X.length?' mcwix':''}" data-r="${id}" style="--c:${CL[i]}" aria-label="${i+1}. ${mcRecN(id)}: ${x.hoy} % de su máximo (último dato, 2024). ${fr} Ver su ficha"><span class="mcwrk" aria-hidden="true">${i+1}</span><span class="mcwn">${mcRecN(id)}</span><b class="mcwh">${x.hoy} %</b>${X.length?`<span class="mcwxd">${X.map(e=>e.t).join(' · ')}</span>`:''}</button></li>`;})();}).join('')}</ul>
   ${k==='v'?'<div class="mcwlista" hidden><input type="search" placeholder="Buscar entre los 65" aria-label="Buscar un atributo"><ul role="listbox"></ul></div>':''}`;}
 /* vuelta AB: la conclusión, con hoy y récord: «Jeans baggy es la que más creció: estaba en 50 % en 2022 y en 2024 llegó a su
    récord.» */
@@ -4155,7 +4159,7 @@ const mcHoyG=id=>mcHoy(GREL[id],2010,2024);
 const mcHoyR=r=>mcHoy(r.i,2012,2025);
 /* largo: «Hoy 86 % · récord en 2016» · corto (tarjetas): «hoy 86 % · récord 2016» */
 /* vuelta AE: «hoy» no es hoy (estamos en 2026; Google llega a 2024, Reddit a 2025). Se dice «último dato» */
-const mcHoyTxt=(x,corto)=>!x?'':corto?`último dato ${x.hoy} % · récord ${x.rec}`:`Último dato (${x.ult}): ${x.hoy} % · récord en ${x.rec}`;
+const mcHoyTxt=(x,corto)=>!x?'':corto?`${x.hoy} % de su máximo`:`${x.hoy} % de su máximo (último dato, ${x.ult}; máximo en ${x.rec})`; // vuelta AF
 /* vuelta Z: el año récord de cada atributo (su 100 % entre 2010 y 2024) */
 const mcRecord=id=>{const v=GREL[id];let my=null,mx=-1;for(let y=2010;y<=2024;y++){const q=v&&v[y-2004];if(q!=null&&q>mx){mx=q;my=y;}}return my;};
 function mcParte(v){if(v>=99.5)return null;for(const [x,t] of [[25,'un cuarto'],[33.3,'un tercio'],[50,'la mitad'],[66.7,'dos tercios'],[75,'tres cuartos']])if(Math.abs(v-x)<=2.5)return [t,t];

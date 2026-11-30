@@ -59,8 +59,9 @@ Bajar una vez: «Cómo funciona» y la tabla de fuentes, con su período y cada 
 | Explorar sin el filtro del proyecto | «Explorar las tendencias del mundo», con el nombre del recorrido como selector y «Cambiar» |
 | El brief centrado, sin temporadas que los datos no cubren | Veredicto centrado, encargos hasta 2024, y un segundo modo: «¿Lo viste venir?» |
 | Sacar el texto de relleno | Releída cada línea: la lista de lo que salió está en `decisiones.md` (vuelta S) |
+| Iván, 30/11: «unificar el criterio» de los gráficos y ponerlos «junto a sus secciones» | Mis ciclos sin columna: cada grupo lleva su gráfico arriba, los tres con el mismo formato (un gráfico de líneas, 2010–2024, el mismo alto y ancho, título y una conclusión). El resto de la app, a confirmar con Iván |
 
-El detalle, pedido por pedido, está en `decisiones.md`, de la vuelta K a la U.
+El detalle, pedido por pedido, está en `decisiones.md`, de la vuelta K a la W.
 
 ## 2:30 · La demo en vivo · 7:00
 
@@ -69,16 +70,19 @@ Nombre «Verano 27», un email, Mujer → Para una marca → Fast fashion → «
 > «Todo en una pantalla. Cada respuesta dice qué cambia: el público elige qué foro de Reddit leo; el tipo de marca, qué
 > plazo tenés y qué te conviene. Se guarda en este navegador, sin servidor.»
 
-**2 · Mis ciclos** (1:45). Arriba a la izquierda, el proyecto: «Verano 27 · Mujer · Para una marca · Fast fashion».
-- Gana / Pierde terreno: leer la conclusión. > «Jeans baggy duplicó su peso en dos años.» Pasar el mouse por una
+**2 · Mis ciclos** (1:45). Arriba, pegada debajo del menú, la barra del proyecto: «Verano 27 · Mujer · Para una marca ·
+Fast fashion». Se queda a la vista mientras bajás.
+> «Cada grupo tiene su gráfico arriba, y los tres tienen el mismo formato: es lo que nos pidió Iván.»
+- **Entrar → «Gana terreno»**: leer la conclusión. > «Jeans baggy duplicó su peso en dos años.» Pasar el mouse por una
   tarjeta: su línea se resalta.
-- **La línea de fuente, al pie de la columna** (es lo primero que van a preguntar): > «Google Trends, todo el mundo,
-  2010 a 2024. 100 es el año en que más pesó la búsqueda de ese atributo; un punto es el 1 % de ese máximo, no una
-  cantidad de búsquedas.» Tocar el (i): el peso es frente a las otras búsquedas de moda, 2025 queda afuera y no compara
-  atributos entre sí.
-- **«Uno contra otro»**: > «Jeans baggy pasó a Jeans skinny en 2021. Cada curva está sobre su propio máximo: dice
-  quién está en su momento, no quién se busca más.» Tocar un nombre, buscar otro atributo (por ejemplo
-  «satén») y mostrar que la conclusión cambia.
+- **La línea de fuente, debajo de ese gráfico** (es lo primero que van a preguntar): > «Google Trends, todo el mundo,
+  2010 a 2024. Cada línea se compara con su mejor año, que vale 100: 50 es la mitad de lo que pesaba ese año. +50 es
+  que pasó de 50 en 2022 a 100 en 2024.» Tocar el (i): el peso es frente a las otras búsquedas de moda, 2025 queda
+  afuera y no compara atributos entre sí.
+- **Bajar a Esperar → «Uno contra otro»**: > «La primera de Esperar contra la primera de Entrar de su misma categoría:
+  Tweed contra Gamuza. Cada curva está sobre su propio máximo: dice quién está en su momento, no quién se busca más.»
+  Tocar un nombre, buscar otro atributo (por ejemplo «satén») y mostrar que la conclusión cambia.
+- **Salir → «Pierde terreno»**: el mismo gráfico, al revés. > «Blusa bajó 31 puntos en dos años.»
 - Si preguntan por qué ganan 29 y entran 24, está en `preguntas_probables.md` (la 2).
 
 **3 · La ficha de un atributo** (1:00). Tocar «Ver la ficha →» en Jeans baggy.
@@ -142,9 +146,10 @@ Láminas 03 a 06 del making of.
   reconstruir en Figma el sistema desde el código. Lo que corregimos con el oficio: el jean es un material; el jersey,
   tela de remera.
 - **04 · «Muy IA»** (27/10): la referencia de Apple, tomada como sistema y no como marca.
-- **05 · La devolución del 24/11**: el home sin preguntas y Mis ciclos con un gráfico por vez y su conclusión.
+- **05 · La devolución del 24/11**: el home sin preguntas y Mis ciclos con un gráfico por vez y su conclusión. Y la de
+  Iván del 30/11: un solo formato de gráfico, cada uno arriba de su grupo.
 - **06 · Cómo quedó**: una app, no una entrega.
-- **Lo que se decidió fuera de Figma:** los estados de lo que se toca, el celular a 393 px (el carrusel de Mis ciclos),
+- **Lo que se decidió fuera de Figma:** los estados de lo que se toca, el celular a 393 px (cada gráfico de Mis ciclos a todo el ancho, con la leyenda abajo),
   la carga del modelo de imágenes, los errores (Groq sin respuesta, el límite del plan, una foto que CLIP no reconoce,
   un atributo sin serie), el modo sin red y el proyecto guardado en el navegador.
 - **La diferencia más grande con el Figma:** desde el 17/11, fondo blanco y fotos de pasarela a sangre. El Figma sigue

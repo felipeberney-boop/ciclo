@@ -628,6 +628,14 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v1.96 · 30/11/2026 · Vuelta W: un solo formato de gráfico, junto a su grupo
+
+Responde a la devolución de Iván del 30/11. En Mis ciclos se va la columna lateral: la barra del proyecto queda pegada
+debajo del menú y cada grupo lleva su gráfico arriba (Entrar, «Gana terreno»; Esperar, «Uno contra otro»; Salir,
+«Pierde terreno»). Los tres tienen el mismo formato: líneas de 2010 a 2024, el mismo alto y ancho, la leyenda a la
+derecha, los mismos colores, el título y una conclusión. Una sola línea de fuente, verificada contra cómo se arma la
+serie. El resto de la app queda en espera de la respuesta de Iván, con la lista de lo que choca en `decisiones.md`.
+
 ## v1.95 · 29/11/2026 · Vuelta V: lo mínimo necesario
 
 Mis ciclos queda con lo que pidió la devolución: título, dato, una conclusión de una línea por gráfico y de dónde sale el

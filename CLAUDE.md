@@ -284,3 +284,21 @@ Requires `npm install playwright` / `pip install pillow`.
 - **Regla de texto** (devolución): en pantalla sólo título, dato, conclusión de una línea y fuente. Acerca de queda como
   está. La lista de lo que salió está en `decisiones.md` (vuelta V, punto 3).
 
+## Vuelta W (30/11): un solo formato de gráfico (devolución de Iván)
+
+- **Mis ciclos ya no tiene columna lateral** (`.mclado`, `mcGrafica`, `mcPanel`, `mcDueloPintar`, `mcCarrusel` y
+  `#mcgraf`/`#mcfoco`/`#mclee` no existen). `#perfilrad` vive en `.mcproy`, la barra sticky debajo del menú
+  (`mcBarraTop()` le da el `top`); es lo único sticky de la pantalla.
+- **Cada grupo lleva su gráfico arriba:** `mcTend()` deja un `.mcwslot` (entrar → `g`, esperar → `v`, salir → `p`) y
+  `mcWDatos()` + `mcWPintar()` los llenan. Un solo renderer para los tres: `mcWBloque` (título en etiqueta + conclusión
+  `mcConclusion`/`mcDueloConc`), `mcWSVG` (2010–2024, 0–100 de GREL, alto `mcWAlto()`: 260 / 220 en el celular),
+  `mcWLeyenda` (a la derecha en 4 de 12 columnas; abajo en el celular), colores `MCW_COL`. No hagas un gráfico de Mis
+  ciclos con otro formato.
+- **Foco:** `mcWFoco(id,fig)`; una tarjeta resalta su línea sólo si está en el gráfico de su grupo (`mcWDeTarjeta`).
+- **«Uno contra otro»:** `mcPar` por defecto = primera de Esperar contra primera de Entrar de su categoría;
+  `mcParMio` guarda si la persona eligió. Selector con buscador `.mcwlista` (`mcDueloEventos(fig)`).
+- **Fuente:** `mcFuente()` va debajo del primer gráfico. `FUENTES.t` dice 16 búsquedas de referencia y 2010–2024 (las
+  35 son las del K-means).
+- **El resto de la app, en espera** de Iván: la lista (ficha con `capaFranjas`, «La curva que importa», el recorrido al
+  final de Explorar) está en `decisiones.md`, vuelta W, punto 2. No lo toques sin su respuesta.
+

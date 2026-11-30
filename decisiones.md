@@ -5090,5 +5090,5 @@ decidir.
 - Fuera del menú (sólo con link directo): El modelo, Marcas, Retornos y Adiviná. Cada gráfico está junto a su sección.
 
 **Además, si se quiere llevar el formato de Mis ciclos al resto** (no lo pidió Iván con estas palabras): los gráficos de
-línea tienen formatos distintos. La ficha y Explorar van de 2010 a 2030 con el cono; Preguntar va de 2010 a 2024 en la
+línea tienen formatos distintos. La ficha y Explorar arrancan en el primer año con dos capas y llegan a 2030 con el cono; Preguntar va de 2010 a 2024 en la
 escala de lo que muestra, no en 0–100; Acerca de va de 2010 a 2025; Mis ciclos, de 2010 a 2024 en 0–100.

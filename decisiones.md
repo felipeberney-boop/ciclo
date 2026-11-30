@@ -5510,3 +5510,48 @@ importantes que tuvieron, que repercutieron en la versión final».
 
 Capturas en `diseno/rediseno_2026-11-24/AH/` (Mis ciclos 1440 y 393, una tarjeta, la ficha y las 7 láminas en
 `laminas/`).
+
+## 2026-11-30 · Vuelta AI: la barrita dice todo, el racional en 6 láminas y una recorrida como usuario
+
+1. **Sin 2022 en pantalla.** Verificado antes: las 65 series valen 100 en su máximo entre 2010 y 2024. Ya no aparece
+   ningún valor de 2022 en Mis ciclos (leyenda, lectores de pantalla, la franja blanca 2022–2024 y la marca del eje), ni
+   en la ficha («en 2022: 58 %») ni en Explorar. El orden por el cambio 2022→2024 se dice sólo en la (i). Queda un 2022
+   legítimo: el año de máximo de una tendencia que picó ese año.
+2. **La barrita:** la barra entera es su año de más búsquedas (100 %); el relleno, del color de la línea, llega al
+   último dato; al lado, el número y, en gris, el año del máximo (`mcBarra(v,col,rec)`). Encabezado «Último dato ·
+   máximo». En el gráfico, el punto vacío cae en el año del máximo y el lleno en el último dato: verificado en las 10
+   líneas. Línea de arriba: «Cuánto se busca cada tendencia en Google (todo el mundo, 2010–2024), frente a su año de más
+   búsquedas (100 %).» La (i), tres renglones («86 % = en el último dato (2024) se buscó un 86 % de lo que se buscó en su
+   mejor año. / Cada tendencia se mide contra su propio mejor año, no contra las otras. / Ordenadas por cuánto cambiaron
+   entre 2022 y 2024. 2025 no está porque Google cambió la forma de medir.»), igual en los cuadros (i) de Google.
+3. **El racional, 6 láminas:** portada · de dónde salen los datos · «Preguntale lo que quieras» (animada: se escribe
+   «¿Cómo está Prada?», aparece la respuesta real de gpt-oss-120b guardada del 30/11 y se enciende «Lyst Index»; Google
+   Trends y Vogue Runway quedan apagadas porque no las usó; ▶ la repite; no llama a Groq) · la entrada (la de la
+   Entrega 4 contra las cuatro partes de hoy) · Mis ciclos y Explorar ciclos lado a lado · gracias. Lo de Cristian (24/11)
+   se dice en las láminas 4 y 5. Criterio 2 en las notas de la 3; criterio 4, en las de la 5 y en las preguntas. Para
+   entrar en 20 palabras se acortaron dos pies («… lo que te conviene.», «Todo, para cualquiera.»).
+   - Se probó también una respuesta real sobre jeans baggy (6.336 tokens) y no se usó: el modelo repite el idioma de
+     `ciclo_datos.md` («+50 puntos fuera», «84 % de su pico»), que ya no es el de la pantalla.
+4. **Recorrida como usuario** (script que usa la app con proyecto Mujer · Para una marca · Fast fashion y sin proyecto, en
+   1440 y 393, tocando la (i), las tarjetas, un nombre de la leyenda, la ficha, Diseñar hasta el final, Explorar con
+   búsqueda y «Cambiar», cada ejemplo de Preguntar y la foto, El brief con veredicto, «¿Lo viste venir?», Acerca de y Mi
+   cuenta). Sin errores de JavaScript y sin desborde a lo ancho de la página. Arreglado:
+   - en las tarjetas de Explorar, «en 2024» no entraba en el celular: dice «0 años» desde su último pico;
+   - la ficha decía «100 % de su año de más búsquedas (2024) · último dato, 2024»: ahora «100 %: el último dato (2024)
+     es su año de más búsquedas»;
+   - los cuadros (i) de Google todavía decían «Google no da cantidad de búsquedas».
+   **Para decidir (no se tocó):**
+   - *El brief y «¿Lo viste venir?»*: el veredicto dice «+17 puntos en la búsqueda mundial, 2022→2024»; es la regla del
+     juego. Propuesta: decirlo en % de su año de más búsquedas, o dejar dicho que es la regla del juego.
+   - *Preguntar*: la devolución de reglas de una foto («+12 puntos…») y los datos que recibe el modelo (`ciclo_datos.md`:
+     «puntos», «84 % de su pico») están en el idioma viejo, y Groq lo repite. Propuesta: regenerar `ciclo_datos.md` en
+     «% de su año de más búsquedas · último dato» y cambiar las frases de `rvDato`.
+   - *Explorar, tarjetas en el celular*: tres números chicos (último pico, desde el pico, entre picos) apretados.
+     Propuesta: un solo dato por tarjeta.
+   - *La ficha en el celular*: el gráfico de capas con cono hasta 2030 y «tu ventana» es denso. Propuesta: en el
+     celular, sólo la búsqueda con su último dato y su máximo.
+   - *Acerca de, «Cómo se arma una señal»*: la animación de 7 pasos usa «puntos» y es larga para alguien que entra por
+     primera vez. Propuesta: tres pasos, con el idioma de Mis ciclos.
+
+Capturas en `diseno/rediseno_2026-11-24/AI/` (Mis ciclos 1440 y 393, hover en Gamuza y Blusa, la (i), una tarjeta y las
+6 láminas en `laminas/`).

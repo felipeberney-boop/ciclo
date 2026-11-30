@@ -147,3 +147,14 @@ Se decidió en código lo que el Figma no tenía: los estados de lo que se toca,
 imágenes, los errores (Groq sin respuesta o sin cupo, una foto que CLIP no reconoce, un atributo sin serie), el modo sin
 red y el proyecto guardado en el navegador. La diferencia más grande: fondo blanco, fotos de pasarela a sangre y la letra
 del sistema.
+
+**¿Qué es el 86 %?** (Mis ciclos → la barrita y la (i))
+Que en el último dato (2024) esa tendencia se buscó un 86 % de lo que se buscó en su mejor año. La barra entera es ese
+mejor año (100 %), con el año en gris al lado; en la línea, el punto vacío es el máximo y el lleno, el último dato. Cada
+tendencia se mide contra su propio mejor año, no contra las otras. Las cinco de cada gráfico van ordenadas por cuánto
+cambiaron entre 2022 y 2024.
+
+**¿Qué es calculado y qué interpretado?** (criterio 2; notas de la lámina 3 del racional)
+Lo calculado (la etapa del K-means, la búsqueda en Google, el Reddit del público, la ventana) lleva su (i) con la fuente.
+Lo que interpreta una IA lleva su marca: los chips de CLIP dicen «interpretado · CLIP» con borde punteado, la pasarela de
+2022 a 2025 va punteada y lo que escribe el modelo dice al pie quién contestó y cuántos tokens usó.

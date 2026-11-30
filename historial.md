@@ -628,6 +628,13 @@ El home dice «Cuándo entrar en una tendencia, y cuándo salir.». Mis ciclos a
 (Google mundial, igual para todos los proyectos), y las fotos llegan sin bajar. 15 atributos más tienen foto de pasarela
 (63 de 65). Explorar termina en el recorrido. Acerca de y el botón de El brief, ajustados; el racional, al día.
 
+## v2.8 · 30/11/2026 · Vuelta AI: la barrita dice todo
+
+En Mis ciclos cada tendencia muestra dos cosas: cuánto se busca en el último dato (la barrita y su número) y cuándo fue
+su máximo (el año en gris y el punto vacío en la línea); 2022 ya no aparece. El racional queda en seis láminas, con el
+chat animado sobre una respuesta real. Una recorrida completa como usuario, con y sin proyecto, arregló lo chico y dejó
+una lista de lo que hay que rediseñar.
+
 ## v2.7 · 30/11/2026 · Vuelta AH: lo mínimo
 
 Mis ciclos queda con lo mínimo: cada fila de la tablita es un número, un nombre y una barrita hasta el % del último dato,
